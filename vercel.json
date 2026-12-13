@@ -1,0 +1,8 @@
+{
+  "buildCommand": "echo 'Static site - no build needed'",
+  "outputDirectory": ".",
+  "framework": "static",
+  "env": {
+    "MAKE_WEBHOOK_URL": "@make_webhook_url"
+  }
+}

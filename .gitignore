@@ -1,0 +1,29 @@
+# Environnement
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (si futur usage)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Cache
+.cache/
+dist/
+build/

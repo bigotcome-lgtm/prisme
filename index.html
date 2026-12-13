@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prisme - Accompagnement en IA et automatisation pour petites entreprises.">
+  <meta name="theme-color" content="#0F3D3A">
+  <title>Prisme — Faites plus simple. Voyez plus loin.</title>
+  <link rel="stylesheet" href="src/styles/theme.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">Prisme</div>
+      <nav class="nav">
+        <a href="#services">Services</a>
+        <a href="#approche">Approche</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container container-sm">
+    <h1>Faites plus simple. Voyez plus loin.</h1>
+    <p class="hero-description">
+      Vous passez du temps sur des tâches répétitives. Vos données sont dispersées. Vous aimeriez explorer l'IA mais ne savez pas par où commencer.
+    </p>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg" onclick="openQuestionnaire()">
+        Diagnostic gratuit
+      </button>
+      <button class="btn btn-secondary btn-lg" onclick="openCalendly()">
+        Réserver un appel
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Problèmes -->
+<section class="problems">
+  <div class="container container-sm">
+    <h2>Ce qui vous ralentit</h2>
+    <div class="problems-grid">
+      <div class="problem-card">
+        <div class="problem-icon">⏰</div>
+        <h3>Temps perdu</h3>
+        <p>Des tâches répétitives qui consomment vos meilleures heures.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🔄</div>
+        <h3>Processus manuels</h3>
+        <p>Pas d'évolution. Risque d'erreurs. Pas de scalabilité.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">📊</div>
+        <h3>Données dispersées</h3>
+        <p>Informations dans plusieurs outils qui ne communiquent pas.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">🤔</div>
+        <h3>Complexité perçue</h3>
+        <p>L'automatisation et l'IA semblent réservées aux grands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Approche -->
+<section id="approche" class="approach">
+  <div class="container container-sm">
+    <h2>Notre approche</h2>
+    <div class="approach-steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Comprendre</h3>
+        <p>On analyse vos workflows, vos outils, vos vrais blocages.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Identifier</h3>
+        <p>On détecte les opportunités d'automatisation qui créent vraiment de la valeur.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Mettre en place</h3>
+        <p>On déploie les solutions progressivement, de façon à ce que ça marche vraiment.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Optimiser</h3>
+        <p>On affine continuellement. Vous ne vous contentez pas d'implémenter, vous progressez.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="services">
+  <div class="container container-sm">
+    <h2>Ce qu'on fait</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Audit et diagnostic</h3>
+        <p>Analyse de vos processus, identification des tâches automatisables, recommandations concrètes.</p>
+      </div>
+      <div class="service-card">
+        <h3>Stratégie d'automatisation</h3>
+        <p>Feuille de route adaptée à votre réalité, avec priorités et étapes claires.</p>
+      </div>
+      <div class="service-card">
+        <h3>Intégration et déploiement</h3>
+        <p>Configuration des workflows, intégration des outils, mise en place des solutions.</p>
+      </div>
+      <div class="service-card">
+        <h3>Formation et support</h3>
+        <p>Formation de votre équipe, documentation, support pour maîtriser les nouveaux processus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Us -->
+<section class="why-us">
+  <div class="container container-sm">
+    <h2>Pourquoi Prisme</h2>
+    <div class="why-grid">
+      <div class="why-block">
+        <h3>Pragmatique</h3>
+        <p>Pas de technologie pour la technologie. Que des solutions qui créent de la vraie valeur.</p>
+      </div>
+      <div class="why-block">
+        <h3>Pas de diplôme, juste du vrai</h3>
+        <p>Je n'ai pas de master en informatique. Je viens du terrain. Je sais ce qui marche vraiment.</p>
+      </div>
+      <div class="why-block">
+        <h3>Réaliste</h3>
+        <p>Pas de révolution du jour au lendemain. Des changements progressifs, maîtrisés, durables.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container container-sm text-center">
+    <h2>Prêt à simplifier votre opération ?</h2>
+    <p>Commençons par un diagnostic. 30 minutes, sans engagement.</p>
+    <button class="btn btn-primary btn-lg" onclick="openQuestionnaire()">
+      Lancer le diagnostic
+    </button>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+  <div class="container container-sm">
+    <h2 class="text-center">Parlons de votre projet</h2>
+    <div class="contact-info">
+      <div class="contact-block">
+        <p class="contact-label">Email</p>
+        <a href="mailto:bigotcome@gmail.com" class="contact-link">bigotcome@gmail.com</a>
+      </div>
+      <div class="contact-block">
+        <p class="contact-label">Téléphone</p>
+        <a href="tel:+33783507363" class="contact-link">07 83 50 73 63</a>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top: var(--space-12);">
+      <button class="btn btn-primary btn-lg" onclick="openCalendly()">
+        Réserver un rendez-vous
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Prisme</h4>
+        <p>Faites plus simple. Voyez plus loin.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Navigation</h4>
+        <a href="#services">Services</a>
+        <a href="#approche">Approche</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-section">
+        <h4>Légal</h4>
+        <a href="legal.html">Mentions légales</a>
+        <a href="privacy.html">Confidentialité</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Prisme. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Modales -->
+<div id="questionnaire-wrapper" class="questionnaire-wrapper"></div>
+<div id="diagnostic-modal" class="diagnostic-wrapper"></div>
+<div class="calendly-overlay" onclick="closeCalendly()"></div>
+<div class="calendly-panel">
+  <div class="calendly-header">
+    <h2>Réserver</h2>
+    <button class="calendly-close" onclick="closeCalendly()">×</button>
+  </div>
+  <div style="padding: var(--space-8); flex: 1;">
+    <p>Visitez mon calendrier de disponibilités :</p>
+    <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" class="btn btn-primary" style="display: inline-block; margin-top: var(--space-6);">
+      Ouvrir Calendly
+    </a>
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+  let currentQuestion = 0;
+  let responses = {};
+
+  const questions = [
+    { id: 'activity', type: 'text', label: 'Quelle est votre activité ?', placeholder: 'Ex: Plomberie, Design, Conseil...' },
+    { id: 'painPoints', type: 'textarea', label: 'Quelles tâches vous prennent le plus de temps ?', placeholder: 'Décrivez les travaux répétitifs...' },
+    { id: 'tools', type: 'text', label: 'Quels outils utilisez-vous actuellement ?', placeholder: 'Ex: Excel, Google Drive, Zapier...' },
+    { id: 'email', type: 'email', label: 'Votre email pour le diagnostic', placeholder: 'exemple@email.com' }
+  ];
+
+  function openQuestionnaire() {
+    currentQuestion = 0;
+    responses = {};
+    const wrapper = document.getElementById('questionnaire-wrapper');
+    wrapper.innerHTML = renderQuestionnaire();
+    wrapper.classList.add('active');
+  }
+
+  function renderQuestionnaire() {
+    const q = questions[currentQuestion];
+    const isLast = currentQuestion === questions.length - 1;
+
+    let inputHtml = '';
+    if (q.type === 'textarea') {
+      inputHtml = `<textarea id="answer" placeholder="${q.placeholder}" required></textarea>`;
+    } else {
+      inputHtml = `<input type="${q.type}" id="answer" placeholder="${q.placeholder}" required />`;
+    }
+
+    return `
+      <div class="questionnaire-modal">
+        <div class="questionnaire-header">
+          <h2>Diagnostic</h2>
+          <button class="questionnaire-close" onclick="closeQuestionnaire()">×</button>
+        </div>
+        <div class="questionnaire-progress">
+          ${questions.map((_, i) => `<div class="progress-dot ${i <= currentQuestion ? 'active' : ''} ${i < currentQuestion ? 'completed' : ''}"></div>`).join('')}
+        </div>
+        <div id="questionnaire-content">
+          <div class="questionnaire-question">
+            <label for="answer">${q.label}</label>
+            ${inputHtml}
+          </div>
+        </div>
+        <div class="questionnaire-buttons">
+          ${currentQuestion > 0 ? '<button class="btn btn-secondary" onclick="previousQuestion()">Précédent</button>' : ''}
+          <button class="btn btn-primary" onclick="nextQuestion()">${isLast ? 'Envoyer' : 'Suivant'}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function nextQuestion() {
+    const input = document.getElementById('answer');
+    if (!input.value.trim()) {
+      alert('Veuillez répondre à cette question.');
+      return;
+    }
+    responses[questions[currentQuestion].id] = input.value;
+    if (currentQuestion < questions.length - 1) {
+      currentQuestion++;
+      document.getElementById('questionnaire-wrapper').innerHTML = renderQuestionnaire();
+    } else {
+      submitQuestionnaire();
+    }
+  }
+
+  function previousQuestion() {
+    const input = document.getElementById('answer');
+    responses[questions[currentQuestion].id] = input.value;
+    if (currentQuestion > 0) {
+      currentQuestion--;
+      document.getElementById('questionnaire-wrapper').innerHTML = renderQuestionnaire();
+    }
+  }
+
+  function submitQuestionnaire() {
+    closeQuestionnaire();
+    showDiagnostic();
+  }
+
+  function showDiagnostic() {
+    const diagnostic = generateDiagnostic();
+    const modal = document.getElementById('diagnostic-modal');
+    modal.innerHTML = `
+      <div class="diagnostic-modal">
+        <div class="diagnostic-header">
+          <h2>Votre diagnostic</h2>
+          <button class="diagnostic-close" onclick="closeDiagnostic()">×</button>
+        </div>
+        <div class="diagnostic-content">
+          <div class="diagnostic-section">
+            <h3>Synthèse</h3>
+            <p>${diagnostic.summary}</p>
+          </div>
+          <div class="diagnostic-section">
+            <h3>Prochaines étapes</h3>
+            <p>Je vous contacterai dans les 24h pour approfondir votre diagnostic et discuter des solutions adaptées à votre contexte.</p>
+          </div>
+        </div>
+      </div>
+    `;
+    modal.classList.add('active');
+  }
+
+  function generateDiagnostic() {
+    const activity = responses.activity || 'votre entreprise';
+    return {
+      summary: `Merci pour ce diagnostic. Vos réponses me permettront de comprendre comment l'automatisation et l'IA peuvent vraiment vous aider dans votre activité (${activity}). À bientôt.`
+    };
+  }
+
+  function closeQuestionnaire() {
+    document.getElementById('questionnaire-wrapper').classList.remove('active');
+  }
+
+  function closeDiagnostic() {
+    document.getElementById('diagnostic-modal').classList.remove('active');
+  }
+
+  function openCalendly() {
+    document.querySelector('.calendly-overlay').classList.add('active');
+    document.querySelector('.calendly-panel').classList.add('active');
+  }
+
+  function closeCalendly() {
+    document.querySelector('.calendly-overlay').classList.remove('active');
+    document.querySelector('.calendly-panel').classList.remove('active');
+  }
+
+  // Header scroll
+  window.addEventListener('scroll', () => {
+    const header = document.querySelector('header.header');
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+
+  // Navigation lisse
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href !== '#' && document.querySelector(href)) {
+        e.preventDefault();
+        document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
