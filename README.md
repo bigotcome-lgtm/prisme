@@ -28,8 +28,8 @@ vercel.json           Réglages Vercel
 
 ## Recevoir les réponses du diagnostic
 
-- **Sans webhook (réglage actuel)** : à la fin du diagnostic, le visiteur clique sur « Envoyer par e-mail ». Sa messagerie s'ouvre avec ses réponses déjà remplies, adressées à `bigotcome@gmail.com`. Il peut aussi copier ses réponses.
-- **Avec Make** : créez un scénario Make qui commence par un webhook personnalisé et vous envoie un e-mail. Collez l'URL du webhook dans `integrations.make.webhookUrl` et passez `enabled` à `true`. Les réponses arrivent alors directement, sans action du visiteur. Champs envoyés : `activity`, `painPoints`, `tools`, `timeWasted`, `email`, `sentAt`.
+- **Sans webhook** : à la fin du diagnostic, le visiteur clique sur « Envoyer par e-mail ». Sa messagerie s'ouvre avec ses réponses déjà remplies, adressées à `bigotcome@gmail.com`. Il peut aussi copier ses réponses.
+- **Avec Make (réglage actuel, scénario « Prisme – Diagnostic du site → e-mail »)** : créez un scénario Make qui commence par un webhook personnalisé et vous envoie un e-mail. Collez l'URL du webhook dans `integrations.make.webhookUrl` et passez `enabled` à `true`. Les réponses arrivent alors directement, sans action du visiteur. Champs envoyés : `activity`, `painPoints`, `tools`, `timeWasted`, `email`, `sentAt`.
 
 ## Tester en local
 
