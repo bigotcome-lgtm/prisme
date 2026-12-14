@@ -1,8 +1,4 @@
 {
-  "buildCommand": "echo 'Static site - no build needed'",
-  "outputDirectory": ".",
-  "framework": "static",
-  "env": {
-    "MAKE_WEBHOOK_URL": "@make_webhook_url"
-  }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true
 }

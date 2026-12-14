@@ -1,35 +1,27 @@
 // Configuration centralisée de Prisme
-export const config = {
+// Ce fichier est chargé directement par index.html (pas besoin de build).
+// Modifiez ici : coordonnées, lien Calendly, questions du diagnostic, webhook Make, tarifs.
+
+window.PRISME_CONFIG = {
   brand: {
     name: 'Prisme',
-    slogan: 'Faites plus simple. Voyez plus loin.',
-    description: 'Accompagnement des petites entreprises dans l\'intégration de l\'IA et l\'automatisation des processus'
-  },
-
-  colors: {
-    primary: '#F7F6F2',      // Blanc cassé
-    dark: '#142B3B',         // Bleu nuit
-    accent: '#176B68',       // Vert-bleu profond
-    action: '#E89A56',       // Orange chaud
-    text: '#142B3B',
-    textLight: '#666666',
-    border: '#E8E6E0',
-    background: '#FFFFFF'
+    slogan: 'Notre métier ? Faire briller le vôtre.'
   },
 
   contact: {
     email: 'bigotcome@gmail.com',
     phone: '07 83 50 73 63',
+    phoneLink: '+33783507363',
+    // Le lien Calendly apparaît aussi dans index.html (attribut href des boutons) : modifiez les deux.
     calendly: 'https://calendly.com/bigotcome/rendez-vous-decouverte'
   },
 
   integrations: {
     make: {
-      webhookUrl: process.env.MAKE_WEBHOOK_URL || null,
+      // Collez ici l'URL du webhook Make (https://hook.eu1.make.com/...) puis passez enabled à true.
+      // Tant que ce n'est pas fait, le visiteur envoie ses réponses depuis sa propre messagerie.
+      webhookUrl: '',
       enabled: false
-    },
-    calendly: {
-      url: 'https://calendly.com/bigotcome/rendez-vous-decouverte'
     }
   },
 
@@ -39,78 +31,47 @@ export const config = {
       {
         id: 'activity',
         type: 'text',
-        question: 'Quelle est votre activité principale ?',
-        placeholder: 'Ex: Électricité, Plomberie, Chauffage...',
+        question: 'Quelle est votre activité ?',
+        placeholder: 'Ex. : électricité, agence immobilière, cabinet comptable…',
         required: true
       },
       {
         id: 'painPoints',
         type: 'textarea',
-        question: 'Quelles tâches vous prennent le plus de temps ou sont les plus pénibles ?',
-        placeholder: 'Décrivez les tâches qui vous frustrent...',
+        question: 'Quelles tâches vous prennent le plus de temps ou vous pèsent le plus ?',
+        placeholder: 'Ex. : relancer les devis, ressaisir les commandes, répondre aux mêmes e-mails…',
         required: true
       },
       {
         id: 'tools',
         type: 'textarea',
-        question: 'Quels outils utilisez-vous actuellement ?',
-        placeholder: 'Ex: Excel, facturier, logiciel de gestion...',
+        question: 'Quels outils utilisez-vous aujourd’hui ?',
+        placeholder: 'Ex. : Excel, Gmail, logiciel de facturation…',
         required: false
       },
       {
         id: 'timeWasted',
         type: 'number',
-        question: 'Combien de temps estimez-vous perdre chaque semaine sur ces tâches ? (en heures)',
-        placeholder: 'Ex: 10',
+        question: 'Combien d’heures par semaine estimez-vous perdre sur ces tâches ?',
+        placeholder: 'Ex. : 5',
         required: true
       },
       {
         id: 'email',
         type: 'email',
-        question: 'Votre adresse e-mail',
-        placeholder: 'votre@email.com',
+        question: 'À quelle adresse e-mail puis-je vous répondre ?',
+        placeholder: 'vous@entreprise.fr',
         required: true
       }
     ]
   },
 
   pricing: {
-    enabled: false,  // À activer après configuration
+    enabled: false, // Laisser à false tant que les tarifs ne sont pas fixés.
     rules: {
       minPrice: null,
       maxPrice: null,
       factors: []
     }
-  },
-
-  about: {
-    bio: 'Prisme accompagne les petites entreprises dans l\'intégration de l\'intelligence artificielle et l\'automatisation de leurs processus.\n\nL\'IA et l\'automatisation se développent rapidement, mais beaucoup de petites entreprises ne savent pas comment en tirer parti. Pourtant, dans la plupart des cas, des tâches répétitives et chronophages pourraient être largement simplifiées.\n\nJe crée Prisme pour aider les entrepreneurs à identifier ces opportunités, à comprendre les possibilités réelles, et à mettre en place progressivement les solutions adaptées à leur situation.'
-  },
-
-  interventionAreas: [
-    {
-      title: 'Conseil et diagnostic',
-      description: 'Identifier vos processus, vos points de friction et vos opportunités d\'amélioration.'
-    },
-    {
-      title: 'Automatisation des processus',
-      description: 'Mettre en place des automatisations pour réduire le travail manuel et gagner du temps.'
-    },
-    {
-      title: 'Intégration de l\'IA',
-      description: 'Découvrir comment l\'intelligence artificielle peut simplifier et accélérer votre travail.'
-    },
-    {
-      title: 'Agents IA',
-      description: 'Mettre en place des solutions avancées pour des automations complexes et intelligentes.'
-    }
-  ],
-
-  methodology: [
-    { step: 1, title: 'Comprendre', description: 'On étudie le fonctionnement de votre entreprise et vos workflows.' },
-    { step: 2, title: 'Identifier', description: 'On repère les tâches et processus qui peuvent être améliorés.' },
-    { step: 3, title: 'Étudier', description: 'On analyse les solutions adaptées à votre situation.' },
-    { step: 4, title: 'Mettre en place', description: 'On déploie et configure les automatisations retenues.' },
-    { step: 5, title: 'Ajuster', description: 'On affine et optimise selon vos besoins réels.' }
-  ]
+  }
 };

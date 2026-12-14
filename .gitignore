@@ -30,3 +30,6 @@ build/
 
 # Notes privées (non publiées)
 notes-prives/
+
+# Réglages locaux de Claude Code
+.claude/
