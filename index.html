@@ -78,20 +78,24 @@
       </noscript>
     </div>
 
-    <figure class="prism-scene" id="prism-scene">
-      <svg viewBox="0 0 600 450" role="img" aria-labelledby="scene-title">
-        <title id="scene-title">Des tâches répétitives entrent dans le prisme et en ressortent automatisées.</title>
-        <path id="scene-beam" class="scene-beam" d="M0 270 L244 222"/>
-        <path class="scene-inner" d="M244 222 L376 210"/>
-        <g class="scene-out"><path class="scene-ray" d="M376 210 L585 90"/><circle class="tick" cx="585" cy="90" r="5"/><text x="585" y="74" text-anchor="end">Relance envoyée</text></g>
-        <g class="scene-out"><path class="scene-ray" d="M376 210 L585 170"/><circle class="tick" cx="585" cy="170" r="5"/><text x="585" y="154" text-anchor="end">Commande enregistrée</text></g>
-        <g class="scene-out"><path class="scene-ray" d="M376 210 L585 250"/><circle class="tick" cx="585" cy="250" r="5"/><text x="585" y="234" text-anchor="end">E-mails triés</text></g>
-        <g class="scene-out"><path class="scene-ray" d="M376 210 L585 330"/><circle class="tick" cx="585" cy="330" r="5"/><text x="585" y="314" text-anchor="end">Facture créée</text></g>
-        <path class="scene-prism" d="M310 40 440 400H180Z"/>
-        <path class="scene-core" d="M310 40V400"/>
-        <g class="scene-chip" id="scene-chip" opacity="0"><rect x="-80" y="-19" width="160" height="38" rx="19"/><text text-anchor="middle" y="5">Relancer un devis</text></g>
-      </svg>
-      <figcaption class="scene-caption">Survolez la scène : la lumière suit votre souris.</figcaption>
+    <figure class="demo" id="demo" aria-label="Exemple : une matinée de tâches répétitives, avant et après automatisation">
+      <div class="demo-head">
+        <p class="demo-title">Un lundi matin dans une PME</p>
+        <div class="demo-switch" role="group" aria-label="Choisir la version">
+          <button type="button" data-mode="manual" aria-pressed="true">Aujourd’hui</button>
+          <button type="button" data-mode="auto" aria-pressed="false">Avec Prisme</button>
+        </div>
+      </div>
+      <ul class="demo-list">
+        <li><span class="demo-check" aria-hidden="true"></span><span class="demo-task">Relancer 6 devis restés sans réponse</span><span class="demo-meta"><span class="m-manual">45 min</span><span class="m-auto">Envoyées</span></span></li>
+        <li><span class="demo-check" aria-hidden="true"></span><span class="demo-task">Ressaisir 12 commandes dans le tableur</span><span class="demo-meta"><span class="m-manual">1 h 10</span><span class="m-auto">Enregistrées</span></span></li>
+        <li><span class="demo-check" aria-hidden="true"></span><span class="demo-task">Trier 38 e-mails entrants</span><span class="demo-meta"><span class="m-manual">50 min</span><span class="m-auto">Triés</span></span></li>
+        <li><span class="demo-check" aria-hidden="true"></span><span class="demo-task">Préparer 4 factures</span><span class="demo-meta"><span class="m-manual">35 min</span><span class="m-auto">Créées</span></span></li>
+      </ul>
+      <div class="demo-foot">
+        <p class="demo-total"><span class="m-manual"><strong>3 h 20</strong> de tâches répétitives</span><span class="m-auto"><strong>10 min</strong> pour tout vérifier</span></p>
+        <p class="demo-note">Exemple pour illustrer, pas un résultat client.</p>
+      </div>
     </figure>
   </div>
 </section>
@@ -322,10 +326,6 @@
 
 <!-- Appel à l'action -->
 <section class="cta-band">
-  <svg class="cta-rays" viewBox="0 0 520 520" aria-hidden="true">
-    <path d="M0 300 L200 260"/><path d="M260 120 360 400H160Z"/>
-    <path class="lit" d="M320 250 L520 150"/><path d="M320 250 L520 230"/><path d="M320 250 L520 310"/><path d="M320 250 L520 390"/>
-  </svg>
   <div class="container">
     <div>
       <h2>Combien de temps pourriez-vous gagner ?</h2>
@@ -769,69 +769,39 @@
 
   ['calc-hours', 'calc-people', 'calc-rate'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
 
-  /* ---------- Prisme interactif de l'accroche ---------- */
+  /* ---------- Démo avant / après de l'accroche ---------- */
 
-  const scene = document.getElementById('prism-scene');
-  const beam = document.getElementById('scene-beam');
-  const chip = document.getElementById('scene-chip');
-  const chipText = chip.querySelector('text');
-  const chipRect = chip.querySelector('rect');
-  const outputs = [...scene.querySelectorAll('.scene-out')];
-  const TASKS = ['Relancer un devis', 'Ressaisir une commande', 'Trier les e-mails', 'Faire une facture'];
-  const ENTRY = { x: 244, y: 222 };
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let beamStartY = 270, targetStartY = 270;
-  let sceneVisible = true, taskIndex = 0, phaseStart = 0;
+  const demo = document.getElementById('demo');
+  const demoButtons = [...demo.querySelectorAll('[data-mode]')];
+  let demoTimer = null;
 
-  function setChipText(text) {
-    chipText.textContent = text;
-    const width = Math.ceil(chipText.getComputedTextLength()) + 36;
-    chipRect.setAttribute('x', -width / 2);
-    chipRect.setAttribute('width', width);
+  function setDemoMode(mode) {
+    demo.classList.toggle('is-auto', mode === 'auto');
+    demoButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
   }
 
-  // La lumière suit la souris : le rayon d'entrée change d'angle.
-  document.querySelector('.hero').addEventListener('pointermove', (e) => {
-    const box = scene.getBoundingClientRect();
-    const ratio = Math.min(Math.max((e.clientY - box.top) / box.height, 0), 1);
-    targetStartY = 150 + ratio * 260;
-  });
+  function stopDemoCycle() {
+    clearInterval(demoTimer);
+    demoTimer = null;
+  }
 
-  function frame(now) {
-    if (sceneVisible && !document.hidden) {
-      beamStartY += (targetStartY - beamStartY) * 0.08;
-      beam.setAttribute('d', `M0 ${beamStartY.toFixed(1)} L${ENTRY.x} ${ENTRY.y}`);
+  demoButtons.forEach(b => b.addEventListener('click', () => {
+    stopDemoCycle();
+    setDemoMode(b.dataset.mode);
+  }));
 
-      const CYCLE = 2600, TRAVEL = 1500;
-      if (!phaseStart) { phaseStart = now; setChipText(TASKS[taskIndex]); }
-      const t = now - phaseStart;
-      if (t < TRAVEL) {
-        // La tâche glisse le long du rayon jusqu'au prisme.
-        const p = 1 - Math.pow(1 - t / TRAVEL, 3);
-        const x = 70 + (ENTRY.x - 70) * p;
-        const y = beamStartY + (ENTRY.y - beamStartY) * (x / ENTRY.x);
-        chip.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(1 - p * 0.35).toFixed(3)})`);
-        chip.setAttribute('opacity', p > 0.85 ? ((1 - p) / 0.15).toFixed(2) : Math.min(t / 200, 1).toFixed(2));
-      } else if (t < CYCLE) {
-        chip.setAttribute('opacity', '0');
-        scene.classList.add('is-busy');
-        outputs[taskIndex].classList.add('is-lit');
-      } else {
-        scene.classList.remove('is-busy');
-        taskIndex = (taskIndex + 1) % TASKS.length;
-        if (taskIndex === 0) outputs.forEach(o => o.classList.remove('is-lit'));
-        phaseStart = now;
-        setChipText(TASKS[taskIndex]);
+  // Bascule seule tant que personne n'a cliqué, et seulement quand la démo est visible.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let userTookOver = false;
+    demoButtons.forEach(b => b.addEventListener('click', () => { userTookOver = true; }));
+    new IntersectionObserver(entries => {
+      if (userTookOver) return;
+      if (entries[0].isIntersecting && !demoTimer) {
+        demoTimer = setInterval(() => setDemoMode(demo.classList.contains('is-auto') ? 'manual' : 'auto'), 3800);
+      } else if (!entries[0].isIntersecting) {
+        stopDemoCycle();
       }
-    }
-    requestAnimationFrame(frame);
-  }
-
-  if (reduceMotion) {
-    outputs.forEach(o => o.classList.add('is-lit'));
-  } else {
-    new IntersectionObserver(entries => { sceneVisible = entries[0].isIntersecting; }).observe(scene);
-    requestAnimationFrame(frame);
+    }, { threshold: 0.4 }).observe(demo);
   }
 
   /* ---------- Approche : le rayon avance avec le défilement ---------- */
