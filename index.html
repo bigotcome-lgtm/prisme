@@ -64,8 +64,8 @@
 
 <!-- Accroche -->
 <section class="hero" id="top">
-  <div class="container hero-grid">
-    <div>
+  <div class="container">
+    <div class="hero-text">
       <h1><span class="line">Notre métier ?</span> <span class="line">Faire briller le vôtre.</span></h1>
       <p class="hero-description">Prisme aide les PME à automatiser leurs tâches répétitives (relances, devis, saisie, e-mails) avec des outils simples et l’IA. Vos équipes passent moins de temps sur l’administratif, et plus sur leur vrai métier.</p>
       <div class="hero-cta">
@@ -78,25 +78,6 @@
       </noscript>
     </div>
 
-    <figure class="demo" id="demo" aria-label="Exemple : une matinée de tâches répétitives, avant et après automatisation">
-      <div class="demo-head">
-        <p class="demo-title">Un lundi matin dans une PME</p>
-        <div class="demo-switch" role="group" aria-label="Choisir la version">
-          <button type="button" data-mode="manual" aria-pressed="true">Aujourd’hui</button>
-          <button type="button" data-mode="auto" aria-pressed="false">Avec Prisme</button>
-        </div>
-      </div>
-      <ul class="demo-list">
-        <li><span class="demo-check" aria-hidden="true"></span><span class="demo-task">Relancer 6 devis restés sans réponse</span><span class="demo-meta"><span class="m-manual">45 min</span><span class="m-auto">Envoyées</span></span></li>
-        <li><span class="demo-check" aria-hidden="true"></span><span class="demo-task">Ressaisir 12 commandes dans le tableur</span><span class="demo-meta"><span class="m-manual">1 h 10</span><span class="m-auto">Enregistrées</span></span></li>
-        <li><span class="demo-check" aria-hidden="true"></span><span class="demo-task">Trier 38 e-mails entrants</span><span class="demo-meta"><span class="m-manual">50 min</span><span class="m-auto">Triés</span></span></li>
-        <li><span class="demo-check" aria-hidden="true"></span><span class="demo-task">Préparer 4 factures</span><span class="demo-meta"><span class="m-manual">35 min</span><span class="m-auto">Créées</span></span></li>
-      </ul>
-      <div class="demo-foot">
-        <p class="demo-total"><span class="m-manual"><strong>3 h 20</strong> de tâches répétitives</span><span class="m-auto"><strong>10 min</strong> pour tout vérifier</span></p>
-        <p class="demo-note">Exemple pour illustrer, pas un résultat client.</p>
-      </div>
-    </figure>
   </div>
 </section>
 
@@ -176,41 +157,8 @@
   </div>
 </section>
 
-<!-- Calculateur -->
-<section class="calculator" id="calcul">
-  <div class="container">
-    <div class="section-head">
-      <h2>Combien vous coûtent vos tâches répétitives ?</h2>
-      <p>Faites glisser les curseurs : le calcul se met à jour en direct.</p>
-    </div>
-    <div class="calc">
-      <div class="calc-inputs">
-        <div class="calc-field">
-          <label for="calc-hours">Heures perdues par semaine, par personne <output id="calc-hours-out" for="calc-hours">5 h</output></label>
-          <input type="range" id="calc-hours" min="1" max="20" step="1" value="5">
-        </div>
-        <div class="calc-field">
-          <label for="calc-people">Personnes concernées <output id="calc-people-out" for="calc-people">2</output></label>
-          <input type="range" id="calc-people" min="1" max="20" step="1" value="2">
-        </div>
-        <div class="calc-field">
-          <label for="calc-rate">Coût d’une heure de travail <output id="calc-rate-out" for="calc-rate">30 €</output></label>
-          <input type="range" id="calc-rate" min="15" max="80" step="5" value="30">
-        </div>
-      </div>
-      <div class="calc-result" aria-live="polite">
-        <p>Ces tâches vous coûtent chaque année environ</p>
-        <p class="calc-figure"><span id="calc-euros">14 100</span> <small>€</small></p>
-        <p class="calc-hours"><span id="calc-total-hours">470</span> heures de travail par an</p>
-        <button type="button" class="btn btn-primary" onclick="openQuestionnaireFromCalc()">Savoir ce que je peux automatiser</button>
-        <p class="calc-note">Estimation sur 47 semaines travaillées. Le diagnostic gratuit indique quelle part de ce temps peut réellement être automatisée.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- Approche -->
-<section id="approche" class="approach section-alt">
+<section id="approche" class="approach">
   <div class="container approach-grid">
     <div class="section-head">
       <h2>Mon approche</h2>
@@ -245,46 +193,34 @@
 </section>
 
 <!-- Services -->
-<section id="services" class="services">
+<section id="services" class="services section-alt">
   <div class="container">
     <div class="section-head">
       <h2>Comment je peux vous aider</h2>
       <p>Du premier diagnostic à l’utilisation au quotidien.</p>
     </div>
-    <div class="bento">
-      <article class="bento-card bento-feature bento-wide">
-        <span class="bento-tag">Gratuit pour commencer</span>
+    <div class="services-grid">
+      <article class="service-card">
+        <span class="service-tag">Gratuit pour commencer</span>
         <h3>Diagnostic</h3>
         <p>Un état des lieux de vos tâches répétitives et une liste priorisée des automatisations possibles, avec le temps que chacune peut vous faire gagner.</p>
       </article>
-      <article class="bento-card">
-        <span class="bento-tag">Sur devis</span>
+      <article class="service-card">
+        <span class="service-tag">Sur devis</span>
         <h3>Mise en place</h3>
         <p>Je connecte vos outils entre eux et j’automatise les tâches retenues, en m’appuyant autant que possible sur ce que vous utilisez déjà.</p>
       </article>
-      <article class="bento-card">
-        <span class="bento-tag">Pour votre équipe</span>
+      <article class="service-card">
+        <span class="service-tag">Pour votre équipe</span>
         <h3>Prise en main</h3>
         <p>Je montre à votre équipe comment fonctionnent les nouvelles automatisations, pour qu’elle les utilise en confiance.</p>
-      </article>
-      <article class="bento-card bento-wide">
-        <span class="bento-tag">Exemples</span>
-        <h3>Ce que l’on peut automatiser</h3>
-        <ul class="chips">
-          <li>Relancer les devis restés sans réponse</li>
-          <li>Créer la facture dès qu’un devis est accepté</li>
-          <li>Trier les e-mails et préparer des réponses avec l’IA</li>
-          <li>Rassembler les demandes de contact</li>
-          <li>Envoyer les rappels de rendez-vous</li>
-          <li>Synchroniser vos fichiers clients</li>
-        </ul>
       </article>
     </div>
   </div>
 </section>
 
 <!-- Qui suis-je -->
-<section id="qui-suis-je" class="about section-alt">
+<section id="qui-suis-je" class="about">
   <div class="container about-grid">
     <div>
       <div class="section-head">
@@ -298,40 +234,6 @@
       <p>Je vous aide à comprendre ce qui est réellement possible, puis à mettre en place progressivement les solutions adaptées à votre situation.</p>
       <p class="about-sign">Côme Bigot, fondateur de Prisme</p>
     </div>
-  </div>
-</section>
-
-<!-- Pourquoi Prisme -->
-<section class="why-us">
-  <div class="container">
-    <div class="section-head">
-      <h2>Pourquoi travailler avec Prisme</h2>
-    </div>
-    <div class="why-grid">
-      <div class="why-block">
-        <h3>Des gains concrets</h3>
-        <p>Chaque automatisation proposée répond à un besoin précis : du temps récupéré, moins d’erreurs, moins d’oublis.</p>
-      </div>
-      <div class="why-block">
-        <h3>Des solutions à votre taille</h3>
-        <p>Des outils simples, adaptés à une PME, que votre équipe peut comprendre et utiliser au quotidien.</p>
-      </div>
-      <div class="why-block">
-        <h3>Un seul interlocuteur</h3>
-        <p>Vous travaillez directement avec moi, du premier échange jusqu’à la mise en place.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Appel à l'action -->
-<section class="cta-band">
-  <div class="container">
-    <div>
-      <h2>Combien de temps pourriez-vous gagner ?</h2>
-      <p>Répondez à 5 questions sur votre activité. Je vous réponds personnellement avec de premières pistes d’automatisation. C’est gratuit et sans engagement.</p>
-    </div>
-    <button type="button" class="btn btn-primary btn-lg" onclick="openQuestionnaire()">Faire mon diagnostic gratuit</button>
   </div>
 </section>
 
@@ -399,7 +301,8 @@
       <h2>Parlons de votre projet</h2>
       <p>Le plus simple : un rendez-vous découverte de 30 minutes par téléphone, gratuit.</p>
       <div class="hero-cta">
-        <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Réserver un rendez-vous découverte</a>
+        <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Réserver un rendez-vous</a>
+        <button type="button" class="btn btn-secondary btn-lg" onclick="openQuestionnaire()">Faire mon diagnostic gratuit</button>
       </div>
     </div>
     <div class="contact-lines">
@@ -744,66 +647,6 @@
     card.setAttribute('aria-pressed', card.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
   }
 
-  /* ---------- Calculateur ---------- */
-
-  const WORKED_WEEKS = 47;
-  const euro = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
-
-  function updateCalc() {
-    const hours = Number(document.getElementById('calc-hours').value);
-    const people = Number(document.getElementById('calc-people').value);
-    const rate = Number(document.getElementById('calc-rate').value);
-    const totalHours = Math.round(hours * people * WORKED_WEEKS);
-    document.getElementById('calc-hours-out').textContent = hours + ' h';
-    document.getElementById('calc-people-out').textContent = people;
-    document.getElementById('calc-rate-out').textContent = rate + ' €';
-    document.getElementById('calc-total-hours').textContent = euro.format(totalHours);
-    document.getElementById('calc-euros').textContent = euro.format(totalHours * rate);
-  }
-
-  function openQuestionnaireFromCalc() {
-    openQuestionnaire();
-    // Reprend le nombre d'heures du calculateur dans le diagnostic, si la personne ne l'a pas encore indiqué.
-    if (!responses.timeWasted) responses.timeWasted = document.getElementById('calc-hours').value;
-  }
-
-  ['calc-hours', 'calc-people', 'calc-rate'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
-
-  /* ---------- Démo avant / après de l'accroche ---------- */
-
-  const demo = document.getElementById('demo');
-  const demoButtons = [...demo.querySelectorAll('[data-mode]')];
-  let demoTimer = null;
-
-  function setDemoMode(mode) {
-    demo.classList.toggle('is-auto', mode === 'auto');
-    demoButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
-  }
-
-  function stopDemoCycle() {
-    clearInterval(demoTimer);
-    demoTimer = null;
-  }
-
-  demoButtons.forEach(b => b.addEventListener('click', () => {
-    stopDemoCycle();
-    setDemoMode(b.dataset.mode);
-  }));
-
-  // Bascule seule tant que personne n'a cliqué, et seulement quand la démo est visible.
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let userTookOver = false;
-    demoButtons.forEach(b => b.addEventListener('click', () => { userTookOver = true; }));
-    new IntersectionObserver(entries => {
-      if (userTookOver) return;
-      if (entries[0].isIntersecting && !demoTimer) {
-        demoTimer = setInterval(() => setDemoMode(demo.classList.contains('is-auto') ? 'manual' : 'auto'), 3800);
-      } else if (!entries[0].isIntersecting) {
-        stopDemoCycle();
-      }
-    }, { threshold: 0.4 }).observe(demo);
-  }
-
   /* ---------- Approche : le rayon avance avec le défilement ---------- */
 
   const timeline = document.getElementById('timeline');
@@ -818,15 +661,6 @@
     });
   }
 
-  /* ---------- Services : la lumière suit la souris sur les cartes ---------- */
-
-  document.querySelectorAll('.bento-card').forEach(card => {
-    card.addEventListener('pointermove', (e) => {
-      const box = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - box.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - box.top) + 'px');
-    });
-  });
 
   /* ---------- Défilement ---------- */
 
@@ -854,7 +688,6 @@
   document.getElementById('year').textContent = new Date().getFullYear();
   initCookieBanner();
   updateThemeToggleLabel();
-  updateCalc();
   window.addEventListener('resize', updateTimeline);
   onScroll();
 </script>
