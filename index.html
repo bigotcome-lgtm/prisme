@@ -31,6 +31,7 @@
   </script>
   <link rel="stylesheet" href="src/styles/theme.css">
   <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
   <!-- Mesure d'audience Vercel, sans cookie. À activer dans Vercel : projet > Analytics > Enable. -->
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -42,7 +43,7 @@
 <header class="header">
   <div class="container">
     <div class="header-content">
-      <a href="#top" class="logo" aria-label="Prisme, retour en haut de page">Prisme</a>
+      <a href="#top" class="logo" aria-label="Prisme, retour en haut de page">Pr<svg class="logo-i" viewBox="0 0 16 30" aria-hidden="true"><path class="prism" d="M8 2 15 28.5H1Z"/><path class="light" d="M8 2v26.5"/></svg>sme</a>
       <nav class="nav" aria-label="Navigation principale">
         <a href="#approche">Approche</a>
         <a href="#services">Services</a>
@@ -63,131 +64,245 @@
 
 <!-- Accroche -->
 <section class="hero" id="top">
-  <div class="container container-sm">
-    <h1>Notre métier ? Faire briller le vôtre.</h1>
-    <p class="hero-description">
-      Prisme aide les PME à automatiser leurs tâches répétitives (relances, devis, saisie, e-mails) avec des outils simples et l’IA. Vos équipes passent moins de temps sur l’administratif, et plus sur leur vrai métier.
-    </p>
-    <div class="hero-cta">
-      <button type="button" class="btn btn-primary btn-lg" onclick="openQuestionnaire()">
-        Faire mon diagnostic gratuit
-      </button>
-      <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
-        Prendre rendez-vous
-      </a>
+  <div class="container hero-grid">
+    <div>
+      <h1><span class="line">Notre métier ?</span> <span class="line">Faire briller le vôtre.</span></h1>
+      <p class="hero-description">Prisme aide les PME à automatiser leurs tâches répétitives (relances, devis, saisie, e-mails) avec des outils simples et l’IA. Vos équipes passent moins de temps sur l’administratif, et plus sur leur vrai métier.</p>
+      <div class="hero-cta">
+        <button type="button" class="btn btn-primary btn-lg" onclick="openQuestionnaire()">Faire mon diagnostic gratuit</button>
+        <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Prendre rendez-vous</a>
+      </div>
+      <p class="hero-note">5 questions, 2 minutes. Je vous réponds personnellement.</p>
+      <noscript>
+        <p class="hero-note">Le diagnostic a besoin de JavaScript. Vous pouvez aussi m’écrire directement à <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a>.</p>
+      </noscript>
     </div>
-    <p class="hero-note">5 questions, 2 minutes. Je vous réponds personnellement.</p>
-    <noscript>
-      <p class="hero-note">Le diagnostic a besoin de JavaScript. Vous pouvez aussi m’écrire directement à <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a>.</p>
-    </noscript>
+
+    <figure class="prism-scene" id="prism-scene">
+      <svg viewBox="0 0 600 450" role="img" aria-labelledby="scene-title">
+        <title id="scene-title">Des tâches répétitives entrent dans le prisme et en ressortent automatisées.</title>
+        <path id="scene-beam" class="scene-beam" d="M0 270 L244 222"/>
+        <path class="scene-inner" d="M244 222 L376 210"/>
+        <g class="scene-out"><path class="scene-ray" d="M376 210 L585 90"/><circle class="tick" cx="585" cy="90" r="5"/><text x="585" y="74" text-anchor="end">Relance envoyée</text></g>
+        <g class="scene-out"><path class="scene-ray" d="M376 210 L585 170"/><circle class="tick" cx="585" cy="170" r="5"/><text x="585" y="154" text-anchor="end">Commande enregistrée</text></g>
+        <g class="scene-out"><path class="scene-ray" d="M376 210 L585 250"/><circle class="tick" cx="585" cy="250" r="5"/><text x="585" y="234" text-anchor="end">E-mails triés</text></g>
+        <g class="scene-out"><path class="scene-ray" d="M376 210 L585 330"/><circle class="tick" cx="585" cy="330" r="5"/><text x="585" y="314" text-anchor="end">Facture créée</text></g>
+        <path class="scene-prism" d="M310 40 440 400H180Z"/>
+        <path class="scene-core" d="M310 40V400"/>
+        <g class="scene-chip" id="scene-chip" opacity="0"><rect x="-80" y="-19" width="160" height="38" rx="19"/><text text-anchor="middle" y="5">Relancer un devis</text></g>
+      </svg>
+      <figcaption class="scene-caption">Survolez la scène : la lumière suit votre souris.</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- Problèmes -->
+<!-- Avant / après -->
 <section class="problems section-alt">
-  <div class="container container-sm">
-    <h2>Ce qui vous ralentit</h2>
-    <div class="problems-grid">
-      <div class="problem-card">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <h3>Du temps perdu</h3>
-        <p>Des tâches répétitives qui grignotent vos meilleures heures.</p>
+  <div class="container">
+    <div class="section-head">
+      <h2>Ce qui vous ralentit</h2>
+      <p>Retournez chaque carte pour voir ce que l’automatisation change.</p>
+    </div>
+    <div class="flip-grid">
+      <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
+        <span class="flip-inner">
+          <span class="flip-face flip-front">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <h3>Du temps perdu</h3>
+            <p>Des tâches répétitives qui grignotent vos meilleures heures.</p>
+            <span class="flip-label">Aujourd’hui</span>
+          </span>
+          <span class="flip-face flip-back">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg>
+            <h3>Ça tourne tout seul</h3>
+            <p>Les tâches répétitives s’exécutent en arrière-plan, sans que vous ayez à y penser.</p>
+            <span class="flip-label">Avec Prisme</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
+        <span class="flip-inner">
+          <span class="flip-face flip-front">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg>
+            <h3>Des ressaisies</h3>
+            <p>Copier-coller, oublis, fautes de frappe : chaque étape manuelle est un risque d’erreur.</p>
+            <span class="flip-label">Aujourd’hui</span>
+          </span>
+          <span class="flip-face flip-back">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg>
+            <h3>Saisi une seule fois</h3>
+            <p>L’information est saisie une fois, puis transmise automatiquement là où elle doit aller.</p>
+            <span class="flip-label">Avec Prisme</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
+        <span class="flip-inner">
+          <span class="flip-face flip-front">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="15" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/></svg>
+            <h3>Des outils qui ne se parlent pas</h3>
+            <p>Vos informations sont dispersées entre plusieurs logiciels et fichiers.</p>
+            <span class="flip-label">Aujourd’hui</span>
+          </span>
+          <span class="flip-face flip-back">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg>
+            <h3>Des outils reliés</h3>
+            <p>Vos logiciels échangent leurs données entre eux, sans copier-coller.</p>
+            <span class="flip-label">Avec Prisme</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
+        <span class="flip-inner">
+          <span class="flip-face flip-front">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>
+            <h3>Ne pas savoir par où commencer</h3>
+            <p>L’automatisation et l’IA semblent réservées aux grandes entreprises.</p>
+            <span class="flip-label">Aujourd’hui</span>
+          </span>
+          <span class="flip-face flip-back">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg>
+            <h3>Un point de départ clair</h3>
+            <p>Un diagnostic gratuit pour savoir quoi automatiser en premier.</p>
+            <span class="flip-label">Avec Prisme</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Calculateur -->
+<section class="calculator" id="calcul">
+  <div class="container">
+    <div class="section-head">
+      <h2>Combien vous coûtent vos tâches répétitives ?</h2>
+      <p>Faites glisser les curseurs : le calcul se met à jour en direct.</p>
+    </div>
+    <div class="calc">
+      <div class="calc-inputs">
+        <div class="calc-field">
+          <label for="calc-hours">Heures perdues par semaine, par personne <output id="calc-hours-out" for="calc-hours">5 h</output></label>
+          <input type="range" id="calc-hours" min="1" max="20" step="1" value="5">
+        </div>
+        <div class="calc-field">
+          <label for="calc-people">Personnes concernées <output id="calc-people-out" for="calc-people">2</output></label>
+          <input type="range" id="calc-people" min="1" max="20" step="1" value="2">
+        </div>
+        <div class="calc-field">
+          <label for="calc-rate">Coût d’une heure de travail <output id="calc-rate-out" for="calc-rate">30 €</output></label>
+          <input type="range" id="calc-rate" min="15" max="80" step="5" value="30">
+        </div>
       </div>
-      <div class="problem-card">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg>
-        <h3>Des ressaisies</h3>
-        <p>Copier-coller, oublis, fautes de frappe : chaque étape manuelle est un risque d’erreur.</p>
-      </div>
-      <div class="problem-card">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="15" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/></svg>
-        <h3>Des outils qui ne se parlent pas</h3>
-        <p>Vos informations sont dispersées entre plusieurs logiciels et fichiers.</p>
-      </div>
-      <div class="problem-card">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>
-        <h3>Ne pas savoir par où commencer</h3>
-        <p>L’automatisation et l’IA semblent réservées aux grandes entreprises.</p>
+      <div class="calc-result" aria-live="polite">
+        <p>Ces tâches vous coûtent chaque année environ</p>
+        <p class="calc-figure"><span id="calc-euros">14 100</span> <small>€</small></p>
+        <p class="calc-hours"><span id="calc-total-hours">470</span> heures de travail par an</p>
+        <button type="button" class="btn btn-primary" onclick="openQuestionnaireFromCalc()">Savoir ce que je peux automatiser</button>
+        <p class="calc-note">Estimation sur 47 semaines travaillées. Le diagnostic gratuit indique quelle part de ce temps peut réellement être automatisée.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- Approche -->
-<section id="approche" class="approach">
-  <div class="container container-sm">
-    <h2>Mon approche</h2>
-    <ol class="approach-steps">
-      <li class="step">
-        <span class="step-number" aria-hidden="true">1</span>
+<section id="approche" class="approach section-alt">
+  <div class="container approach-grid">
+    <div class="section-head">
+      <h2>Mon approche</h2>
+      <p>Quatre étapes, une automatisation à la fois. Vous gardez la main du début à la fin.</p>
+    </div>
+    <div class="timeline-wrap" id="timeline">
+    <span class="timeline-beam" aria-hidden="true"></span>
+    <ol class="timeline">
+      <li>
+        <span class="timeline-dot" aria-hidden="true">1</span>
         <h3>Comprendre</h3>
         <p>J’échange avec vous pour comprendre comment vous travaillez, avec quels outils, et où vous perdez du temps.</p>
       </li>
-      <li class="step">
-        <span class="step-number" aria-hidden="true">2</span>
+      <li>
+        <span class="timeline-dot" aria-hidden="true">2</span>
         <h3>Identifier</h3>
         <p>Je repère les tâches qui peuvent être automatisées et je les classe selon le temps gagné et la facilité de mise en place.</p>
       </li>
-      <li class="step">
-        <span class="step-number" aria-hidden="true">3</span>
+      <li>
+        <span class="timeline-dot" aria-hidden="true">3</span>
         <h3>Mettre en place</h3>
         <p>J’installe les solutions une par une, en commençant par celles qui vous font gagner le plus de temps, et je les teste avec vous.</p>
       </li>
-      <li class="step">
-        <span class="step-number" aria-hidden="true">4</span>
+      <li>
+        <span class="timeline-dot" aria-hidden="true">4</span>
         <h3>Ajuster</h3>
         <p>On vérifie ensemble ce qui fonctionne au quotidien, et je corrige ce qui doit l’être.</p>
       </li>
     </ol>
+    </div>
   </div>
 </section>
 
 <!-- Services -->
-<section id="services" class="services section-alt">
-  <div class="container container-sm">
-    <h2>Comment je peux vous aider</h2>
-    <div class="services-grid">
-      <div class="service-card">
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-head">
+      <h2>Comment je peux vous aider</h2>
+      <p>Du premier diagnostic à l’utilisation au quotidien.</p>
+    </div>
+    <div class="bento">
+      <article class="bento-card bento-feature bento-wide">
+        <span class="bento-tag">Gratuit pour commencer</span>
         <h3>Diagnostic</h3>
         <p>Un état des lieux de vos tâches répétitives et une liste priorisée des automatisations possibles, avec le temps que chacune peut vous faire gagner.</p>
-      </div>
-      <div class="service-card">
+      </article>
+      <article class="bento-card">
+        <span class="bento-tag">Sur devis</span>
         <h3>Mise en place</h3>
         <p>Je connecte vos outils entre eux et j’automatise les tâches retenues, en m’appuyant autant que possible sur ce que vous utilisez déjà.</p>
-      </div>
-      <div class="service-card">
+      </article>
+      <article class="bento-card">
+        <span class="bento-tag">Pour votre équipe</span>
         <h3>Prise en main</h3>
         <p>Je montre à votre équipe comment fonctionnent les nouvelles automatisations, pour qu’elle les utilise en confiance.</p>
-      </div>
+      </article>
+      <article class="bento-card bento-wide">
+        <span class="bento-tag">Exemples</span>
+        <h3>Ce que l’on peut automatiser</h3>
+        <ul class="chips">
+          <li>Relancer les devis restés sans réponse</li>
+          <li>Créer la facture dès qu’un devis est accepté</li>
+          <li>Trier les e-mails et préparer des réponses avec l’IA</li>
+          <li>Rassembler les demandes de contact</li>
+          <li>Envoyer les rappels de rendez-vous</li>
+          <li>Synchroniser vos fichiers clients</li>
+        </ul>
+      </article>
     </div>
-
-    <h3 class="examples-title">Exemples de tâches que l’on peut automatiser</h3>
-    <ul class="examples-list">
-      <li>Relancer automatiquement les devis restés sans réponse</li>
-      <li>Créer la facture dès qu’un devis est accepté</li>
-      <li>Trier les e-mails entrants et préparer des brouillons de réponse avec l’IA</li>
-      <li>Rassembler les demandes de contact dans un seul tableau de suivi</li>
-      <li>Envoyer les rappels de rendez-vous à vos clients</li>
-      <li>Synchroniser vos fichiers clients entre plusieurs outils</li>
-    </ul>
   </div>
 </section>
 
 <!-- Qui suis-je -->
-<section id="qui-suis-je" class="about">
-  <div class="container container-sm">
-    <h2>Qui suis-je ?</h2>
-    <div class="about-content">
+<section id="qui-suis-je" class="about section-alt">
+  <div class="container about-grid">
+    <div>
+      <div class="section-head">
+        <h2>Qui suis-je ?</h2>
+      </div>
+      <p class="about-quote">Mon rôle : vous aider à repérer ce qui peut être simplifié, et le mettre en place pas à pas.</p>
+    </div>
+    <div class="about-text">
       <p>Je m’appelle Côme Bigot et j’ai créé Prisme pour accompagner les petites entreprises dans l’automatisation de leurs tâches et l’intégration de l’intelligence artificielle.</p>
       <p>L’IA et l’automatisation progressent vite, mais beaucoup de petites entreprises ne savent pas comment en tirer parti. Pourtant, dans la plupart des cas, des tâches répétitives et chronophages pourraient être largement simplifiées.</p>
-      <p>Mon rôle : vous aider à repérer ces opportunités, à comprendre ce qui est réellement possible, et à mettre en place progressivement les solutions adaptées à votre situation.</p>
+      <p>Je vous aide à comprendre ce qui est réellement possible, puis à mettre en place progressivement les solutions adaptées à votre situation.</p>
+      <p class="about-sign">Côme Bigot, fondateur de Prisme</p>
     </div>
   </div>
 </section>
 
 <!-- Pourquoi Prisme -->
-<section class="why-us section-alt">
-  <div class="container container-sm">
-    <h2>Pourquoi travailler avec Prisme</h2>
+<section class="why-us">
+  <div class="container">
+    <div class="section-head">
+      <h2>Pourquoi travailler avec Prisme</h2>
+    </div>
     <div class="why-grid">
       <div class="why-block">
         <h3>Des gains concrets</h3>
@@ -206,20 +321,27 @@
 </section>
 
 <!-- Appel à l'action -->
-<section class="cta-section">
-  <div class="container container-sm">
-    <h2>Combien de temps pourriez-vous gagner ?</h2>
-    <p>Répondez à 5 questions sur votre activité. Je vous réponds personnellement avec de premières pistes d’automatisation. C’est gratuit et sans engagement.</p>
-    <button type="button" class="btn btn-primary btn-lg" onclick="openQuestionnaire()">
-      Faire mon diagnostic gratuit
-    </button>
+<section class="cta-band">
+  <svg class="cta-rays" viewBox="0 0 520 520" aria-hidden="true">
+    <path d="M0 300 L200 260"/><path d="M260 120 360 400H160Z"/>
+    <path class="lit" d="M320 250 L520 150"/><path d="M320 250 L520 230"/><path d="M320 250 L520 310"/><path d="M320 250 L520 390"/>
+  </svg>
+  <div class="container">
+    <div>
+      <h2>Combien de temps pourriez-vous gagner ?</h2>
+      <p>Répondez à 5 questions sur votre activité. Je vous réponds personnellement avec de premières pistes d’automatisation. C’est gratuit et sans engagement.</p>
+    </div>
+    <button type="button" class="btn btn-primary btn-lg" onclick="openQuestionnaire()">Faire mon diagnostic gratuit</button>
   </div>
 </section>
 
 <!-- FAQ -->
 <section id="faq" class="faq section-alt">
-  <div class="container container-sm">
-    <h2>Questions fréquentes</h2>
+  <div class="container faq-grid">
+    <div class="section-head">
+      <h2>Questions fréquentes</h2>
+      <p>Une autre question ? Écrivez-moi à <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a>.</p>
+    </div>
     <div class="faq-container">
       <div class="faq-item">
         <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
@@ -272,23 +394,17 @@
 
 <!-- Contact -->
 <section id="contact" class="contact">
-  <div class="container container-sm">
-    <h2>Parlons de votre projet</h2>
-    <div class="contact-info">
-      <div class="contact-block">
-        <p class="contact-label">E-mail</p>
-        <a href="mailto:bigotcome@gmail.com" class="contact-link">bigotcome@gmail.com</a>
-      </div>
-      <div class="contact-block">
-        <p class="contact-label">Téléphone</p>
-        <a href="tel:+33783507363" class="contact-link">07 83 50 73 63</a>
+  <div class="container contact-grid">
+    <div class="section-head">
+      <h2>Parlons de votre projet</h2>
+      <p>Le plus simple : un rendez-vous découverte de 30 minutes par téléphone, gratuit.</p>
+      <div class="hero-cta">
+        <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Réserver un rendez-vous découverte</a>
       </div>
     </div>
-    <div class="contact-cta">
-      <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
-        Réserver un rendez-vous découverte
-      </a>
-      <p class="contact-note">30 minutes par téléphone, gratuit.</p>
+    <div class="contact-lines">
+      <a href="mailto:bigotcome@gmail.com" class="contact-line"><span>E-mail</span><strong>bigotcome@gmail.com</strong></a>
+      <a href="tel:+33783507363" class="contact-line"><span>Téléphone</span><strong>07 83 50 73 63</strong></a>
     </div>
   </div>
 </section>
@@ -300,7 +416,7 @@
   <div class="container">
     <div class="footer-content">
       <div class="footer-section">
-        <p class="footer-logo">Prisme</p>
+        <p class="logo" aria-label="Prisme">Pr<svg class="logo-i" viewBox="0 0 16 30" aria-hidden="true"><path class="prism" d="M8 2 15 28.5H1Z"/><path class="light" d="M8 2v26.5"/></svg>sme</p>
         <p>Notre métier ? Faire briller le vôtre.</p>
       </div>
       <div class="footer-section">
@@ -622,6 +738,126 @@
     updateThemeToggleLabel();
   }
 
+  /* ---------- Cartes avant / après ---------- */
+
+  function toggleFlip(card) {
+    card.setAttribute('aria-pressed', card.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  }
+
+  /* ---------- Calculateur ---------- */
+
+  const WORKED_WEEKS = 47;
+  const euro = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+
+  function updateCalc() {
+    const hours = Number(document.getElementById('calc-hours').value);
+    const people = Number(document.getElementById('calc-people').value);
+    const rate = Number(document.getElementById('calc-rate').value);
+    const totalHours = Math.round(hours * people * WORKED_WEEKS);
+    document.getElementById('calc-hours-out').textContent = hours + ' h';
+    document.getElementById('calc-people-out').textContent = people;
+    document.getElementById('calc-rate-out').textContent = rate + ' €';
+    document.getElementById('calc-total-hours').textContent = euro.format(totalHours);
+    document.getElementById('calc-euros').textContent = euro.format(totalHours * rate);
+  }
+
+  function openQuestionnaireFromCalc() {
+    openQuestionnaire();
+    // Reprend le nombre d'heures du calculateur dans le diagnostic, si la personne ne l'a pas encore indiqué.
+    if (!responses.timeWasted) responses.timeWasted = document.getElementById('calc-hours').value;
+  }
+
+  ['calc-hours', 'calc-people', 'calc-rate'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+
+  /* ---------- Prisme interactif de l'accroche ---------- */
+
+  const scene = document.getElementById('prism-scene');
+  const beam = document.getElementById('scene-beam');
+  const chip = document.getElementById('scene-chip');
+  const chipText = chip.querySelector('text');
+  const chipRect = chip.querySelector('rect');
+  const outputs = [...scene.querySelectorAll('.scene-out')];
+  const TASKS = ['Relancer un devis', 'Ressaisir une commande', 'Trier les e-mails', 'Faire une facture'];
+  const ENTRY = { x: 244, y: 222 };
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let beamStartY = 270, targetStartY = 270;
+  let sceneVisible = true, taskIndex = 0, phaseStart = 0;
+
+  function setChipText(text) {
+    chipText.textContent = text;
+    const width = Math.ceil(chipText.getComputedTextLength()) + 36;
+    chipRect.setAttribute('x', -width / 2);
+    chipRect.setAttribute('width', width);
+  }
+
+  // La lumière suit la souris : le rayon d'entrée change d'angle.
+  document.querySelector('.hero').addEventListener('pointermove', (e) => {
+    const box = scene.getBoundingClientRect();
+    const ratio = Math.min(Math.max((e.clientY - box.top) / box.height, 0), 1);
+    targetStartY = 150 + ratio * 260;
+  });
+
+  function frame(now) {
+    if (sceneVisible && !document.hidden) {
+      beamStartY += (targetStartY - beamStartY) * 0.08;
+      beam.setAttribute('d', `M0 ${beamStartY.toFixed(1)} L${ENTRY.x} ${ENTRY.y}`);
+
+      const CYCLE = 2600, TRAVEL = 1500;
+      if (!phaseStart) { phaseStart = now; setChipText(TASKS[taskIndex]); }
+      const t = now - phaseStart;
+      if (t < TRAVEL) {
+        // La tâche glisse le long du rayon jusqu'au prisme.
+        const p = 1 - Math.pow(1 - t / TRAVEL, 3);
+        const x = 70 + (ENTRY.x - 70) * p;
+        const y = beamStartY + (ENTRY.y - beamStartY) * (x / ENTRY.x);
+        chip.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(1 - p * 0.35).toFixed(3)})`);
+        chip.setAttribute('opacity', p > 0.85 ? ((1 - p) / 0.15).toFixed(2) : Math.min(t / 200, 1).toFixed(2));
+      } else if (t < CYCLE) {
+        chip.setAttribute('opacity', '0');
+        scene.classList.add('is-busy');
+        outputs[taskIndex].classList.add('is-lit');
+      } else {
+        scene.classList.remove('is-busy');
+        taskIndex = (taskIndex + 1) % TASKS.length;
+        if (taskIndex === 0) outputs.forEach(o => o.classList.remove('is-lit'));
+        phaseStart = now;
+        setChipText(TASKS[taskIndex]);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  if (reduceMotion) {
+    outputs.forEach(o => o.classList.add('is-lit'));
+  } else {
+    new IntersectionObserver(entries => { sceneVisible = entries[0].isIntersecting; }).observe(scene);
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- Approche : le rayon avance avec le défilement ---------- */
+
+  const timeline = document.getElementById('timeline');
+  const steps = [...timeline.querySelectorAll('li')];
+
+  function updateTimeline() {
+    const box = timeline.getBoundingClientRect();
+    const progress = Math.min(Math.max((window.innerHeight * 0.6 - box.top) / box.height, 0), 1);
+    timeline.style.setProperty('--progress', progress.toFixed(3));
+    steps.forEach(step => {
+      step.classList.toggle('is-lit', step.offsetTop <= progress * box.height + 4);
+    });
+  }
+
+  /* ---------- Services : la lumière suit la souris sur les cartes ---------- */
+
+  document.querySelectorAll('.bento-card').forEach(card => {
+    card.addEventListener('pointermove', (e) => {
+      const box = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - box.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - box.top) + 'px');
+    });
+  });
+
   /* ---------- Défilement ---------- */
 
   function scrollToTop() {
@@ -632,6 +868,7 @@
   function onScroll() {
     document.querySelector('header.header').classList.toggle('scrolled', window.scrollY > 50);
     document.getElementById('scroll-to-top').classList.toggle('show', window.scrollY > 600);
+    updateTimeline();
   }
 
   /* ---------- Initialisation ---------- */
@@ -647,6 +884,8 @@
   document.getElementById('year').textContent = new Date().getFullYear();
   initCookieBanner();
   updateThemeToggleLabel();
+  updateCalc();
+  window.addEventListener('resize', updateTimeline);
   onScroll();
 </script>
 
