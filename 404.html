@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page introuvable | Prisme</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    // Applique le thème avant l'affichage pour éviter un flash de couleurs.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('prisme-theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="/src/styles/theme.css">
+  <link rel="stylesheet" href="/src/styles/components.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <a href="/" class="logo">Prisme</a>
+    </div>
+  </div>
+</header>
+
+<main class="legal-page">
+  <div class="container container-sm">
+    <h1>Cette page n’existe pas</h1>
+    <p>Le lien est peut-être incomplet, ou la page a été déplacée.</p>
+    <div class="legal-back">
+      <a href="/" class="btn btn-primary">Retour à l’accueil</a>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>
