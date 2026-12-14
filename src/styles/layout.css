@@ -5,22 +5,22 @@
 :root {
   --max-width: 1180px;
   --ray: var(--warm-orange);
-  --ray-soft: rgba(194, 87, 12, 0.14);
-  --beam: rgba(15, 61, 58, 0.28);
   --card-radius: 18px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --flip-back-bg: #EEF4F2;
   --flip-back-border: #D3E3DF;
   --flip-label: #A84A0A;
+  --step-idle: #6B7280;   /* gris lisible (4,8:1) pour les étapes pas encore atteintes */
+  --step-lit-text: #FFFFFF;
 }
 
 [data-theme="dark"] {
   --ray: #E07A32;
-  --ray-soft: rgba(224, 122, 50, 0.16);
-  --beam: rgba(242, 242, 240, 0.28);
   --flip-back-bg: #1F2725;
   --flip-back-border: #2E3B38;
   --flip-label: #E07A32;
+  --step-idle: #8A8A86;
+  --step-lit-text: #161616;
 }
 
 body {
@@ -245,7 +245,7 @@ section {
 
 .flip-card {
   position: relative;
-  min-height: 250px;
+  min-height: 230px;
   padding: 0;
   border: none;
   background: none;
@@ -254,6 +254,7 @@ section {
   cursor: pointer;
   perspective: 1800px;
   color: inherit;
+  border-radius: var(--card-radius);
 }
 
 .flip-inner {
@@ -299,11 +300,9 @@ section {
 }
 
 .flip-face h3 {
-  font-size: var(--text-lg);
-  margin-bottom: var(--space-2);
-}
-
-.flip-front h3 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.015em;
+  margin-bottom: var(--space-3);
   color: var(--color-primary);
 }
 
@@ -313,43 +312,27 @@ section {
   margin: 0;
 }
 
-.flip-front p {
+.flip-face p {
   color: var(--color-text-secondary);
 }
 
-.flip-back p {
-  color: var(--color-text-secondary);
-}
-
-.flip-label {
+.flip-hint {
   margin-top: auto;
-  padding-top: var(--space-4);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--color-text-light);
-}
-
-.flip-back .flip-label {
-  color: var(--flip-label);
-}
-
-.flip-back h3 {
-  color: var(--color-primary);
-}
-
-.icon {
-  width: 30px;
-  height: 30px;
-  margin-bottom: var(--space-6);
+  align-self: flex-end;
+  width: 18px;
+  height: 18px;
   fill: none;
-  stroke: var(--color-primary);
-  stroke-width: 1.6;
+  stroke: var(--color-text-light);
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: stroke 200ms var(--easing), transform 400ms var(--ease-out);
 }
 
-.flip-back .icon {
+.flip-card:hover .flip-hint,
+.flip-card:focus-visible .flip-hint {
   stroke: var(--ray);
+  transform: rotate(-60deg);
 }
 
 @media (max-width: 1000px) {
@@ -364,7 +347,7 @@ section {
   }
 
   .flip-card {
-    min-height: 200px;
+    min-height: 190px;
   }
 }
 
@@ -430,20 +413,20 @@ section {
   border: 2px solid var(--color-border);
   font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--color-text-light);
+  color: var(--step-idle);
   transition: all 400ms var(--ease-out);
 }
 
 .timeline li.is-lit .timeline-dot {
   border-color: var(--ray);
   background: var(--ray);
-  color: var(--white);
+  color: var(--step-lit-text);
 }
 
 .timeline h3 {
   font-size: var(--text-2xl);
   letter-spacing: -0.02em;
-  color: var(--color-text-light);
+  color: var(--step-idle);
   transition: color 400ms var(--ease-out);
   margin-bottom: var(--space-2);
 }
@@ -467,47 +450,50 @@ section {
   }
 }
 
-/* ---------- Services ---------- */
+/* ---------- Services : une liste, pas des cartes ---------- */
 
-.services-grid {
+.service-list {
+  border-top: 1px solid var(--color-border);
+}
+
+.service-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-8);
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.service-card {
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  border-radius: var(--card-radius);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-}
-
-.service-card h3 {
-  font-size: var(--text-2xl);
-  letter-spacing: -0.02em;
+.service-row h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   color: var(--color-primary);
-}
-
-.service-card p {
-  color: var(--color-text-secondary);
   margin: 0;
 }
 
-.service-tag {
-  display: block;
-  font-size: var(--text-xs);
-  font-weight: 700;
-  color: var(--color-text-light);
-  margin-bottom: var(--space-6);
+.service-free {
+  font-size: 0.5em;
+  font-weight: 600;
+  letter-spacing: 0;
+  vertical-align: middle;
+  margin-left: var(--space-2);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  color: var(--flip-label);
 }
 
-.service-card:first-child .service-tag {
-  color: var(--ray);
+.service-row p {
+  color: var(--color-text-secondary);
+  font-size: var(--text-lg);
+  margin: 0;
 }
 
-@media (max-width: 900px) {
-  .services-grid {
+@media (max-width: 800px) {
+  .service-row {
     grid-template-columns: 1fr;
+    gap: var(--space-3);
   }
 }
 
@@ -557,10 +543,6 @@ section {
 .faq-grid .section-head {
   position: sticky;
   top: 120px;
-}
-
-.faq-item {
-  border-radius: 14px;
 }
 
 @media (max-width: 900px) {
@@ -613,12 +595,6 @@ section {
   color: var(--ray);
 }
 
-.contact-note {
-  margin-top: var(--space-3);
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-}
-
 @media (max-width: 800px) {
   .contact-grid {
     grid-template-columns: 1fr;
@@ -639,4 +615,9 @@ footer.footer .logo {
   .timeline h3 {
     transition: none;
   }
+}
+
+/* Boutons sous un texte d'introduction (section Contact) */
+.section-head .hero-cta {
+  margin-top: var(--space-6);
 }
