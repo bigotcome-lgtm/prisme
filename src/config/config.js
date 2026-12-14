@@ -20,7 +20,9 @@ window.PRISME_CONFIG = {
     make: {
       // Collez ici l'URL du webhook Make (https://hook.eu1.make.com/...) puis passez enabled à true.
       // Tant que ce n'est pas fait, le visiteur envoie ses réponses depuis sa propre messagerie.
-      webhookUrl: '',
+      // Scénario Make « Prisme – Diagnostic du site → e-mail » (il envoie les réponses sur bigotcome@gmail.com).
+      // Ne passer enabled à true que lorsque ce scénario est ACTIF dans Make.
+      webhookUrl: 'https://hook.eu1.make.com/vbtu7whe7i1bta4lodx489d84fvyfjt9',
       enabled: false
     }
   },
