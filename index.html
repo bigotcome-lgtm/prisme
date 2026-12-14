@@ -17,6 +17,7 @@
   <meta property="og:image:alt" content="Prisme : Notre métier ? Faire briller le vôtre. Automatisation et IA pour les PME">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script>
     // Applique le thème avant l'affichage pour éviter un flash de couleurs.
     (function () {
@@ -30,6 +31,8 @@
   </script>
   <link rel="stylesheet" href="src/styles/theme.css">
   <link rel="stylesheet" href="src/styles/components.css">
+  <!-- Mesure d'audience Vercel, sans cookie. À activer dans Vercel : projet > Analytics > Enable. -->
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
@@ -74,6 +77,9 @@
       </a>
     </div>
     <p class="hero-note">5 questions, 2 minutes. Je vous réponds personnellement.</p>
+    <noscript>
+      <p class="hero-note">Le diagnostic a besoin de JavaScript. Vous pouvez aussi m’écrire directement à <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a>.</p>
+    </noscript>
   </div>
 </section>
 
@@ -319,7 +325,7 @@
 
 <!-- Bandeau d'information cookies -->
 <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Information sur les cookies" hidden>
-  <p>Ce site n’utilise aucun cookie publicitaire ni de mesure d’audience. <a href="privacy.html#cookies">En savoir plus</a></p>
+  <p>Ce site n’utilise aucun cookie. La fréquentation est mesurée de façon anonyme. <a href="privacy.html#cookies">En savoir plus</a></p>
   <button type="button" class="btn btn-secondary btn-sm" onclick="dismissCookieBanner()">J’ai compris</button>
 </div>
 
@@ -347,6 +353,16 @@
   let currentQuestion = 0;
   let responses = {};
   let lastFocused = null;
+  let submitted = false;   // vrai une fois les réponses envoyées : la prochaine ouverture repart de zéro
+  let openedAt = 0;        // heure de la première ouverture, pour repérer les robots trop rapides
+  let honeypot = '';       // champ invisible : un humain ne le remplit jamais
+
+  // Longueurs maximales, pour éviter les envois démesurés.
+  const MAX_LENGTH = { text: 200, textarea: 2000, email: 254, number: 6 };
+  const MAX_HOURS = 168;   // heures dans une semaine
+
+  // Éléments de la page rendus inactifs pendant que la fenêtre est ouverte (clavier et lecteurs d'écran).
+  const BACKGROUND = ['.skip-link', 'header.header', 'main', 'footer.footer', '#cookie-banner', '#scroll-to-top'];
 
   function escapeHtml(text) {
     return String(text)
@@ -356,18 +372,36 @@
 
   /* ---------- Diagnostic ---------- */
 
+  function setBackgroundInert(inert) {
+    BACKGROUND.forEach(selector => {
+      const el = document.querySelector(selector);
+      if (el) el.inert = inert;
+    });
+  }
+
   function openQuestionnaire() {
     lastFocused = document.activeElement;
-    currentQuestion = 0;
-    responses = {};
-    renderQuestion();
+    // On reprend là où la personne s'était arrêtée, sauf si elle a déjà envoyé ses réponses.
+    if (submitted || !openedAt) {
+      currentQuestion = 0;
+      responses = {};
+      honeypot = '';
+      submitted = false;
+      openedAt = Date.now();
+    }
     document.getElementById('questionnaire-wrapper').classList.add('active');
     document.body.classList.add('modal-open');
+    setBackgroundInert(true);
+    renderQuestion();
   }
 
   function closeQuestionnaire() {
+    // Garde la réponse en cours de saisie pour la prochaine ouverture.
+    const answer = document.getElementById('answer');
+    if (answer && !submitted) responses[QUESTIONS[currentQuestion].id] = answer.value.trim();
     document.getElementById('questionnaire-wrapper').classList.remove('active');
     document.body.classList.remove('modal-open');
+    setBackgroundInert(false);
     if (lastFocused) lastFocused.focus();
   }
 
@@ -377,9 +411,16 @@
     const value = escapeHtml(draftValue !== undefined ? draftValue : (responses[q.id] || ''));
     const placeholder = escapeHtml(q.placeholder || '');
 
-    const input = q.type === 'textarea'
-      ? `<textarea id="answer" rows="4" placeholder="${placeholder}">${value}</textarea>`
-      : `<input id="answer" type="${q.type}" placeholder="${placeholder}" value="${value}"${q.type === 'number' ? ' min="0" inputmode="numeric"' : ''}${q.type === 'email' ? ' autocomplete="email"' : ''}>`;
+    const max = MAX_LENGTH[q.type] || 200;
+    let input;
+    if (q.type === 'textarea') {
+      input = `<textarea id="answer" rows="4" maxlength="${max}" placeholder="${placeholder}">${value}</textarea>`;
+    } else {
+      // Les nombres sont saisis en texte pour accepter la virgule (5,5).
+      const type = q.type === 'number' ? 'text' : q.type;
+      const extra = q.type === 'number' ? ' inputmode="decimal"' : q.type === 'email' ? ' autocomplete="email"' : '';
+      input = `<input id="answer" type="${type}" maxlength="${max}" placeholder="${placeholder}" value="${value}"${extra}>`;
+    }
 
     document.getElementById('questionnaire-body').innerHTML = `
       <div class="questionnaire-progress" aria-hidden="true">
@@ -389,6 +430,10 @@
         <p class="questionnaire-step">Question ${currentQuestion + 1} sur ${QUESTIONS.length}${q.required ? '' : ' (facultative)'}</p>
         <label for="answer">${escapeHtml(q.question)}</label>
         ${input}
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">Ne pas remplir ce champ</label>
+          <input id="website" type="text" tabindex="-1" autocomplete="off" value="${escapeHtml(honeypot)}">
+        </div>
         <p class="form-error" role="alert">${errorMessage ? escapeHtml(errorMessage) : ''}</p>
         ${isLast ? `<p class="form-note">Vos réponses servent uniquement à vous répondre. <a href="privacy.html" target="_blank" rel="noopener">Politique de confidentialité</a></p>` : ''}
         <div class="modal-buttons">
@@ -403,13 +448,18 @@
   function validateAnswer(q, value) {
     if (q.required && !value) return 'Merci de répondre à cette question.';
     if (q.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Cette adresse e-mail ne semble pas valide.';
-    if (q.type === 'number' && value && (isNaN(Number(value)) || Number(value) < 0)) return 'Indiquez un nombre d’heures (par exemple 5).';
+    if (q.type === 'number' && value) {
+      const hours = Number(value.replace(',', '.'));
+      if (isNaN(hours) || hours < 0) return 'Indiquez un nombre d’heures (par exemple 5 ou 5,5).';
+      if (hours > MAX_HOURS) return 'Une semaine compte 168 heures : indiquez une estimation par semaine.';
+    }
     return '';
   }
 
   function nextQuestion() {
     const q = QUESTIONS[currentQuestion];
     const value = document.getElementById('answer').value.trim();
+    honeypot = document.getElementById('website').value;
     const error = validateAnswer(q, value);
     if (error) {
       renderQuestion(error, value);
@@ -437,34 +487,53 @@
   }
 
   async function submitQuestionnaire() {
+    submitted = true;
+    // Champ piège rempli ou questionnaire bouclé en moins de 5 secondes : c'est un robot, on n'envoie rien.
+    if (honeypot || Date.now() - openedAt < 5000) {
+      showSuccess();
+      return;
+    }
     const make = CONFIG.integrations.make;
     if (make.enabled && make.webhookUrl) {
       showMessage('<p>Envoi en cours…</p>');
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
       try {
         const body = new URLSearchParams({ ...responses, sentAt: new Date().toISOString() });
-        // Requête "simple" (pas de pré-vérification CORS) : Make lit les champs du formulaire.
-        await fetch(make.webhookUrl, { method: 'POST', mode: 'no-cors', body });
-        showMessage(`
-          <h3>Merci, c’est envoyé.</h3>
-          <p>J’ai bien reçu vos réponses. Je vous réponds personnellement à l’adresse <strong>${escapeHtml(responses.email)}</strong> avec de premières pistes d’automatisation.</p>
-          <p>Vous préférez en parler directement ? Réservez un créneau de 30 minutes.</p>
-          <div class="modal-buttons">
-            <a href="${CONFIG.contact.calendly}" target="_blank" rel="noopener" class="btn btn-primary">Prendre rendez-vous</a>
-          </div>
-        `);
-        return;
+        const response = await fetch(make.webhookUrl, { method: 'POST', body, signal: controller.signal });
+        clearTimeout(timer);
+        // Make répond 200 quand il a bien reçu les réponses. Sinon (scénario coupé, quota atteint…),
+        // on propose l'envoi par e-mail pour ne rien perdre.
+        if (response.ok) {
+          showSuccess();
+          return;
+        }
       } catch (e) {
-        // En cas d'échec réseau, on bascule sur l'envoi par e-mail ci-dessous.
+        clearTimeout(timer);
       }
+      showEmailFallback('L’envoi automatique n’a pas fonctionné. Pour ne pas perdre vos réponses, envoyez-les-moi par e-mail.');
+      return;
     }
     showEmailFallback();
   }
 
-  function showEmailFallback() {
+  function showSuccess() {
+    showMessage(`
+      <h3>Merci, c’est envoyé.</h3>
+      <p>J’ai bien reçu vos réponses. Je vous réponds personnellement à l’adresse <strong>${escapeHtml(responses.email)}</strong> avec de premières pistes d’automatisation.</p>
+      <p>Vous préférez en parler directement ? Réservez un créneau de 30 minutes.</p>
+      <div class="modal-buttons">
+        <a href="${CONFIG.contact.calendly}" target="_blank" rel="noopener" class="btn btn-primary">Prendre rendez-vous</a>
+      </div>
+    `);
+  }
+
+  function showEmailFallback(intro) {
     const subject = `Diagnostic Prisme : ${responses.activity || 'demande'}`;
     const mailto = `mailto:${CONFIG.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(answersAsText())}`;
     showMessage(`
       <h3>Dernière étape : envoyez vos réponses</h3>
+      ${intro ? `<p><strong>${escapeHtml(intro)}</strong></p>` : ''}
       <p>Cliquez sur le bouton ci-dessous : votre messagerie s’ouvre avec un e-mail déjà rempli. Il ne vous reste qu’à l’envoyer. Je vous réponds personnellement avec de premières pistes d’automatisation.</p>
       <div class="modal-buttons modal-buttons-start">
         <a href="${mailto}" class="btn btn-primary">Envoyer par e-mail</a>

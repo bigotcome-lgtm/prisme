@@ -6,6 +6,7 @@
   <title>Mentions légales | Prisme</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script>
     // Applique le thème avant l'affichage pour éviter un flash de couleurs.
     (function () {
@@ -73,10 +74,11 @@
 <footer class="footer">
   <div class="container">
     <div class="footer-bottom">
-      <p>&copy; 2026 Prisme. Tous droits réservés.</p>
+      <p>&copy; <span id="year">2026</span> Prisme. Tous droits réservés.</p>
     </div>
   </div>
 </footer>
 
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
