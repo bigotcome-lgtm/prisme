@@ -1,0 +1,4 @@
+- After changes, commit and push with `git add .`, `git commit`, and `git push`; Vercel redeploys automatically.
+- Keep pricing disabled unless `pricing.enabled` is set to `true` in `src/config/config.js`.
+- Edit questionnaire questions in the `questionnaire.questions` section of `src/config/config.js`.
+- Change contact details in `src/config/config.js`; the Calendly link also appears in `index.html`, so update it there too.
