@@ -1,17 +1,21 @@
 /* Prisme Design System — Clean & Improved */
 
 :root {
-  /* Palette couleurs */
+  /* Palette couleurs — 60-30-10 Rule */
+  /* 60% = White/Light Gray (Base, calm, breathing room) */
   --white: #FFFFFF;
-  --black: #0A1420;
-  --slate-100: #F5F3F0;
-  --slate-200: #E8E5E0;
+  --slate-100: #F9F7F5;
+  --slate-200: #EDE9E4;
   --slate-400: #9CA3AF;
   --slate-600: #4B5563;
   --slate-700: #2D3A4B;
 
+  /* 30% = Forest Blue-Green (Secondary, trust, elements) */
+  --black: #0A1420;
   --forest: #0F3D3A;
-  --warm-orange: #E8956D;
+
+  /* 10% = Bold Orange (Accent, CTAs, attention) */
+  --warm-orange: #D97706;
 
   /* Semantic colors */
   --color-bg: var(--white);
