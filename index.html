@@ -239,6 +239,20 @@
   </div>
 </section>
 
+<!-- Cookie Banner RGPD -->
+<div id="cookie-banner" class="cookie-banner">
+  <div class="cookie-content">
+    <p>Nous utilisons des cookies pour améliorer votre expérience. <a href="#" onclick="alert('Politique de confidentialité')">En savoir plus</a></p>
+  </div>
+  <div class="cookie-actions">
+    <button onclick="acceptCookies()" class="btn btn-primary btn-sm">Accepter</button>
+    <button onclick="rejectCookies()" class="btn btn-secondary btn-sm">Refuser</button>
+  </div>
+</div>
+
+<!-- Scroll-to-top Button -->
+<button id="scroll-to-top" class="scroll-to-top" onclick="scrollToTop()" title="Remonter en haut">↑</button>
+
 <!-- Footer -->
 <footer class="footer">
   <div class="container">
@@ -450,6 +464,47 @@
     // Basculer l'item actuel
     faqItem.classList.toggle('active');
   }
+
+  // Cookie Banner
+  function initCookieBanner() {
+    const cookieBanner = document.getElementById('cookie-banner');
+    if (localStorage.getItem('cookies-accepted') || localStorage.getItem('cookies-rejected')) {
+      cookieBanner.classList.add('hidden');
+    }
+  }
+
+  function acceptCookies() {
+    localStorage.setItem('cookies-accepted', 'true');
+    document.getElementById('cookie-banner').classList.add('hidden');
+  }
+
+  function rejectCookies() {
+    localStorage.setItem('cookies-rejected', 'true');
+    document.getElementById('cookie-banner').classList.add('hidden');
+  }
+
+  // Scroll-to-top Button
+  function initScrollToTop() {
+    const scrollBtn = document.getElementById('scroll-to-top');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        scrollBtn.classList.add('show');
+      } else {
+        scrollBtn.classList.remove('show');
+      }
+    });
+  }
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Initialize on load
+  document.addEventListener('DOMContentLoaded', () => {
+    initCookieBanner();
+    initScrollToTop();
+  });
 </script>
 
 </body>
