@@ -467,19 +467,31 @@
 
   // Cookie Banner
   function initCookieBanner() {
-    const cookieBanner = document.getElementById('cookie-banner');
-    if (localStorage.getItem('cookies-accepted') || localStorage.getItem('cookies-rejected')) {
-      cookieBanner.classList.add('hidden');
+    try {
+      const cookieBanner = document.getElementById('cookie-banner');
+      if (localStorage.getItem('cookies-accepted') || localStorage.getItem('cookies-rejected')) {
+        cookieBanner.classList.add('hidden');
+      }
+    } catch(e) {
+      // localStorage not available (data: URLs), just show banner
     }
   }
 
   function acceptCookies() {
-    localStorage.setItem('cookies-accepted', 'true');
+    try {
+      localStorage.setItem('cookies-accepted', 'true');
+    } catch(e) {
+      // localStorage not available, ignore
+    }
     document.getElementById('cookie-banner').classList.add('hidden');
   }
 
   function rejectCookies() {
-    localStorage.setItem('cookies-rejected', 'true');
+    try {
+      localStorage.setItem('cookies-rejected', 'true');
+    } catch(e) {
+      // localStorage not available, ignore
+    }
     document.getElementById('cookie-banner').classList.add('hidden');
   }
 
