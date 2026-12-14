@@ -195,7 +195,7 @@ header.header.scrolled {
 .step-number {
   font-size: var(--text-3xl);
   font-weight: 700;
-  color: var(--color-accent);
+  color: var(--slate-400);
   margin-bottom: var(--space-3);
 }
 
