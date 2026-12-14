@@ -27,3 +27,6 @@ yarn.lock
 .cache/
 dist/
 build/
+
+# Notes privées (non publiées)
+notes-prives/
