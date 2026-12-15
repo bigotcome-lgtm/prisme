@@ -339,11 +339,11 @@ body.modal-open {
 }
 
 /* Bouton clair / sombre */
-/* Passage clair / sombre : l'animation est pilotée en JavaScript (cercle depuis le bouton). */
+/* Passage clair / sombre : fondu enchaîné de toute la page. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 .theme-switching *,

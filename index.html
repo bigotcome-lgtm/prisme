@@ -71,7 +71,6 @@
       <p class="hero-description">Prisme aide les PME à automatiser leurs tâches répétitives (relances, devis, saisie, e-mails) avec des outils simples et l’IA. Vos équipes passent moins de temps sur l’administratif, et plus sur leur vrai métier.</p>
       <div class="hero-cta">
         <button type="button" class="btn btn-primary btn-lg" onclick="openQuestionnaire()">Faire mon diagnostic gratuit</button>
-        <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Prendre rendez-vous</a>
       </div>
       <p class="hero-note">5 questions, 2 minutes. Je vous réponds personnellement.</p>
       <noscript>
@@ -610,18 +609,8 @@
       return;
     }
 
-    // Le nouveau thème se répand en cercle depuis le bouton, comme une lumière qu'on allume.
-    const box = document.querySelector('.theme-toggle').getBoundingClientRect();
-    const x = box.left + box.width / 2;
-    const y = box.top + box.height / 2;
-    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    // Fondu enchaîné entre l'ancien et le nouveau thème (durée réglée dans components.css).
     const transition = document.startViewTransition(apply);
-    transition.ready.then(() => {
-      root.animate(
-        { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
-        { duration: 750, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
-      );
-    }).catch(() => {});
     transition.finished.finally(() => root.classList.remove('theme-switching'));
   }
 
