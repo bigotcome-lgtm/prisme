@@ -1,3 +1,12 @@
+/* Police : Instrument Sans (SIL Open Font License), hébergée sur le site, sous-ensemble latin */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/instrument-sans-latin.woff2') format('woff2');
+}
+
 /* Prisme Design System — Clean & Improved */
 
 :root {
@@ -39,7 +48,7 @@
   color-scheme: light;
 
   /* Typographie */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, 'Helvetica Neue', sans-serif;
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -130,6 +139,10 @@ body {
 }
 
 /* Typographie */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
 h1 {
   font-size: var(--text-4xl);
   font-weight: 700;
