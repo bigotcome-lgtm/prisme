@@ -65,10 +65,14 @@
 
 <!-- Accroche -->
 <section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
   <div class="container">
     <div class="hero-text">
       <h1><span class="line">Notre métier ?</span> <span class="line">Faire briller le vôtre.</span></h1>
-      <p class="hero-description">J’automatise les tâches répétitives des PME : relances, devis, saisie, e-mails.</p>
+      <p class="hero-description">
+        <span class="sr-only">J’automatise les tâches répétitives des PME : relances, devis, factures, saisies, e-mails, plannings.</span>
+        <span aria-hidden="true">Dans votre PME, j’automatise les <span class="word-roll"><span class="word is-current">relances</span><span class="word">devis</span><span class="word">factures</span><span class="word">saisies</span><span class="word">e-mails</span><span class="word">plannings</span></span></span>
+      </p>
       <div class="hero-cta">
         <button type="button" class="btn btn-primary btn-lg" onclick="openQuestionnaire()">Faire mon diagnostic gratuit</button>
       </div>
@@ -613,6 +617,62 @@
     const transition = document.startViewTransition(apply);
     transition.finished.finally(() => root.classList.remove('theme-switching'));
   }
+
+  /* ---------- Accueil : lumière qui suit la souris, mot qui défile ---------- */
+
+  function initHeroLife() {
+    const hero = document.querySelector('.hero');
+    const glow = document.querySelector('.hero-glow');
+    const roll = document.querySelector('.word-roll');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let heroVisible = true;
+    new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; }).observe(hero);
+
+    // Lumière : elle rejoint la souris en douceur. Sans souris (téléphone), elle dérive seule (CSS).
+    if (glow && !reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      hero.classList.add('glow-follows');
+      let targetX = 0.7, targetY = 0.35, x = targetX, y = targetY, running = false;
+      const step = () => {
+        x += (targetX - x) * 0.06;
+        y += (targetY - y) * 0.06;
+        glow.style.setProperty('--gx', (x * 100).toFixed(2) + '%');
+        glow.style.setProperty('--gy', (y * 100).toFixed(2) + '%');
+        if (Math.abs(targetX - x) + Math.abs(targetY - y) > 0.001) requestAnimationFrame(step);
+        else running = false;
+      };
+      hero.addEventListener('pointermove', (e) => {
+        const r = hero.getBoundingClientRect();
+        targetX = (e.clientX - r.left) / r.width;
+        targetY = (e.clientY - r.top) / r.height;
+        if (!running) { running = true; requestAnimationFrame(step); }
+      });
+    }
+
+    // Mot qui défile : un mot toutes les 2,4 secondes, la largeur s'ajuste au mot suivant.
+    if (!roll) return;
+    const words = [...roll.querySelectorAll('.word')];
+    // Sur petit écran, la place du mot le plus long est réservée : la phrase ne saute pas d'une ligne à l'autre.
+    const narrow = window.matchMedia('(max-width: 640px)');
+    const fit = (w) => {
+      const width = narrow.matches ? Math.max(...words.map(x => x.offsetWidth)) : w.offsetWidth;
+      roll.style.setProperty('--roll-w', width + 'px');
+    };
+    document.fonts.ready.then(() => fit(words[0]));
+    if (reduceMotion) return;
+    let i = 0;
+    setInterval(() => {
+      if (!heroVisible || document.hidden) return;
+      const current = words[i];
+      i = (i + 1) % words.length;
+      const next = words[i];
+      current.classList.remove('is-current');
+      current.classList.add('is-leaving');
+      next.classList.add('is-current');
+      fit(next);
+      setTimeout(() => current.classList.remove('is-leaving'), 600);
+    }, 2400);
+  }
+  initHeroLife();
 
   /* ---------- Cartes avant / après ---------- */
 

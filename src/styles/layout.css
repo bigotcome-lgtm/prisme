@@ -176,7 +176,83 @@ section {
 /* ---------- Accroche ---------- */
 
 .hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   padding: clamp(4rem, 10vw, 8.5rem) 0 clamp(4rem, 9vw, 7.5rem);
+}
+
+/* Lumière douce : elle suit la souris sur ordinateur, dérive lentement sur téléphone. */
+.hero-glow {
+  --gx: 70%;
+  --gy: 35%;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle 34rem at var(--gx) var(--gy), var(--glow-warm), transparent 70%),
+    radial-gradient(circle 22rem at calc(var(--gx) - 12%) calc(var(--gy) + 18%), var(--glow-soft), transparent 70%);
+}
+
+:root {
+  --glow-warm: rgba(194, 87, 12, 0.13);
+  --glow-soft: rgba(229, 140, 78, 0.10);
+}
+
+[data-theme="dark"] {
+  --glow-warm: rgba(229, 140, 78, 0.13);
+  --glow-soft: rgba(229, 140, 78, 0.07);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not(.glow-follows) .hero-glow {
+    animation: glow-drift 18s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes glow-drift {
+  0%   { --gx: 78%; --gy: 22%; }
+  50%  { --gx: 40%; --gy: 55%; }
+  100% { --gx: 70%; --gy: 80%; }
+}
+
+@property --gx { syntax: '<percentage>'; inherits: false; initial-value: 70%; }
+@property --gy { syntax: '<percentage>'; inherits: false; initial-value: 35%; }
+
+/* Mot qui défile dans la phrase d'accroche */
+.word-roll {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  width: var(--roll-w, auto);
+  height: 1.4em;
+  line-height: 1.4;
+  overflow: hidden;
+  color: var(--color-accent);
+  font-weight: 600;
+  transition: width 500ms var(--ease-out);
+}
+
+.word-roll .word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: transform 600ms var(--ease-out), opacity 400ms ease;
+}
+
+.word-roll .word.is-current {
+  position: relative;
+  opacity: 1;
+  transform: none;
+}
+
+.word-roll .word.is-leaving {
+  opacity: 0;
+  transform: translateY(-100%);
 }
 
 .hero-text {
@@ -197,7 +273,8 @@ section {
 }
 
 .hero-description {
-  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.4;
   color: var(--color-text-secondary);
   max-width: 36rem;
   margin-bottom: var(--space-8);
