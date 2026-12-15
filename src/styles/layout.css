@@ -7,18 +7,18 @@
   --ray: var(--warm-orange);
   --card-radius: 18px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --flip-back-bg: #EEF4F2;
-  --flip-back-border: #D3E3DF;
+  --flip-back-bg: var(--stone-100);
+  --flip-back-border: var(--stone-200);
   --flip-label: #A84A0A;
-  --step-idle: #6B7280;   /* gris lisible (4,8:1) pour les étapes pas encore atteintes */
+  --step-idle: var(--stone-500);   /* gris lisible pour les étapes pas encore atteintes */
   --step-lit-text: #FFFFFF;
 }
 
 [data-theme="dark"] {
-  --ray: #E07A32;
-  --flip-back-bg: #1F2725;
-  --flip-back-border: #2E3B38;
-  --flip-label: #E07A32;
+  --ray: #E58C4E;
+  --flip-back-bg: #262626;
+  --flip-back-border: #363636;
+  --flip-label: #E58C4E;
   --step-idle: #8A8A86;
   --step-lit-text: #161616;
 }

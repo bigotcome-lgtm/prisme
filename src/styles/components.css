@@ -77,7 +77,7 @@
   color: var(--color-text-secondary);
 }
 
-/* Pied de page (30 % vert foncé) */
+/* Pied de page (aplat sombre neutre) */
 footer.footer {
   background: var(--color-brand);
   color: var(--white);
@@ -260,7 +260,7 @@ body.modal-open {
 .questionnaire-form textarea:focus {
   outline: none;
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(23, 107, 104, 0.2);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .form-error {
@@ -339,6 +339,13 @@ body.modal-open {
 }
 
 /* Bouton clair / sombre */
+/* Passage clair / sombre : l'animation est pilotée en JavaScript (cercle depuis le bouton). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 .theme-switching *,
 .theme-switching *::before,
 .theme-switching *::after {
