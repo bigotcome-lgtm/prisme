@@ -1,26 +1,18 @@
 /* Mise en page Prisme : sections, en-tête, logo et éléments interactifs.
    Fil conducteur : le prisme. Une lumière entre (votre quotidien), elle ressort en rayon orange (automatisé).
-   L'orange reste rare : boutons d'action et rayon de lumière. */
+   L'orange reste rare : boutons d'action, rayon du logo, dos des cartes, étapes. */
 
 :root {
   --max-width: 1180px;
-  --ray: var(--warm-orange);
-  --card-radius: 18px;
+  --ray: var(--orange);
+  --card-radius: 12px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --flip-back-bg: var(--stone-100);
-  --flip-back-border: var(--stone-200);
-  --flip-label: #A84A0A;
-  --step-idle: var(--stone-500);   /* gris lisible pour les étapes pas encore atteintes */
-  --step-lit-text: #FFFFFF;
+  --step-idle: var(--gray-500);   /* gris lisible pour les étapes pas encore atteintes */
 }
 
 [data-theme="dark"] {
-  --ray: #E58C4E;
-  --flip-back-bg: #262626;
-  --flip-back-border: #363636;
-  --flip-label: #E58C4E;
-  --step-idle: #8A8A86;
-  --step-lit-text: #161616;
+  --ray: #FF7A2E;
+  --step-idle: #8C8C8C;
 }
 
 body {
@@ -174,86 +166,7 @@ section {
 /* ---------- Accroche ---------- */
 
 .hero {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
   padding: clamp(4rem, 10vw, 8.5rem) 0 clamp(4rem, 9vw, 7.5rem);
-}
-
-/* Lumière douce : elle suit la souris sur ordinateur, dérive lentement sur téléphone. */
-.hero-glow {
-  --gx: 70%;
-  --gy: 35%;
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  /* La lumière s'éteint doucement vers le bas : pas de bord net sous l'accueil. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
-  mask-image: linear-gradient(to bottom, #000 55%, transparent);
-  background:
-    radial-gradient(circle 34rem at var(--gx) var(--gy), var(--glow-warm), transparent 70%),
-    radial-gradient(circle 22rem at calc(var(--gx) - 12%) calc(var(--gy) + 18%), var(--glow-soft), transparent 70%);
-}
-
-:root {
-  --glow-warm: rgba(194, 87, 12, 0.13);
-  --glow-soft: rgba(229, 140, 78, 0.10);
-}
-
-[data-theme="dark"] {
-  --glow-warm: rgba(229, 140, 78, 0.13);
-  --glow-soft: rgba(229, 140, 78, 0.07);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero:not(.glow-follows) .hero-glow {
-    animation: glow-drift 18s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes glow-drift {
-  0%   { --gx: 78%; --gy: 22%; }
-  50%  { --gx: 40%; --gy: 55%; }
-  100% { --gx: 70%; --gy: 80%; }
-}
-
-@property --gx { syntax: '<percentage>'; inherits: false; initial-value: 70%; }
-@property --gy { syntax: '<percentage>'; inherits: false; initial-value: 35%; }
-
-/* Mot qui défile dans la phrase d'accroche */
-.word-roll {
-  position: relative;
-  display: inline-block;
-  vertical-align: top;
-  width: var(--roll-w, auto);
-  height: 1.4em;
-  line-height: 1.4;
-  overflow: hidden;
-  color: var(--color-accent);
-  font-weight: 600;
-  transition: width 500ms var(--ease-out);
-}
-
-.word-roll .word {
-  position: absolute;
-  left: 0;
-  top: 0;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(100%);
-  transition: transform 600ms var(--ease-out), opacity 400ms ease;
-}
-
-.word-roll .word.is-current {
-  position: relative;
-  opacity: 1;
-  transform: none;
-}
-
-.word-roll .word.is-leaving {
-  opacity: 0;
-  transform: translateY(-100%);
 }
 
 .hero-text {
@@ -261,9 +174,10 @@ section {
 }
 
 .hero h1 {
-  font-size: clamp(2.75rem, 7vw, 5.5rem);
-  line-height: 1.02;
-  letter-spacing: -0.028em;
+  font-size: clamp(2.9rem, 8vw, 6.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   color: var(--color-primary);
   margin-bottom: var(--space-8);
 }
@@ -370,13 +284,17 @@ section {
 .flip-front {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  box-shadow: 0 1px 2px rgba(31, 29, 26, 0.04), 0 8px 24px -12px rgba(31, 29, 26, 0.12);
 }
 
 .flip-back {
-  background: var(--flip-back-bg);
-  border: 1px solid var(--flip-back-border);
+  background: var(--color-cta);
   transform: rotateY(180deg);
+}
+
+/* Le dos s'allume en orange : c'est la solution. Texte foncé pour rester lisible. */
+.flip-back h3,
+.flip-back p {
+  color: var(--color-on-cta);
 }
 
 .flip-face h3 {
@@ -392,7 +310,7 @@ section {
   margin: 0;
 }
 
-.flip-face p {
+.flip-front p {
   color: var(--color-text-secondary);
 }
 
@@ -500,7 +418,7 @@ section {
 .timeline li.is-lit .timeline-dot {
   border-color: var(--ray);
   background: var(--ray);
-  color: var(--step-lit-text);
+  color: var(--color-on-cta);
 }
 
 .timeline h3 {
@@ -558,10 +476,10 @@ section {
   letter-spacing: 0;
   vertical-align: middle;
   margin-left: var(--space-2);
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  border: 1px solid currentColor;
-  color: var(--flip-label);
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  background: var(--color-cta);
+  color: var(--color-on-cta);
 }
 
 .service-row p {
@@ -668,11 +586,15 @@ section {
 .contact-line strong {
   font-size: clamp(1.4rem, 3vw, 2rem);
   letter-spacing: -0.012em;
-  transition: color 200ms var(--easing);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 200ms var(--easing);
 }
 
 .contact-line:hover strong {
-  color: var(--ray);
+  text-decoration-color: var(--ray);
 }
 
 @media (max-width: 800px) {
