@@ -48,7 +48,6 @@
       <nav class="nav" aria-label="Navigation principale">
         <a href="#approche">Approche</a>
         <a href="#services">Services</a>
-        <a href="#exemple">Exemple</a>
         <a href="#qui-suis-je">Qui suis-je ?</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
@@ -204,61 +203,6 @@
   </div>
 </section>
 
-<!-- Exemple concret -->
-<section id="exemple" class="example">
-  <div class="container">
-    <div class="section-head">
-      <h2>Un exemple : la prise de rendez-vous</h2>
-      <p>C’est l’automatisation qui tourne derrière le bouton « Prendre rendez-vous » de ce site. Je l’ai construite pour moi, c’est le même travail que je fais pour vous.</p>
-    </div>
-
-    <ol class="example-flow" id="example-flow">
-      <li class="example-step">
-        <h3 class="example-label"><span class="example-num" aria-hidden="true">1</span> Le client réserve</h3>
-        <div class="example-card booking">
-          <p class="booking-title">Rendez-vous découverte</p>
-          <p class="booking-meta">30 min, par téléphone</p>
-          <p class="booking-slot">Jeudi 7 janvier 2027, 10:00</p>
-          <p class="booking-who">Réservé par Marie Laurent</p>
-        </div>
-      </li>
-
-      <li class="example-step">
-        <h3 class="example-label"><span class="example-num" aria-hidden="true">2</span> Il reçoit sa confirmation</h3>
-        <div class="example-card mail">
-          <p class="mail-head"><span>De</span> Côme Bigot, Prisme</p>
-          <p class="mail-head"><span>Objet</span> Confirmation de votre rendez-vous</p>
-          <div class="mail-body">
-            <p>Bonjour Marie Laurent,</p>
-            <p>Votre rendez-vous découverte est bien confirmé pour le <strong>jeudi 07 janvier 2027 à 10:00</strong>.</p>
-            <p>Je vous appellerai au numéro que vous avez indiqué.</p>
-            <p>Si vous avez besoin de modifier ou annuler : <u>reporter</u> ou <u>annuler</u>.</p>
-          </div>
-        </div>
-      </li>
-
-      <li class="example-step">
-        <h3 class="example-label"><span class="example-num" aria-hidden="true">3</span> Votre suivi se remplit</h3>
-        <div class="example-card sheet">
-          <table>
-            <caption class="sr-only">Tableau de suivi des rendez-vous</caption>
-            <thead>
-              <tr><th scope="col">Date</th><th scope="col">Heure</th><th scope="col">Nom</th><th scope="col">Statut</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>05/01</td><td>14:00</td><td>Julien Moreau</td><td>Confirmé</td></tr>
-              <tr><td>06/01</td><td>09:30</td><td>Sophie Garnier</td><td>Confirmé</td></tr>
-              <tr class="is-new"><td>07/01</td><td>10:00</td><td>Marie Laurent</td><td>Confirmé</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </li>
-    </ol>
-
-    <p class="example-note">Tout se fait en quelques secondes, sans que j’intervienne. Noms et dates fictifs ; l’e-mail est le vrai message envoyé.</p>
-  </div>
-</section>
-
 <!-- Qui suis-je -->
 <section id="qui-suis-je" class="about">
   <div class="container about-grid">
@@ -367,7 +311,6 @@
         <p class="footer-title">Navigation</p>
         <a href="#approche">Approche</a>
         <a href="#services">Services</a>
-        <a href="#exemple">Exemple</a>
         <a href="#qui-suis-je">Qui suis-je ?</a>
         <a href="#contact">Contact</a>
       </div>
@@ -670,20 +613,6 @@
     const transition = document.startViewTransition(apply);
     transition.finished.finally(() => root.classList.remove('theme-switching'));
   }
-
-  /* ---------- Exemple : les trois étapes s'allument une fois, à l'arrivée dans l'écran ---------- */
-
-  (function initExample() {
-    const flow = document.getElementById('example-flow');
-    if (!flow || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-    flow.classList.add('will-play');
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      flow.classList.add('is-playing');
-      io.disconnect();
-    }, { threshold: 0.35 });
-    io.observe(flow);
-  })();
 
   /* ---------- Cartes avant / après ---------- */
 
