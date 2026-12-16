@@ -879,9 +879,16 @@ section {
   margin-bottom: var(--space-3);
 }
 
+/* Pour qui : c'est ce que le visiteur cherche, donc on le met en avant */
 .offer-for {
-  color: var(--color-text-secondary);
   margin-bottom: var(--space-6);
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--ray);
+  font-size: clamp(1.125rem, 1.6vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--color-primary);
 }
 
 .offer ul {
