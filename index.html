@@ -84,6 +84,8 @@
     <path class="beam-out" pathLength="1" d="M680 80H1400"/>
     <path class="beam-out beam-out-2" pathLength="1" d="M680 80L1400 28"/>
     <path class="beam-out beam-out-3" pathLength="1" d="M680 80L1400 136"/>
+    <path class="beam-glint beam-glint-in" pathLength="1" d="M0 80H640"/>
+    <path class="beam-glint beam-glint-out" pathLength="1" d="M680 80H1400"/>
     <path class="beam-prism" d="M660 44 700 116H620Z"/>
   </svg>
 </section>
@@ -93,58 +95,62 @@
   <div class="container">
     <div class="section-head">
       <h2>Pourquoi votre site ne vous rapporte rien</h2>
-      <p>Quatre problèmes que je rencontre souvent, et ce que j’y change. Passez la souris ou touchez une carte pour la retourner.</p>
+      <p>Quatre problèmes fréquents. Touchez une carte pour voir la solution.</p>
     </div>
     <div class="flip-grid">
       <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
         <span class="flip-inner">
           <span class="flip-face flip-front">
+            <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
             <h3>On ne vous trouve pas</h3>
-            <p>Un client tape votre métier et votre ville sur Google : vos concurrents apparaissent, pas vous.</p>
+            <p>Sur Google, vos concurrents apparaissent. Pas vous.</p>
             <svg class="flip-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
           </span>
           <span class="flip-face flip-back">
             <h3>Visible près de chez vous</h3>
-            <p>Un site bien construit, relié à votre fiche Google, avec les mots que vos clients cherchent vraiment.</p>
+            <p>Un site relié à votre fiche Google, avec les mots que vos clients cherchent.</p>
           </span>
         </span>
       </button>
       <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
         <span class="flip-inner">
           <span class="flip-face flip-front">
+            <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
             <h3>Illisible sur téléphone</h3>
-            <p>Texte minuscule, boutons trop petits, page qui charge lentement : le visiteur repart.</p>
+            <p>Texte minuscule, page lente : le visiteur repart.</p>
             <svg class="flip-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
           </span>
           <span class="flip-face flip-back">
             <h3>Pensé pour le téléphone</h3>
-            <p>Le site est conçu d’abord pour l’écran du téléphone, et s’affiche en un instant.</p>
+            <p>Conçu d’abord pour l’écran du téléphone, il s’affiche en un instant.</p>
           </span>
         </span>
       </button>
       <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
         <span class="flip-inner">
           <span class="flip-face flip-front">
+            <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/><path d="m15 3.5 4.5 4.5M19.5 3.5 15 8"/></svg>
             <h3>Des appels manqués</h3>
-            <p>Vous êtes sur un chantier ou avec un client : le téléphone sonne, personne ne répond, le prospect appelle quelqu’un d’autre.</p>
+            <p>Vous êtes sur un chantier : le client appelle ailleurs.</p>
             <svg class="flip-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
           </span>
           <span class="flip-face flip-back">
             <h3>Les demandes arrivent par écrit</h3>
-            <p>Un formulaire de devis vous envoie chaque demande par e-mail, avec tout ce qu’il faut pour rappeler.</p>
+            <p>Chaque demande de devis arrive dans votre boîte mail, prête à traiter.</p>
           </span>
         </span>
       </button>
       <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
         <span class="flip-inner">
           <span class="flip-face flip-front">
+            <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
             <h3>Pas le temps de s’en occuper</h3>
-            <p>Hébergement, nom de domaine, mentions légales, mises à jour : vous avez un métier à faire tourner.</p>
+            <p>Hébergement, domaine, mises à jour… vous avez un métier.</p>
             <svg class="flip-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
           </span>
           <span class="flip-face flip-back">
             <h3>Je m’occupe de tout</h3>
-            <p>Vous me donnez une heure de votre temps. Je fais le reste, de la maquette à la mise en ligne.</p>
+            <p>Une heure de votre temps. Je fais le reste, jusqu’à la mise en ligne.</p>
           </span>
         </span>
       </button>
@@ -152,47 +158,45 @@
   </div>
 </section>
 
-<!-- Ce qui est inclus -->
+<!-- Ce qui est inclus : un exemple qui vit, et la liste en un coup d'œil -->
 <section id="inclus" class="included">
-  <div class="container">
-    <div class="section-head">
-      <h2>Ce que contient votre site</h2>
-      <p>Dans toutes les formules, sans supplément caché.</p>
+  <div class="container included-grid">
+    <figure class="demo" id="demo">
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="demo-bar"><span class="demo-name">Martin Plomberie</span><span class="demo-menu"></span></div>
+          <div class="demo-hero">
+            <span class="demo-kicker">Plombier à Nîmes</span>
+            <span class="demo-title">Une fuite&nbsp;? J’interviens dans la journée.</span>
+            <span class="demo-btn">Demander un devis<span class="demo-tap"></span></span>
+            <span class="demo-btn demo-btn-alt">Appeler</span>
+          </div>
+          <div class="demo-photos"><span></span><span></span><span></span></div>
+          <div class="demo-lines"><span></span><span></span><span></span></div>
+        </div>
+        <div class="demo-toast">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+          <span><strong>Nouvelle demande de devis</strong>Fuite sous l’évier, Nîmes</span>
+        </div>
+      </div>
+      <figcaption>Exemple de site pour un artisan. Le client remplit le formulaire, vous recevez sa demande par e-mail.</figcaption>
+    </figure>
+    <div>
+      <div class="section-head">
+        <h2>Ce que contient votre site</h2>
+        <p>Dans toutes les formules, sans supplément.</p>
+      </div>
+      <ul class="included-list">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Pensé pour le téléphone</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Devis reçus par e-mail</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Fiche Google reliée</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>Bien compris par Google</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Mentions légales et RGPD</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6Z"/></svg>Rapide et sécurisé</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.4 5.4 3.4 8.5s-1 6.1-3.4 8.5c-2.4-2.4-3.4-5.4-3.4-8.5s1-6.1 3.4-8.5Z"/></svg>Domaine à votre nom</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg>Textes rédigés avec vous</li>
+      </ul>
     </div>
-    <ul class="included-list">
-      <li>
-        <h3>Adapté au téléphone</h3>
-        <p>Lisible et facile à utiliser sur téléphone, tablette et ordinateur. Le numéro s’appelle d’un simple toucher.</p>
-      </li>
-      <li>
-        <h3>Un formulaire de demande</h3>
-        <p>Vos visiteurs décrivent leur besoin en quelques questions. Vous recevez la demande par e-mail, prête à traiter.</p>
-      </li>
-      <li>
-        <h3>Votre fiche Google</h3>
-        <p>Je crée ou je complète votre fiche d’établissement Google (horaires, photos, lien vers le site) pour apparaître sur la carte.</p>
-      </li>
-      <li>
-        <h3>Les bases du référencement</h3>
-        <p>Titres, descriptions et contenu écrits pour votre métier et votre ville, afin que Google comprenne qui vous êtes et où.</p>
-      </li>
-      <li>
-        <h3>Les obligations légales</h3>
-        <p>Mentions légales et page de confidentialité rédigées pour vous, conformes au RGPD. Vous n’avez rien à chercher.</p>
-      </li>
-      <li>
-        <h3>Rapide et sécurisé</h3>
-        <p>Hébergement fiable, cadenas HTTPS, aucune extension à mettre à jour : un site léger, difficile à pirater.</p>
-      </li>
-      <li>
-        <h3>Votre adresse vous appartient</h3>
-        <p>Le nom de domaine (votre-entreprise.fr) est à votre nom. Si un jour vous changez de prestataire, vous le gardez.</p>
-      </li>
-      <li>
-        <h3>De l’aide pour les textes</h3>
-        <p>Pas à l’aise pour écrire ? On en parle au téléphone et je rédige les textes à partir de vos explications.</p>
-      </li>
-    </ul>
   </div>
 </section>
 
@@ -200,45 +204,42 @@
 <section id="offres" class="offers">
   <div class="container">
     <div class="section-head">
-      <h2>Trois formules, selon ce dont vous avez besoin</h2>
-      <p>Prix fixe, annoncé dans le devis avant de commencer. Le devis est gratuit et sans engagement.</p>
+      <h2>Trois formules</h2>
+      <p>Prix fixe, annoncé dans un devis gratuit avant de commencer.</p>
     </div>
     <div class="offer-grid">
       <article class="offer">
         <h3>Une page</h3>
-        <p class="offer-for">Pour exister sur internet quand on n’a encore rien.</p>
+        <p class="offer-for">Pour exister en ligne quand on n’a rien.</p>
         <ul>
-          <li>Une page complète : présentation, services, photos, avis, contact et plan d’accès</li>
-          <li>Bouton pour appeler et formulaire de contact</li>
+          <li>Services, photos, avis et contact sur une page</li>
+          <li>Bouton d’appel et formulaire</li>
           <li>Fiche Google créée ou complétée</li>
-          <li>Tout ce qui est inclus ci-dessus</li>
         </ul>
       </article>
       <article class="offer">
         <h3>Vitrine</h3>
-        <p class="offer-for">Pour recevoir des demandes de devis, même quand vous êtes occupé.</p>
+        <p class="offer-for">Pour recevoir des demandes, même occupé.</p>
         <ul>
-          <li>Jusqu’à 5 pages : accueil, services, réalisations, à propos, contact</li>
-          <li>Formulaire de demande de devis envoyé par e-mail</li>
+          <li>Jusqu’à 5 pages</li>
+          <li>Formulaire de devis par e-mail</li>
           <li>Galerie de vos réalisations</li>
-          <li>Tout ce qui est inclus ci-dessus</li>
         </ul>
       </article>
       <article class="offer">
         <h3>Vitrine et rendez-vous</h3>
-        <p class="offer-for">Pour ceux qui travaillent sur rendez-vous : coiffure, garage, soins, conseil…</p>
+        <p class="offer-for">Pour ceux qui travaillent sur rendez-vous.</p>
         <ul>
-          <li>Tout le contenu de la formule Vitrine</li>
-          <li>Prise de rendez-vous en ligne, selon vos disponibilités</li>
-          <li>E-mail de confirmation envoyé automatiquement au client</li>
-          <li>Demandes rangées dans un tableau que vous consultez quand vous voulez</li>
+          <li>Tout de la formule Vitrine</li>
+          <li>Prise de rendez-vous en ligne</li>
+          <li>Confirmation envoyée au client</li>
         </ul>
       </article>
     </div>
     <div class="offer-care">
       <div>
         <h3>Et après : la maintenance</h3>
-        <p>Facultative, au mois. Je garde le site en ligne et à jour, je vérifie chaque mois que le formulaire fonctionne, et je fais vos petites modifications : horaires, photos, prix, actualités.</p>
+        <p>Facultative, au mois. Site à jour, formulaire vérifié, vos petites modifications faites.</p>
       </div>
       <button type="button" class="btn btn-primary" onclick="openQuestionnaire()">Demander un devis gratuit</button>
     </div>
@@ -250,7 +251,7 @@
   <div class="container approach-grid">
     <div class="section-head">
       <h2>Comment ça se passe</h2>
-      <p>Cinq étapes, avec un seul interlocuteur du début à la fin. Vous savez toujours où en est votre site.</p>
+      <p>Un seul interlocuteur, du premier appel à la mise en ligne.</p>
     </div>
     <div class="timeline-wrap" id="timeline">
     <span class="timeline-beam" aria-hidden="true"></span>
@@ -258,27 +259,27 @@
       <li>
         <span class="timeline-dot" aria-hidden="true">1</span>
         <h3>On échange</h3>
-        <p>Un rendez-vous de 30 minutes, gratuit, par téléphone ou chez vous. Vous me parlez de votre métier, de vos clients et de ce que vous attendez du site.</p>
+        <p>30 minutes, gratuites, par téléphone ou chez vous.</p>
       </li>
       <li>
         <span class="timeline-dot" aria-hidden="true">2</span>
         <h3>Je vous montre un aperçu</h3>
-        <p>Je prépare un aperçu de votre page d’accueil et un devis à prix fixe, avec ce qui est inclus et la date de mise en ligne. Vous décidez ensuite, sans pression.</p>
+        <p>Votre page d’accueil et un devis à prix fixe. Vous décidez ensuite.</p>
       </li>
       <li>
         <span class="timeline-dot" aria-hidden="true">3</span>
         <h3>Je crée le site</h3>
-        <p>Vous m’envoyez vos photos et vos informations, ou je rédige les textes avec vous. Vous voyez le site avancer et vous avez deux séries de corrections.</p>
+        <p>Avec vos photos et vos infos. Deux séries de corrections comprises.</p>
       </li>
       <li>
         <span class="timeline-dot" aria-hidden="true">4</span>
         <h3>Mise en ligne</h3>
-        <p>Je réserve votre nom de domaine à votre nom, je mets le site en ligne, je teste le formulaire avec vous et je relie votre fiche Google.</p>
+        <p>Domaine à votre nom, formulaire testé, fiche Google reliée.</p>
       </li>
       <li>
         <span class="timeline-dot" aria-hidden="true">5</span>
         <h3>Je reste joignable</h3>
-        <p>Avec la maintenance, je m’occupe des mises à jour et de vos modifications. Sans elle, je vous remets tout ce qu’il faut pour être autonome.</p>
+        <p>Mises à jour et modifications, avec la maintenance.</p>
       </li>
     </ol>
     </div>
@@ -295,10 +296,9 @@
       <p class="about-quote">Un site n’a pas besoin d’être compliqué. Il doit être clair, rapide, et vous amener des clients.</p>
     </div>
     <div class="about-text">
-      <p>Je m’appelle Côme Bigot. J’ai créé Prisme pour faire des sites internet aux artisans, aux commerces et aux indépendants qui n’ont ni le temps ni l’envie de s’en occuper.</p>
-      <p>Le site que vous êtes en train de lire, je l’ai conçu et codé moi-même, sans modèle tout fait. C’est la même méthode que pour le vôtre : un site sur mesure, léger, qui ne dépend d’aucun abonnement à un constructeur de site.</p>
-      <p>Ma petite différence : je sais aussi automatiser. Une demande de devis qui arrive directement dans votre boîte mail, un rendez-vous confirmé sans que vous ayez à répondre, ce sont des choses que je mets en place.</p>
-      <p>Je travaille seul : vous avez un seul interlocuteur, du premier échange jusqu’à la mise en ligne, et après.</p>
+      <p>Je m’appelle Côme Bigot. Je crée des sites pour les artisans, les commerces et les indépendants qui n’ont pas le temps de s’en occuper.</p>
+      <p>Ce site, je l’ai conçu et codé moi-même. Le vôtre sera fait de la même façon : sur mesure, léger, sans abonnement à un constructeur de site.</p>
+      <p>En plus, j’automatise : les demandes arrivent dans votre boîte mail, les rendez-vous se confirment tout seuls.</p>
       <p class="about-sign">Côme Bigot, fondateur de Prisme</p>
     </div>
   </div>
@@ -393,7 +393,7 @@
   <div class="container contact-grid">
     <div class="section-head">
       <h2>On en parle ?</h2>
-      <p>Décrivez votre projet en 2 minutes, ou réservez directement un rendez-vous de 30 minutes. C’est gratuit et sans engagement.</p>
+      <p>Décrivez votre projet en 2 minutes, ou réservez 30 minutes avec moi. Gratuit et sans engagement.</p>
       <div class="hero-cta">
         <button type="button" class="btn btn-primary btn-lg" onclick="openQuestionnaire()">Demander un devis gratuit</button>
         <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Réserver un rendez-vous</a>
@@ -764,6 +764,17 @@
   document.getElementById('year').textContent = new Date().getFullYear();
   updateThemeToggleLabel();
   window.addEventListener('resize', updateTimeline);
+
+  /* ---------- Exemple de site : l'animation ne tourne que lorsqu'il est visible ---------- */
+
+  const demo = document.getElementById('demo');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      entries.forEach(entry => demo.classList.toggle('is-playing', entry.isIntersecting));
+    }, { threshold: 0.35 }).observe(demo);
+  } else {
+    demo.classList.add('is-playing');
+  }
   onScroll();
 </script>
 
