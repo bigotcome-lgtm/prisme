@@ -35,9 +35,9 @@
   --color-primary: var(--ink);
   --color-accent: var(--ink);             /* liens : texte foncé, soulignement orange */
   --color-underline: var(--orange);
-  --color-cta: var(--orange);
-  --color-cta-hover: var(--orange-hover);
-  --color-on-cta: var(--ink);
+  --color-cta: var(--ink);                /* boutons noirs : l'orange reste un accent discret */
+  --color-cta-hover: #2B2B2B;
+  --color-on-cta: var(--white);
   --color-surface: var(--white);
   --color-brand: var(--ink);
   --color-input-border: var(--gray-400);
@@ -243,8 +243,8 @@ section {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: var(--space-4) var(--space-8);
-  font-size: var(--text-base);
+  padding: 0.8rem 1.5rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   border: none;
   border-radius: 999px;
@@ -259,9 +259,31 @@ section {
 }
 
 .btn-primary {
+  position: relative;
+  overflow: hidden;
   background: var(--color-cta);
   color: var(--color-on-cta);
   font-weight: 600;
+}
+
+/* Au survol, un reflet de lumière traverse le bouton */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn-primary:hover::after {
+    left: 130%;
+    transition: left 750ms var(--easing);
+  }
 }
 
 .btn-primary:hover {
@@ -293,8 +315,8 @@ button:focus-visible {
 }
 
 .btn-lg {
-  padding: var(--space-4) var(--space-8);
-  font-size: 1.0625rem;
+  padding: 0.9rem 1.6rem;
+  font-size: 1rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
