@@ -1,6 +1,6 @@
 // Configuration centralisée de Prisme
 // Ce fichier est chargé directement par index.html (pas besoin de build).
-// Modifiez ici : coordonnées, lien Calendly, questions du diagnostic, webhook Make, tarifs.
+// Modifiez ici : coordonnées, lien Calendly, questions de la demande de devis, webhook Make, tarifs.
 
 window.PRISME_CONFIG = {
   brand: {
@@ -18,7 +18,7 @@ window.PRISME_CONFIG = {
 
   integrations: {
     make: {
-      // Scénario Make « Prisme – Diagnostic du site → e-mail » : il envoie les réponses sur bigotcome@gmail.com.
+      // Scénario Make « Prisme – Demande de devis du site → e-mail » : il envoie les réponses sur bigotcome@gmail.com.
       // Si ce scénario est désactivé dans Make, repassez enabled à false : le visiteur enverra
       // alors ses réponses depuis sa propre messagerie.
       webhookUrl: 'https://hook.eu1.make.com/vbtu7whe7i1bta4lodx489d84fvyfjt9',
@@ -32,30 +32,30 @@ window.PRISME_CONFIG = {
       {
         id: 'activity',
         type: 'text',
-        question: 'Quelle est votre activité ?',
-        placeholder: 'Ex. : électricité, agence immobilière, cabinet comptable…',
+        question: 'Quelle est votre activité, et où ?',
+        placeholder: 'Ex. : plombier à Nîmes, salon de coiffure à Alès…',
         required: true
       },
       {
         id: 'painPoints',
         type: 'textarea',
-        question: 'Quelles tâches vous prennent le plus de temps ou vous pèsent le plus ?',
-        placeholder: 'Ex. : relancer les devis, ressaisir les commandes, répondre aux mêmes e-mails…',
+        question: 'Qu’attendez-vous de votre site ?',
+        placeholder: 'Ex. : recevoir des demandes de devis, montrer mes réalisations, prendre des rendez-vous…',
         required: true
       },
       {
         id: 'tools',
         type: 'textarea',
-        question: 'Quels outils utilisez-vous aujourd’hui ?',
-        placeholder: 'Ex. : Excel, Gmail, logiciel de facturation…',
+        question: 'Êtes-vous déjà présent en ligne ? Si oui, où ?',
+        placeholder: 'Ex. : une page Facebook, une fiche Google, un ancien site (indiquez son adresse)…',
         required: false
       },
       {
-        id: 'timeWasted',
-        type: 'number',
-        question: 'Combien d’heures par semaine estimez-vous perdre sur ces tâches ?',
-        placeholder: 'Ex. : 5',
-        required: true
+        id: 'deadline',
+        type: 'text',
+        question: 'Pour quand aimeriez-vous que le site soit en ligne ?',
+        placeholder: 'Ex. : dans un mois, avant l’été, pas pressé…',
+        required: false
       },
       {
         id: 'email',

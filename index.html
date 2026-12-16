@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prisme | Automatisation et IA pour les PME</title>
-  <meta name="description" content="Prisme aide les PME à automatiser leurs tâches répétitives (relances, devis, saisie, e-mails) avec des outils simples et l’IA. Diagnostic gratuit.">
+  <title>Prisme | Création de sites internet pour artisans, commerces et indépendants</title>
+  <meta name="description" content="Prisme crée des sites internet sur mesure pour les artisans, commerces et indépendants : adaptés au téléphone, visibles sur Google, et pensés pour vous amener des demandes. Devis gratuit.">
   <meta name="theme-color" content="#FFFFFF">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Prisme | Notre métier ? Faire briller le vôtre.">
-  <meta property="og:description" content="Automatisation et IA pour les PME : moins de tâches répétitives, plus de temps pour votre métier.">
+  <meta property="og:description" content="Des sites internet qui vous amènent des demandes : devis, appels, rendez-vous.">
   <meta property="og:locale" content="fr_FR">
   <!-- Image d'aperçu des partages. Une fois le nom de domaine connu, mettre l'adresse complète (https://.../og-image.png). -->
   <meta property="og:image" content="/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Prisme : Notre métier ? Faire briller le vôtre. Automatisation et IA pour les PME">
+  <meta property="og:image:alt" content="Prisme : Notre métier ? Faire briller le vôtre. Création de sites internet">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -29,7 +29,7 @@
       document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
-  <link rel="preload" href="/src/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/src/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="src/styles/theme.css">
   <link rel="stylesheet" href="src/styles/components.css">
   <link rel="stylesheet" href="src/styles/layout.css">
@@ -46,8 +46,8 @@
     <div class="header-content">
       <a href="#top" class="logo" aria-label="Prisme, retour en haut de page">Pr<svg class="logo-i" viewBox="0 0 16 30" aria-hidden="true"><path class="prism" d="M8 2 15 28.5H1Z"/><path class="light" d="M8 2v26.5"/></svg>sme</a>
       <nav class="nav" aria-label="Navigation principale">
-        <a href="#approche">Approche</a>
-        <a href="#services">Services</a>
+        <a href="#offres">Offres</a>
+        <a href="#methode">Méthode</a>
         <a href="#qui-suis-je">Qui suis-je ?</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
@@ -65,79 +65,86 @@
 
 <!-- Accroche -->
 <section class="hero" id="top">
-  <div class="container">
-    <div class="hero-text">
-      <h1><span class="line">Notre métier ?</span> <span class="line">Faire briller le vôtre.</span></h1>
-      <p class="hero-description">J’automatise les tâches répétitives des PME : relances, devis, saisies, e‑mails.</p>
-      <div class="hero-cta">
-        <button type="button" class="btn btn-primary btn-lg" onclick="openQuestionnaire()">Faire mon diagnostic gratuit</button>
+  <div class="container hero-grid">
+    <h1><span class="line">Notre métier ?</span> <span class="line">Faire briller</span> <span class="line">le vôtre.</span></h1>
+    <div class="hero-panel">
+      <p class="hero-description">Je crée le site internet de votre entreprise, pensé pour vous amener des demandes&nbsp;: devis, appels, rendez-vous.</p>
+      <div>
+        <button type="button" class="btn btn-primary btn-lg" onclick="openQuestionnaire()">Demander un devis gratuit</button>
+        <p class="hero-note">5 questions, 2 minutes. Je vous réponds personnellement.</p>
+        <noscript>
+          <p class="hero-note">Le formulaire a besoin de JavaScript. Vous pouvez aussi m’écrire directement à <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a>.</p>
+        </noscript>
       </div>
-      <p class="hero-note">5 questions, 2 minutes. Je vous réponds personnellement.</p>
-      <noscript>
-        <p class="hero-note">Le diagnostic a besoin de JavaScript. Vous pouvez aussi m’écrire directement à <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a>.</p>
-      </noscript>
     </div>
-
   </div>
+  <!-- Le prisme : la lumière entre, elle ressort en trois rayons -->
+  <svg class="beam" viewBox="0 0 1400 160" preserveAspectRatio="none" aria-hidden="true">
+    <path class="beam-in" pathLength="1" d="M0 80H640"/>
+    <path class="beam-out" pathLength="1" d="M680 80H1400"/>
+    <path class="beam-out beam-out-2" pathLength="1" d="M680 80L1400 28"/>
+    <path class="beam-out beam-out-3" pathLength="1" d="M680 80L1400 136"/>
+    <path class="beam-prism" d="M660 44 700 116H620Z"/>
+  </svg>
 </section>
 
 <!-- Avant / après -->
 <section class="problems">
   <div class="container">
     <div class="section-head">
-      <h2>Ce qui vous ralentit</h2>
-      <p>Et ce que l’automatisation y change.</p>
+      <h2>Pourquoi votre site ne vous rapporte rien</h2>
+      <p>Quatre problèmes que je rencontre souvent, et ce que j’y change. Passez la souris ou touchez une carte pour la retourner.</p>
     </div>
     <div class="flip-grid">
       <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
         <span class="flip-inner">
           <span class="flip-face flip-front">
-            <h3>Du temps perdu</h3>
-            <p>Des tâches répétitives qui grignotent vos meilleures heures.</p>
+            <h3>On ne vous trouve pas</h3>
+            <p>Un client tape votre métier et votre ville sur Google : vos concurrents apparaissent, pas vous.</p>
             <svg class="flip-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
           </span>
           <span class="flip-face flip-back">
-            <h3>Ça tourne tout seul</h3>
-            <p>Les tâches répétitives s’exécutent en arrière-plan, sans que vous ayez à y penser.</p>
+            <h3>Visible près de chez vous</h3>
+            <p>Un site bien construit, relié à votre fiche Google, avec les mots que vos clients cherchent vraiment.</p>
           </span>
         </span>
       </button>
       <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
         <span class="flip-inner">
           <span class="flip-face flip-front">
-            <h3>Des ressaisies</h3>
-            <p>Copier-coller, oublis, fautes de frappe : chaque étape manuelle est un risque d’erreur.</p>
+            <h3>Illisible sur téléphone</h3>
+            <p>Texte minuscule, boutons trop petits, page qui charge lentement : le visiteur repart.</p>
             <svg class="flip-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
           </span>
           <span class="flip-face flip-back">
-            <h3>Saisi une seule fois</h3>
-            <p>L’information est saisie une fois, puis transmise automatiquement là où elle doit aller.</p>
+            <h3>Pensé pour le téléphone</h3>
+            <p>Le site est conçu d’abord pour l’écran du téléphone, et s’affiche en un instant.</p>
           </span>
         </span>
       </button>
       <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
         <span class="flip-inner">
           <span class="flip-face flip-front">
-            <h3>Des outils qui ne se parlent pas</h3>
-            <p>Vos informations sont dispersées entre plusieurs logiciels et fichiers.</p>
+            <h3>Des appels manqués</h3>
+            <p>Vous êtes sur un chantier ou avec un client : le téléphone sonne, personne ne répond, le prospect appelle quelqu’un d’autre.</p>
             <svg class="flip-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
           </span>
           <span class="flip-face flip-back">
-            <h3>Des outils reliés</h3>
-            <p>Vos logiciels échangent leurs données entre eux, sans copier-coller.</p>
+            <h3>Les demandes arrivent par écrit</h3>
+            <p>Un formulaire de devis vous envoie chaque demande par e-mail, avec tout ce qu’il faut pour rappeler.</p>
           </span>
         </span>
       </button>
       <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
         <span class="flip-inner">
           <span class="flip-face flip-front">
-            <h3>Ne pas savoir par où commencer</h3>
-            <p>L’automatisation et l’IA semblent réservées aux grandes entreprises.</p>
+            <h3>Pas le temps de s’en occuper</h3>
+            <p>Hébergement, nom de domaine, mentions légales, mises à jour : vous avez un métier à faire tourner.</p>
             <svg class="flip-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
           </span>
           <span class="flip-face flip-back">
-            <h3>Un point de départ clair</h3>
-            <p>Un diagnostic gratuit pour savoir quoi automatiser en premier.</p>
+            <h3>Je m’occupe de tout</h3>
+            <p>Vous me donnez une heure de votre temps. Je fais le reste, de la maquette à la mise en ligne.</p>
           </span>
         </span>
       </button>
@@ -145,60 +152,135 @@
   </div>
 </section>
 
-<!-- Approche -->
-<section id="approche" class="approach">
+<!-- Ce qui est inclus -->
+<section id="inclus" class="included">
+  <div class="container">
+    <div class="section-head">
+      <h2>Ce que contient votre site</h2>
+      <p>Dans toutes les formules, sans supplément caché.</p>
+    </div>
+    <ul class="included-list">
+      <li>
+        <h3>Adapté au téléphone</h3>
+        <p>Lisible et facile à utiliser sur téléphone, tablette et ordinateur. Le numéro s’appelle d’un simple toucher.</p>
+      </li>
+      <li>
+        <h3>Un formulaire de demande</h3>
+        <p>Vos visiteurs décrivent leur besoin en quelques questions. Vous recevez la demande par e-mail, prête à traiter.</p>
+      </li>
+      <li>
+        <h3>Votre fiche Google</h3>
+        <p>Je crée ou je complète votre fiche d’établissement Google (horaires, photos, lien vers le site) pour apparaître sur la carte.</p>
+      </li>
+      <li>
+        <h3>Les bases du référencement</h3>
+        <p>Titres, descriptions et contenu écrits pour votre métier et votre ville, afin que Google comprenne qui vous êtes et où.</p>
+      </li>
+      <li>
+        <h3>Les obligations légales</h3>
+        <p>Mentions légales et page de confidentialité rédigées pour vous, conformes au RGPD. Vous n’avez rien à chercher.</p>
+      </li>
+      <li>
+        <h3>Rapide et sécurisé</h3>
+        <p>Hébergement fiable, cadenas HTTPS, aucune extension à mettre à jour : un site léger, difficile à pirater.</p>
+      </li>
+      <li>
+        <h3>Votre adresse vous appartient</h3>
+        <p>Le nom de domaine (votre-entreprise.fr) est à votre nom. Si un jour vous changez de prestataire, vous le gardez.</p>
+      </li>
+      <li>
+        <h3>De l’aide pour les textes</h3>
+        <p>Pas à l’aise pour écrire ? On en parle au téléphone et je rédige les textes à partir de vos explications.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Offres -->
+<section id="offres" class="offers">
+  <div class="container">
+    <div class="section-head">
+      <h2>Trois formules, selon ce dont vous avez besoin</h2>
+      <p>Prix fixe, annoncé dans le devis avant de commencer. Le devis est gratuit et sans engagement.</p>
+    </div>
+    <div class="offer-grid">
+      <article class="offer">
+        <h3>Une page</h3>
+        <p class="offer-for">Pour exister sur internet quand on n’a encore rien.</p>
+        <ul>
+          <li>Une page complète : présentation, services, photos, avis, contact et plan d’accès</li>
+          <li>Bouton pour appeler et formulaire de contact</li>
+          <li>Fiche Google créée ou complétée</li>
+          <li>Tout ce qui est inclus ci-dessus</li>
+        </ul>
+      </article>
+      <article class="offer">
+        <h3>Vitrine</h3>
+        <p class="offer-for">Pour recevoir des demandes de devis, même quand vous êtes occupé.</p>
+        <ul>
+          <li>Jusqu’à 5 pages : accueil, services, réalisations, à propos, contact</li>
+          <li>Formulaire de demande de devis envoyé par e-mail</li>
+          <li>Galerie de vos réalisations</li>
+          <li>Tout ce qui est inclus ci-dessus</li>
+        </ul>
+      </article>
+      <article class="offer">
+        <h3>Vitrine et rendez-vous</h3>
+        <p class="offer-for">Pour ceux qui travaillent sur rendez-vous : coiffure, garage, soins, conseil…</p>
+        <ul>
+          <li>Tout le contenu de la formule Vitrine</li>
+          <li>Prise de rendez-vous en ligne, selon vos disponibilités</li>
+          <li>E-mail de confirmation envoyé automatiquement au client</li>
+          <li>Demandes rangées dans un tableau que vous consultez quand vous voulez</li>
+        </ul>
+      </article>
+    </div>
+    <div class="offer-care">
+      <div>
+        <h3>Et après : la maintenance</h3>
+        <p>Facultative, au mois. Je garde le site en ligne et à jour, je vérifie chaque mois que le formulaire fonctionne, et je fais vos petites modifications : horaires, photos, prix, actualités.</p>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="openQuestionnaire()">Demander un devis gratuit</button>
+    </div>
+  </div>
+</section>
+
+<!-- Méthode -->
+<section id="methode" class="approach">
   <div class="container approach-grid">
     <div class="section-head">
-      <h2>Mon approche</h2>
-      <p>Quatre étapes, une automatisation à la fois. Vous gardez la main du début à la fin.</p>
+      <h2>Comment ça se passe</h2>
+      <p>Cinq étapes, avec un seul interlocuteur du début à la fin. Vous savez toujours où en est votre site.</p>
     </div>
     <div class="timeline-wrap" id="timeline">
     <span class="timeline-beam" aria-hidden="true"></span>
     <ol class="timeline">
       <li>
         <span class="timeline-dot" aria-hidden="true">1</span>
-        <h3>Comprendre</h3>
-        <p>J’échange avec vous pour comprendre comment vous travaillez, avec quels outils, et où vous perdez du temps.</p>
+        <h3>On échange</h3>
+        <p>Un rendez-vous de 30 minutes, gratuit, par téléphone ou chez vous. Vous me parlez de votre métier, de vos clients et de ce que vous attendez du site.</p>
       </li>
       <li>
         <span class="timeline-dot" aria-hidden="true">2</span>
-        <h3>Identifier</h3>
-        <p>Je repère les tâches qui peuvent être automatisées et je les classe selon le temps gagné et la facilité de mise en place.</p>
+        <h3>Je vous montre un aperçu</h3>
+        <p>Je prépare un aperçu de votre page d’accueil et un devis à prix fixe, avec ce qui est inclus et la date de mise en ligne. Vous décidez ensuite, sans pression.</p>
       </li>
       <li>
         <span class="timeline-dot" aria-hidden="true">3</span>
-        <h3>Mettre en place</h3>
-        <p>J’installe les solutions une par une, en commençant par celles qui vous font gagner le plus de temps, et je les teste avec vous.</p>
+        <h3>Je crée le site</h3>
+        <p>Vous m’envoyez vos photos et vos informations, ou je rédige les textes avec vous. Vous voyez le site avancer et vous avez deux séries de corrections.</p>
       </li>
       <li>
         <span class="timeline-dot" aria-hidden="true">4</span>
-        <h3>Ajuster</h3>
-        <p>On vérifie ensemble ce qui fonctionne au quotidien, et je corrige ce qui doit l’être.</p>
+        <h3>Mise en ligne</h3>
+        <p>Je réserve votre nom de domaine à votre nom, je mets le site en ligne, je teste le formulaire avec vous et je relie votre fiche Google.</p>
+      </li>
+      <li>
+        <span class="timeline-dot" aria-hidden="true">5</span>
+        <h3>Je reste joignable</h3>
+        <p>Avec la maintenance, je m’occupe des mises à jour et de vos modifications. Sans elle, je vous remets tout ce qu’il faut pour être autonome.</p>
       </li>
     </ol>
-    </div>
-  </div>
-</section>
-
-<!-- Services -->
-<section id="services" class="services">
-  <div class="container">
-    <div class="section-head">
-      <h2>Ce que je fais</h2>
-    </div>
-    <div class="service-list">
-      <article class="service-row">
-        <h3>Diagnostic <span class="service-free">gratuit</span></h3>
-        <p>Un état des lieux de vos tâches répétitives et une liste priorisée des automatisations possibles, avec le temps que chacune peut vous faire gagner.</p>
-      </article>
-      <article class="service-row">
-        <h3>Mise en place</h3>
-        <p>Je connecte vos outils entre eux et j’automatise les tâches retenues, en m’appuyant autant que possible sur ce que vous utilisez déjà. Sur devis.</p>
-      </article>
-      <article class="service-row">
-        <h3>Prise en main</h3>
-        <p>Je montre à votre équipe comment fonctionnent les nouvelles automatisations, pour qu’elle les utilise en confiance.</p>
-      </article>
     </div>
   </div>
 </section>
@@ -210,13 +292,13 @@
       <div class="section-head">
         <h2>Qui suis-je ?</h2>
       </div>
-      <p class="about-quote">Mon rôle : vous aider à repérer ce qui peut être simplifié, et le mettre en place pas à pas.</p>
+      <p class="about-quote">Un site n’a pas besoin d’être compliqué. Il doit être clair, rapide, et vous amener des clients.</p>
     </div>
     <div class="about-text">
-      <p>Je m’appelle Côme Bigot et j’ai créé Prisme pour accompagner les petites entreprises dans l’automatisation de leurs tâches et l’intégration de l’intelligence artificielle.</p>
-      <p>L’IA et l’automatisation progressent vite, mais beaucoup de petites entreprises ne savent pas comment en tirer parti. Pourtant, dans la plupart des cas, des tâches répétitives et chronophages pourraient être largement simplifiées.</p>
-      <p>Je vous aide à comprendre ce qui est réellement possible, puis à mettre en place progressivement les solutions adaptées à votre situation.</p>
-      <p>Je travaille seul : vous avez un seul interlocuteur, du premier échange jusqu’à la mise en place.</p>
+      <p>Je m’appelle Côme Bigot. J’ai créé Prisme pour faire des sites internet aux artisans, aux commerces et aux indépendants qui n’ont ni le temps ni l’envie de s’en occuper.</p>
+      <p>Le site que vous êtes en train de lire, je l’ai conçu et codé moi-même, sans modèle tout fait. C’est la même méthode que pour le vôtre : un site sur mesure, léger, qui ne dépend d’aucun abonnement à un constructeur de site.</p>
+      <p>Ma petite différence : je sais aussi automatiser. Une demande de devis qui arrive directement dans votre boîte mail, un rendez-vous confirmé sans que vous ayez à répondre, ce sont des choses que je mets en place.</p>
+      <p>Je travaille seul : vous avez un seul interlocuteur, du premier échange jusqu’à la mise en ligne, et après.</p>
       <p class="about-sign">Côme Bigot, fondateur de Prisme</p>
     </div>
   </div>
@@ -232,47 +314,74 @@
     <div class="faq-container">
       <div class="faq-item">
         <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Par où commencer ?</span>
+          <span>Combien coûte un site ?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
         <div class="faq-content">
-          <p>Par le diagnostic gratuit : 5 questions sur votre activité et vos tâches les plus pénibles. Je vous réponds avec de premières pistes, puis nous pouvons en parler lors d’un rendez-vous découverte de 30 minutes par téléphone.</p>
+          <p>Chaque formule a un prix fixe. Je vous l’annonce dans un devis gratuit, avant de commencer, avec la liste de ce qui est inclus. Pas de surprise en cours de route : si vous me demandez quelque chose en plus, je vous donne le prix avant de le faire.</p>
         </div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Combien ça coûte ?</span>
+          <span>Y a-t-il des frais chaque année ?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
         <div class="faq-content">
-          <p>Le diagnostic et le rendez-vous découverte sont gratuits. Le prix d’une mise en place dépend du nombre de tâches à automatiser et des outils concernés : je vous envoie un devis clair avant de commencer, sans engagement.</p>
+          <p>Le seul frais obligatoire est le nom de domaine, à votre nom : en général une dizaine d’euros par an. L’hébergement est compris. La maintenance mensuelle est facultative.</p>
         </div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Dois-je changer de logiciels ?</span>
+          <span>Combien de temps faut-il ?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
         <div class="faq-content">
-          <p>Pas forcément. Je pars d’abord de vos outils actuels et je cherche à les relier entre eux. Je ne vous propose un nouvel outil que s’il vous apporte un vrai gain.</p>
+          <p>Quelques semaines, selon la formule et la rapidité avec laquelle vous m’envoyez vos photos et informations. La date de mise en ligne est écrite dans le devis.</p>
         </div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Mon équipe va-t-elle suivre ?</span>
+          <span>Je n’ai ni textes ni photos. C’est un problème ?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
         <div class="faq-content">
-          <p>Les changements se font progressivement, une automatisation à la fois. Je montre à chacun comment elle fonctionne, pour que personne ne soit mis devant le fait accompli.</p>
+          <p>Non. On en parle au téléphone et je rédige les textes à partir de ce que vous me racontez. Pour les photos, quelques images prises avec votre téléphone, en pleine lumière, suffisent souvent : je vous explique comment faire.</p>
         </div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Et une fois les automatisations en place ?</span>
+          <span>Le site m’appartient-il ?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
         <div class="faq-content">
-          <p>Je reste joignable pour ajuster ce qui doit l’être. Les modalités de suivi sont précisées dans le devis, pour que vous sachiez exactement à quoi vous attendre.</p>
+          <p>Oui. Le nom de domaine est à votre nom dès le départ, et les droits sur le site vous sont cédés une fois la facture réglée. Si vous arrêtez la maintenance, je vous remets les fichiers du site.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>Serai-je premier sur Google ?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-content">
+          <p>Personne ne peut honnêtement vous le promettre. Je construis le site pour que Google le comprenne bien et je relie votre fiche d’établissement, ce qui compte beaucoup pour les recherches près de chez vous. Les avis de vos clients font le reste.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>J’ai déjà un site. Vous pouvez le refaire ?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-content">
+          <p>Oui. Je reprends ce qui fonctionne (textes, photos, adresse du site) et je refais le reste. Votre adresse ne change pas, et vos clients habituels vous retrouvent sans difficulté.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>Pourrai-je modifier mon site moi-même ?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-content">
+          <p>Le plus simple est de me les demander : avec la maintenance, les petites modifications sont comprises. Votre fiche Google, elle, se modifie depuis votre téléphone, et je vous montre comment.</p>
         </div>
       </div>
     </div>
@@ -284,10 +393,10 @@
   <div class="container contact-grid">
     <div class="section-head">
       <h2>On en parle ?</h2>
-      <p>Le plus simple : un rendez-vous découverte de 30 minutes par téléphone, gratuit.</p>
+      <p>Décrivez votre projet en 2 minutes, ou réservez directement un rendez-vous de 30 minutes. C’est gratuit et sans engagement.</p>
       <div class="hero-cta">
-        <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Réserver un rendez-vous</a>
-        <button type="button" class="btn btn-secondary btn-lg" onclick="openQuestionnaire()">Faire mon diagnostic gratuit</button>
+        <button type="button" class="btn btn-primary btn-lg" onclick="openQuestionnaire()">Demander un devis gratuit</button>
+        <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Réserver un rendez-vous</a>
       </div>
     </div>
     <div class="contact-lines">
@@ -305,13 +414,14 @@
     <div class="footer-content">
       <div class="footer-section">
         <p class="logo" aria-label="Prisme">Pr<svg class="logo-i" viewBox="0 0 16 30" aria-hidden="true"><path class="prism" d="M8 2 15 28.5H1Z"/><path class="light" d="M8 2v26.5"/></svg>sme</p>
-        <p>Notre métier ? Faire briller le vôtre.</p>
+        <p>Création de sites internet pour les artisans, commerces et indépendants.</p>
       </div>
       <div class="footer-section">
         <p class="footer-title">Navigation</p>
-        <a href="#approche">Approche</a>
-        <a href="#services">Services</a>
+        <a href="#offres">Offres</a>
+        <a href="#methode">Méthode</a>
         <a href="#qui-suis-je">Qui suis-je ?</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </div>
       <div class="footer-section">
@@ -327,11 +437,11 @@
   </div>
 </footer>
 
-<!-- Fenêtre du diagnostic -->
+<!-- Fenêtre de la demande de devis -->
 <div id="questionnaire-wrapper" class="modal-wrapper" onclick="if (event.target === this) closeQuestionnaire()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="questionnaire-title">
     <div class="modal-header">
-      <h2 id="questionnaire-title">Diagnostic gratuit</h2>
+      <h2 id="questionnaire-title">Demande de devis</h2>
       <button type="button" class="modal-close" onclick="closeQuestionnaire()" aria-label="Fermer">×</button>
     </div>
     <div id="questionnaire-body"></div>
@@ -513,7 +623,7 @@
   function showSuccess() {
     showMessage(`
       <h3>Merci, c’est envoyé.</h3>
-      <p>J’ai bien reçu vos réponses. Je vous réponds personnellement à l’adresse <strong>${escapeHtml(responses.email)}</strong> avec de premières pistes d’automatisation.</p>
+      <p>J’ai bien reçu vos réponses. Je vous réponds personnellement à l’adresse <strong>${escapeHtml(responses.email)}</strong> avec les questions utiles pour préparer votre devis.</p>
       <p>Vous préférez en parler directement ? Réservez un créneau de 30 minutes.</p>
       <div class="modal-buttons">
         <a href="${CONFIG.contact.calendly}" target="_blank" rel="noopener" class="btn btn-primary">Prendre rendez-vous</a>
@@ -522,12 +632,12 @@
   }
 
   function showEmailFallback(intro) {
-    const subject = `Diagnostic Prisme : ${responses.activity || 'demande'}`;
+    const subject = `Demande de devis Prisme : ${responses.activity || 'site internet'}`;
     const mailto = `mailto:${CONFIG.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(answersAsText())}`;
     showMessage(`
       <h3>Dernière étape : envoyez vos réponses</h3>
       ${intro ? `<p><strong>${escapeHtml(intro)}</strong></p>` : ''}
-      <p>Cliquez sur le bouton ci-dessous : votre messagerie s’ouvre avec un e-mail déjà rempli. Il ne vous reste qu’à l’envoyer. Je vous réponds personnellement avec de premières pistes d’automatisation.</p>
+      <p>Cliquez sur le bouton ci-dessous : votre messagerie s’ouvre avec un e-mail déjà rempli. Il ne vous reste qu’à l’envoyer. Je vous réponds personnellement pour préparer votre devis.</p>
       <div class="modal-buttons modal-buttons-start">
         <a href="${mailto}" class="btn btn-primary">Envoyer par e-mail</a>
         <button type="button" class="btn btn-secondary" onclick="copyAnswers(this)">Copier mes réponses</button>
@@ -588,7 +698,7 @@
   function updateThemeToggleLabel() {
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     document.querySelector('.theme-toggle').setAttribute('aria-label', dark ? 'Activer le mode clair' : 'Activer le mode sombre');
-    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#121212' : '#FFFFFF');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0D0D0D' : '#FFFFFF');
   }
 
   function toggleTheme() {
