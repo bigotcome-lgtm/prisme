@@ -152,7 +152,7 @@
   </div>
 </section>
 
-<!-- Ce que contient votre site : un téléphone annoté, comme un plan -->
+<!-- Ce que contient votre site : quatre tuiles illustrées -->
 <section id="inclus" class="included">
   <div class="container">
     <div class="section-head">
@@ -160,47 +160,70 @@
       <p>Pensé d’abord pour le téléphone. Dans toutes les formules, sans supplément.</p>
     </div>
 
-    <figure class="anatomy" id="demo">
-      <div class="phone" aria-hidden="true">
-        <div class="phone-screen">
-          <div class="ex-address">
-            <span class="s-bar" data-target="1">
-              <svg class="s-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
-              verdier-paysages.fr
+    <div class="bento" id="bento">
+      <article class="tile tile-dark tile-wide">
+        <div class="tile-art" aria-hidden="true">
+          <div class="mails">
+            <span class="mail">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+              <span><strong>Demande de devis</strong>Entretien annuel du jardin</span>
+              <em>hier</em>
+            </span>
+            <span class="mail">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+              <span><strong>Demande de devis</strong>Création d’une terrasse</span>
+              <em>9 h 12</em>
+            </span>
+            <span class="mail mail-new">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+              <span><strong>Demande de devis</strong>Taille de haie, 40 mètres</span>
+              <em>à l’instant</em>
             </span>
           </div>
-          <div class="ex-top"><span class="ex-name">Verdier Paysages</span><span class="ex-menu"></span></div>
-          <div class="ex-photo"><span class="ex-leaf"></span><span class="ex-leaf ex-leaf-2"></span><span class="ex-leaf ex-leaf-3"></span></div>
-          <div class="ex-body">
-            <span class="ex-kicker">Paysagiste à Uzès</span>
-            <span class="ex-title">Votre jardin, entretenu toute l’année.</span>
-            <span class="ex-btn" data-target="2">Demander un devis<span class="demo-tap"></span></span>
-            <span class="ex-review" data-target="3"><span class="ex-stars">★★★★★</span>4,9 sur 38 avis Google</span>
-          </div>
-          <span class="ex-call" data-target="4">
-            <svg viewBox="0 0 24 24"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-            Appeler
+        </div>
+        <h3>Les demandes arrivent par e-mail</h3>
+        <p>Le client remplit le formulaire, vous recevez sa demande, même sur un chantier.</p>
+      </article>
+
+      <article class="tile tile-tint">
+        <div class="tile-art" aria-hidden="true">
+          <span class="rating">
+            <span class="rating-num">4,9</span>
+            <span class="rating-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span>
+            <span class="rating-count">38 avis Google</span>
           </span>
         </div>
-        <span class="a-mark is-left" data-for="1">1</span>
-        <span class="a-mark is-right" data-for="2">2</span>
-        <span class="a-mark is-left" data-for="3">3</span>
-        <span class="a-mark is-right" data-for="4">4</span>
-        <div class="demo-toast">
-          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
-          <span><strong>Nouvelle demande de devis</strong>Taille de haie, 40 mètres</span>
+        <h3>Relié à votre fiche Google</h3>
+        <p>Vos avis, votre adresse et vos horaires, au même endroit.</p>
+      </article>
+
+      <article class="tile tile-tint">
+        <div class="tile-art" aria-hidden="true">
+          <span class="addr">
+            <svg class="addr-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+            <span class="addr-text">votre-entreprise.fr</span>
+          </span>
         </div>
-      </div>
+        <h3>À votre nom, sécurisé</h3>
+        <p>L’adresse du site vous appartient, avec le cadenas de sécurité.</p>
+      </article>
 
-      <ol class="callouts">
-        <li class="callout is-left" data-for="1"><strong>À votre nom, sécurisé</strong>Votre adresse internet, avec le cadenas.</li>
-        <li class="callout is-right" data-for="2"><strong>Les devis par e-mail</strong>Chaque demande arrive dans votre boîte mail, même sur un chantier.</li>
-        <li class="callout is-left" data-for="3"><strong>Relié à votre fiche Google</strong>Vos avis, votre adresse et vos horaires.</li>
-        <li class="callout is-right" data-for="4"><strong>Un bouton pour vous appeler</strong>Un geste, et le client vous a au téléphone.</li>
-      </ol>
+      <article class="tile tile-dark tile-wide">
+        <div class="tile-art" aria-hidden="true">
+          <span class="call">
+            <span class="call-ring"></span><span class="call-ring call-ring-2"></span>
+            <span class="call-btn">
+              <svg viewBox="0 0 24 24"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+              Appeler
+            </span>
+          </span>
+        </div>
+        <h3>Un bouton pour vous appeler</h3>
+        <p>Sur téléphone, un geste suffit pour vous joindre.</p>
+      </article>
+    </div>
 
-      <figcaption>Exemple de site pour un paysagiste imaginaire. Et aussi, compris : hébergement, mentions légales et RGPD.</figcaption>
-    </figure>
+    <p class="included-more">Et aussi, compris : hébergement, mentions légales et RGPD.</p>
   </div>
 </section>
 
@@ -848,28 +871,11 @@
   updateThemeToggleLabel();
   window.addEventListener('resize', updateTimeline);
 
-  /* ---------- Ce que contient votre site : chaque explication à la hauteur de son repère ---------- */
+  /* ---------- Ce que contient votre site : les tuiles s'animent à l'apparition ---------- */
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const anatomy = document.getElementById('demo');
-  const anatomyPhone = anatomy.querySelector('.phone');
-
-  function placeCallouts() {
-    const phoneBox = anatomyPhone.getBoundingClientRect();
-    const box = anatomy.getBoundingClientRect();
-    anatomy.querySelectorAll('[data-target]').forEach(target => {
-      const n = target.dataset.target;
-      const t = target.getBoundingClientRect();
-      const middle = t.top + t.height / 2;
-      anatomy.querySelector(`.a-mark[data-for="${n}"]`).style.setProperty('--y', (middle - phoneBox.top) + 'px');
-      anatomy.querySelector(`.callout[data-for="${n}"]`).style.setProperty('--y', (middle - box.top) + 'px');
-    });
-  }
-
-  if (!reduceMotion && 'IntersectionObserver' in window) anatomy.classList.add('will-reveal');
-  placeCallouts();
-  window.addEventListener('resize', placeCallouts);
-  if (document.fonts) document.fonts.ready.then(placeCallouts);
+  const bento = document.getElementById('bento');
+  if (!reduceMotion && 'IntersectionObserver' in window) bento.classList.add('will-reveal');
 
   /* ---------- Maintenance : sans ou avec suivi ---------- */
 
@@ -925,16 +931,16 @@
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
-      entries.forEach(entry => anatomy.classList.toggle('is-playing', entry.isIntersecting));
-    }, { threshold: 0.3 }).observe(anatomy);
+      entries.forEach(entry => bento.classList.toggle('is-playing', entry.isIntersecting));
+    }, { threshold: 0.2 }).observe(bento);
 
     // Une seule fois : les cartes se soulèvent, l'interrupteur bascule tout seul
     const once = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         once.unobserve(entry.target);
-        if (entry.target === anatomy) {
-          anatomy.classList.add('is-revealed');
+        if (entry.target === bento) {
+          bento.classList.add('is-revealed');
         } else if (entry.target === care) {
           setTimeout(() => { if (!careTouched) setCare('on'); }, 2600);
         } else {
@@ -945,9 +951,9 @@
     once.observe(document.querySelector('.flip-grid'));
     once.observe(document.querySelector('.about-panel'));
     once.observe(care);
-    once.observe(anatomy);
+    once.observe(bento);
   } else {
-    anatomy.classList.add('is-playing');
+    bento.classList.add('is-playing');
   }
 
   setCare('off');
