@@ -161,12 +161,12 @@ section {
 /* ---------- Accroche : le titre à gauche, l'offre à droite, puis le prisme ---------- */
 
 .hero {
-  /* L'accroche occupe tout le premier écran : rien de la section suivante ne dépasse */
+  /* L'accroche occupe tout le premier écran, placée dans le haut : rien de la section suivante ne dépasse */
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   min-height: calc(100vh - 73px);
   min-height: calc(100svh - 73px);
-  padding: clamp(2rem, 5vw, 4rem) 0;
+  padding: clamp(2.5rem, 11vh, 7rem) 0 clamp(2rem, 5vw, 4rem);
   overflow: hidden;
 }
 
@@ -523,7 +523,7 @@ section {
   }
 }
 
-/* ---------- Ce qui est inclus : quatre tuiles illustrées, sombres et claires en alternance ---------- */
+/* ---------- Ce qui est inclus : quatre tuiles illustrées, toutes en noir ---------- */
 
 .bento {
   display: grid;
@@ -548,12 +548,6 @@ section {
   background: var(--care-bg);
   border: 1px solid var(--care-border);
   color: var(--care-soft);
-}
-
-.tile-tint {
-  background: var(--tint);
-  border: 1px solid var(--tint-border);
-  color: var(--color-text);
 }
 
 .tile-art {
@@ -657,7 +651,7 @@ section {
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: var(--color-primary);
+  color: #FFFFFF;
 }
 
 .rating-stars {
@@ -674,7 +668,7 @@ section {
 
 .rating-count {
   font-size: var(--text-sm);
-  color: var(--color-text-secondary);
+  color: var(--care-soft);
 }
 
 /* L'adresse à votre nom */
@@ -685,8 +679,6 @@ section {
   padding: 14px 22px;
   border-radius: 99px;
   background: #FFFFFF;
-  border: 1px solid var(--tint-border);
-  box-shadow: 0 16px 30px -20px rgba(70, 35, 10, 0.4);
   font-size: 1.05rem;
   font-weight: 500;
   color: var(--ink);
