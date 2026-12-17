@@ -152,42 +152,127 @@
   </div>
 </section>
 
-<!-- Ce qui est inclus : un exemple de site qui vit, et la liste en un coup d'œil -->
+<!-- Ce que contient votre site : on choisit une fonction, le téléphone la montre -->
 <section id="inclus" class="included">
   <div class="container included-grid">
-    <figure class="demo" id="demo">
+    <div class="included-copy">
+      <div class="section-head">
+        <h2>Ce que contient votre site</h2>
+        <p>Dans toutes les formules, sans supplément.</p>
+      </div>
+      <div class="features" id="features" role="group" aria-label="Ce que fait votre site">
+        <button type="button" class="feature" aria-pressed="true" data-scene="devis">
+          <span class="feature-title">Les demandes arrivent par e-mail</span>
+          <span class="feature-text">Le client remplit le formulaire, vous recevez sa demande de devis, même sur un chantier.</span>
+          <span class="feature-bar" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="feature" aria-pressed="false" data-scene="google">
+          <span class="feature-title">On vous trouve près de chez vous</span>
+          <span class="feature-text">Le site est relié à votre fiche Google : adresse, horaires, avis et bouton d’appel.</span>
+          <span class="feature-bar" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="feature" aria-pressed="false" data-scene="mobile">
+          <span class="feature-title">Agréable sur téléphone</span>
+          <span class="feature-text">Vos réalisations et les avis de vos clients se parcourent du pouce, sans zoomer.</span>
+          <span class="feature-bar" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="feature" aria-pressed="false" data-scene="speed">
+          <span class="feature-title">Rapide, sécurisé, à votre nom</span>
+          <span class="feature-text">Une adresse à votre nom, le cadenas de sécurité, une page qui s’affiche tout de suite.</span>
+          <span class="feature-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="features-more">Et aussi : hébergement, mentions légales et RGPD.</p>
+    </div>
+
+    <figure class="demo" id="demo" data-scene="devis">
       <div class="phone" aria-hidden="true">
         <div class="phone-screen">
-          <div class="ex-top"><span class="ex-name">Verdier Paysages</span><span class="ex-menu"></span></div>
-          <div class="ex-photo"><span class="ex-leaf"></span><span class="ex-leaf ex-leaf-2"></span><span class="ex-leaf ex-leaf-3"></span></div>
-          <div class="ex-body">
-            <span class="ex-kicker">Paysagiste à Uzès</span>
-            <span class="ex-title">Votre jardin, entretenu toute l’année.</span>
-            <span class="ex-btn">Demander un devis<span class="demo-tap"></span></span>
-            <span class="ex-tags"><span>Taille</span><span>Tonte</span><span>Création</span></span>
+
+          <!-- 1. La demande de devis -->
+          <div class="scene scene-devis">
+            <div class="ex-top"><span class="ex-name">Verdier Paysages</span><span class="ex-menu"></span></div>
+            <div class="ex-photo"><span class="ex-leaf"></span><span class="ex-leaf ex-leaf-2"></span><span class="ex-leaf ex-leaf-3"></span></div>
+            <div class="ex-body">
+              <span class="ex-kicker">Paysagiste à Uzès</span>
+              <span class="ex-title">Votre jardin, entretenu toute l’année.</span>
+              <span class="ex-btn">Demander un devis<span class="demo-tap"></span></span>
+              <span class="ex-tags"><span>Taille</span><span>Tonte</span><span>Création</span></span>
+              <span class="ex-review"><span class="m-stars">★★★★★</span>4,9 sur 38 avis</span>
+            </div>
           </div>
+
+          <!-- 2. La recherche près de chez soi -->
+          <div class="scene scene-google">
+            <div class="g-search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <span class="g-query">paysagiste uzès</span>
+            </div>
+            <div class="g-map">
+              <span class="g-road g-road-1"></span><span class="g-road g-road-2"></span><span class="g-road g-road-3"></span>
+              <span class="g-park"></span>
+              <span class="g-pin"></span>
+            </div>
+            <div class="g-card">
+              <span class="g-name">Verdier Paysages</span>
+              <span class="g-rating"><span class="g-stars">★★★★★</span> 4,9 · 38 avis</span>
+              <span class="g-meta">Paysagiste · Uzès</span>
+              <span class="g-open"><b>Ouvert</b> · ferme à 18 h</span>
+              <span class="g-actions"><span>Appeler</span><span>Itinéraire</span><span class="g-site">Site web<span class="demo-tap"></span></span></span>
+            </div>
+            <div class="g-card g-card-next">
+              <span class="g-name">Autre résultat</span>
+              <span class="g-meta">Paysagiste · 12 km</span>
+            </div>
+          </div>
+
+          <!-- 3. Le site se parcourt du pouce -->
+          <div class="scene scene-mobile">
+            <div class="ex-top"><span class="ex-name">Verdier Paysages</span><span class="ex-menu"></span></div>
+            <div class="m-window">
+              <div class="m-scroll">
+                <span class="m-h">Nos réalisations</span>
+                <span class="m-gallery"><span></span><span></span><span></span><span></span></span>
+                <span class="m-h">Ils nous ont fait confiance</span>
+                <span class="m-review"><span class="m-stars">★★★★★</span>Jardin méconnaissable, équipe ponctuelle et soigneuse.<span class="m-author">Martine, Uzès</span></span>
+                <span class="m-review"><span class="m-stars">★★★★★</span>Devis reçu le lendemain, haie taillée dans la semaine.<span class="m-author">Paul, Saint-Quentin</span></span>
+              </div>
+            </div>
+            <span class="m-call">
+              <svg viewBox="0 0 24 24"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+              Appeler
+            </span>
+          </div>
+
+          <!-- 4. Rapide, sécurisé, à votre nom -->
+          <div class="scene scene-speed">
+            <div class="s-bar">
+              <svg class="s-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+              <span class="s-url">verdier-paysages.fr</span>
+            </div>
+            <span class="s-progress"></span>
+            <div class="s-page">
+              <div class="ex-top"><span class="ex-name">Verdier Paysages</span><span class="ex-menu"></span></div>
+              <div class="ex-photo"><span class="ex-leaf"></span><span class="ex-leaf ex-leaf-2"></span><span class="ex-leaf ex-leaf-3"></span></div>
+              <div class="ex-body">
+                <span class="ex-kicker">Paysagiste à Uzès</span>
+                <span class="ex-title">Votre jardin, entretenu toute l’année.</span>
+              </div>
+            </div>
+            <span class="s-badge">
+              <svg viewBox="0 0 24 24"><path d="m6.5 12.5 3.5 3.5 7.5-8"/></svg>
+              Connexion sécurisée
+            </span>
+          </div>
+
         </div>
         <div class="demo-toast">
           <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
           <span><strong>Nouvelle demande de devis</strong>Taille de haie, 40 mètres</span>
         </div>
       </div>
-      <figcaption>Exemple de site pour un artisan. Le client demande un devis, vous le recevez par e-mail.</figcaption>
+      <figcaption>Exemple de site pour un paysagiste imaginaire.</figcaption>
     </figure>
-    <div>
-      <div class="section-head">
-        <h2>Ce que contient votre site</h2>
-        <p>Dans toutes les formules, sans supplément.</p>
-      </div>
-      <ul class="included-list">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Pensé pour le téléphone</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Devis reçus par e-mail</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Fiche Google reliée</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6Z"/></svg>Rapide et sécurisé</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Mentions légales et RGPD</li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.4 5.4 3.4 8.5s-1 6.1-3.4 8.5c-2.4-2.4-3.4-5.4-3.4-8.5s1-6.1 3.4-8.5Z"/></svg>Domaine à votre nom</li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -230,33 +315,74 @@
   </div>
 </section>
 
-<!-- Maintenance -->
+<!-- Maintenance : le même site, dans un an, avec ou sans suivi -->
 <section id="maintenance" class="care">
-  <div class="container care-grid">
-    <div>
-      <div class="section-head">
-        <h2>Et après : la maintenance</h2>
-        <p>Facultative, au mois. Votre site reste à jour, et vous n’avez plus à y penser.</p>
+  <div class="container">
+    <div class="care-panel">
+      <div class="care-head">
+        <h2>Votre site, dans un an</h2>
+        <p>Un site qu’on laisse seul vieillit vite. Avec la maintenance, je m’en occupe chaque mois.</p>
+        <div class="care-switch" role="group" aria-label="Comparer le site sans et avec maintenance">
+          <button type="button" aria-pressed="true" data-care="off">Sans maintenance</button>
+          <button type="button" aria-pressed="false" data-care="on">Avec maintenance</button>
+        </div>
       </div>
-      <ul class="care-list">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Toujours en ligne</strong>Je vérifie que le site fonctionne et reste rapide.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span><strong>Formulaire testé chaque mois</strong>Aucune demande de devis ne se perd.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/></svg><span><strong>Vos modifications faites</strong>Horaires, photos, prix, actualités : un message suffit.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span><strong>Toujours la même personne</strong>Vous savez qui appeler.</span></li>
-      </ul>
+
+      <div class="care-body" id="care" data-care="off">
+        <div class="browser" aria-hidden="true">
+          <div class="b-bar">
+            <span class="b-dots"><i></i><i></i><i></i></span>
+            <span class="b-url b-flag">
+              <span class="b-mark">1</span>
+              <span class="b-warn">Non sécurisé</span>
+              <svg class="b-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+              boulangerie-deshalles.fr
+            </span>
+          </div>
+          <div class="b-page">
+            <div class="b-banner b-flag">
+              <span class="b-mark">2</span>
+              <span class="is-off">Fermé pour congés jusqu’au 2 septembre</span>
+              <span class="is-on">Nouveau : pain au petit épeautre, le vendredi</span>
+            </div>
+            <div class="b-head"><span class="b-logo">Boulangerie des Halles</span><span class="b-nav"><i></i><i></i><i></i></span></div>
+            <div class="b-hero">
+              <span class="b-title">Le pain du quartier, cuit chaque matin.</span>
+              <span class="b-loaf"></span><span class="b-loaf b-loaf-2"></span><span class="b-loaf b-loaf-3"></span>
+            </div>
+            <div class="b-form">
+              <span class="b-label">Commander un gâteau</span>
+              <span class="b-field"></span>
+              <span class="b-row">
+                <span class="b-send">Envoyer</span>
+                <span class="b-msg b-flag">
+                  <span class="b-mark">3</span>
+                  <span class="is-off">Erreur : message non envoyé</span>
+                  <span class="is-on">Commande bien reçue</span>
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <ol class="care-points" aria-live="polite">
+          <li>
+            <span class="is-off">Le cadenas a disparu : le navigateur affiche « Non sécurisé ».</span>
+            <span class="is-on">Sécurité renouvelée et vérifiée chaque mois.</span>
+          </li>
+          <li>
+            <span class="is-off">Le bandeau des congés d’été est toujours là.</span>
+            <span class="is-on">Vos nouveautés en ligne : un message à moi suffit.</span>
+          </li>
+          <li>
+            <span class="is-off">Le formulaire ne marche plus : les commandes se perdent.</span>
+            <span class="is-on">Formulaire testé chaque mois : aucune commande perdue.</span>
+          </li>
+        </ol>
+      </div>
+
+      <p class="care-note">Facultative, au mois. Toujours la même personne au bout du fil.</p>
     </div>
-    <figure class="care-report">
-      <div class="report" aria-hidden="true">
-        <p class="report-head"><span>Suivi du mois</span><span class="report-site">verdier-paysages.fr</span></p>
-        <ul>
-          <li>Site vérifié : en ligne et rapide</li>
-          <li>Formulaire de devis testé</li>
-          <li>Horaires de printemps mis à jour</li>
-          <li>3 photos de chantier ajoutées</li>
-        </ul>
-      </div>
-      <figcaption>Exemple de suivi mensuel, pour illustrer.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -300,20 +426,35 @@
   </div>
 </section>
 
-<!-- Qui suis-je -->
+<!-- Qui suis-je : une carte de visite qui se retourne -->
 <section id="qui-suis-je" class="about">
-  <div class="container about-grid">
-    <div>
-      <div class="section-head">
-        <h2>Qui suis-je ?</h2>
+  <div class="container">
+    <div class="about-panel">
+      <div class="biz-wrap">
+        <button type="button" class="biz-card" id="biz-card" aria-pressed="false" aria-label="Carte de visite de Côme Bigot : retourner la carte">
+          <span class="biz-inner">
+            <span class="biz-face biz-front">
+              <span class="biz-brand">Prisme</span>
+              <span class="biz-name">Côme Bigot</span>
+              <span class="biz-role">Création de sites internet</span>
+              <span class="biz-lines"><span>07 83 50 73 63</span><span>bigotcome@gmail.com</span></span>
+            </span>
+            <span class="biz-face biz-back">
+              <span class="biz-quote">Un site n’a pas besoin d’être compliqué. Il doit être clair, rapide, et vous amener des clients.</span>
+              <span class="biz-sign">Côme</span>
+            </span>
+          </span>
+        </button>
       </div>
-      <p class="about-quote">Un site n’a pas besoin d’être compliqué. Il doit être clair, rapide, et vous amener des clients.</p>
-    </div>
-    <div class="about-text">
-      <p>Je m’appelle Côme Bigot. Je crée des sites pour les artisans, les commerces et les indépendants qui n’ont pas le temps de s’en occuper.</p>
-      <p>Ce site, je l’ai conçu et codé moi-même. Le vôtre sera fait de la même façon : sur mesure, léger, sans abonnement à un constructeur de site.</p>
-      <p>En plus, j’automatise : les demandes arrivent dans votre boîte mail, les rendez-vous se confirment tout seuls.</p>
-      <p class="about-sign">Côme Bigot, fondateur de Prisme</p>
+      <div class="about-copy">
+        <h2>Qui suis-je ?</h2>
+        <p class="about-lead">Je m’appelle Côme Bigot. Je crée les sites des artisans, des commerces et des indépendants qui n’ont pas le temps de s’en occuper.</p>
+        <ul class="about-points">
+          <li><strong>Fait sur mesure</strong>Ce site, je l’ai conçu moi-même. Le vôtre sera fait de la même façon : léger, sans abonnement à un constructeur de site.</li>
+          <li><strong>Automatisé</strong>Les demandes arrivent dans votre boîte mail, les rendez-vous se confirment tout seuls.</li>
+          <li><strong>Un seul interlocuteur</strong>Vous appelez, c’est moi qui réponds. Du premier échange à la maintenance.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -779,16 +920,131 @@
   updateThemeToggleLabel();
   window.addEventListener('resize', updateTimeline);
 
-  /* ---------- Exemple de site : l'animation ne tourne que lorsqu'il est visible ---------- */
+  /* ---------- Ce que contient votre site : le téléphone montre la fonction choisie ---------- */
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const demo = document.getElementById('demo');
+  const featureList = document.getElementById('features');
+  const features = [...featureList.querySelectorAll('.feature')];
+  const SCENE_TIME = 6500;
+  let sceneIndex = 0;
+  let autoPlay = !reduceMotion;   // s'arrête dès que la personne choisit elle-même
+  let demoVisible = false;
+  let sceneTimer = null;
+
+  function replay() {
+    // Relance les animations de la scène depuis le début
+    demo.classList.remove('is-playing');
+    featureList.classList.remove('is-auto');
+    void demo.offsetWidth;
+    if (demoVisible) demo.classList.add('is-playing');
+    if (demoVisible && autoPlay) featureList.classList.add('is-auto');
+  }
+
+  function showScene(index) {
+    sceneIndex = index;
+    features.forEach((f, i) => f.setAttribute('aria-pressed', i === index ? 'true' : 'false'));
+    demo.dataset.scene = features[index].dataset.scene;
+    replay();
+    scheduleNext();
+  }
+
+  function scheduleNext() {
+    clearTimeout(sceneTimer);
+    if (autoPlay && demoVisible) {
+      sceneTimer = setTimeout(() => showScene((sceneIndex + 1) % features.length), SCENE_TIME);
+    }
+  }
+
+  features.forEach((feature, i) => feature.addEventListener('click', () => {
+    autoPlay = false;
+    showScene(i);
+  }));
+
+  /* ---------- Maintenance : sans ou avec suivi ---------- */
+
+  const care = document.getElementById('care');
+  const careSwitch = document.querySelector('.care-switch');
+  const careButtons = [...careSwitch.querySelectorAll('button')];
+  let careTouched = false;
+
+  function placeThumb() {
+    const active = careButtons.find(b => b.getAttribute('aria-pressed') === 'true');
+    careSwitch.style.setProperty('--thumb-x', active.offsetLeft + 'px');
+    careSwitch.style.setProperty('--thumb-w', active.offsetWidth + 'px');
+  }
+
+  function setCare(state) {
+    care.dataset.care = state;
+    careButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.care === state ? 'true' : 'false'));
+    careSwitch.classList.toggle('is-on', state === 'on');
+    placeThumb();
+  }
+
+  careButtons.forEach(button => button.addEventListener('click', () => {
+    careTouched = true;
+    setCare(button.dataset.care);
+  }));
+
+  /* ---------- Carte de visite : elle se retourne et suit la souris ---------- */
+
+  const bizCard = document.getElementById('biz-card');
+  bizCard.addEventListener('click', () => toggleFlip(bizCard));
+
+  if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+    const wrap = bizCard.parentElement;
+    wrap.addEventListener('pointermove', (e) => {
+      const box = wrap.getBoundingClientRect();
+      const x = (e.clientX - box.left) / box.width - 0.5;
+      const y = (e.clientY - box.top) / box.height - 0.5;
+      bizCard.style.setProperty('--tilt-x', (x * 14).toFixed(2) + 'deg');
+      bizCard.style.setProperty('--tilt-y', (-y * 10).toFixed(2) + 'deg');
+    });
+    wrap.addEventListener('pointerleave', () => {
+      bizCard.style.setProperty('--tilt-x', '0deg');
+      bizCard.style.setProperty('--tilt-y', '0deg');
+    });
+  }
+
+  /* ---------- Ce qui s'anime seulement quand c'est à l'écran ---------- */
+
+  function peekOnce(element) {
+    element.classList.add('peek');
+    setTimeout(() => element.classList.remove('peek'), 2500);
+  }
+
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
-      entries.forEach(entry => demo.classList.toggle('is-playing', entry.isIntersecting));
-    }, { threshold: 0.35 }).observe(demo);
+      entries.forEach(entry => {
+        demoVisible = entry.isIntersecting;
+        replay();
+        if (demoVisible) scheduleNext(); else clearTimeout(sceneTimer);
+      });
+    }, { threshold: 0.3 }).observe(demo);
+
+    // Une seule fois : les cartes se soulèvent, l'interrupteur bascule tout seul
+    const once = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        once.unobserve(entry.target);
+        if (entry.target === care) {
+          setTimeout(() => { if (!careTouched) setCare('on'); }, 2600);
+        } else {
+          peekOnce(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    once.observe(document.querySelector('.flip-grid'));
+    once.observe(document.querySelector('.about-panel'));
+    once.observe(care);
   } else {
-    demo.classList.add('is-playing');
+    demoVisible = true;
+    replay();
   }
+
+  setCare('off');
+  window.addEventListener('resize', placeThumb);
+  if (document.fonts) document.fonts.ready.then(placeThumb);
   onScroll();
 </script>
 
