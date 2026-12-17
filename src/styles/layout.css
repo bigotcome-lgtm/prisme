@@ -524,101 +524,52 @@ section {
 }
 
 .features {
-  --scene-time: 6500ms;
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--color-border);
+  list-style: none;
+  display: grid;
+  gap: var(--space-6);
 }
 
+/* Une liste simple, sans clic : le point orange indique ce que montre le téléphone */
 .feature {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  width: 100%;
-  padding: var(--space-6) 0 var(--space-6) var(--space-8);
-  border: none;
-  border-bottom: 1px solid var(--color-border);
-  background: none;
-  font: inherit;
-  text-align: left;
-  color: inherit;
-  cursor: pointer;
+  padding-left: var(--space-8);
 }
 
-/* Le point devant chaque fonction : orange quand le téléphone la montre */
 .feature::before {
   content: "";
   position: absolute;
   left: 2px;
-  top: calc(var(--space-6) + 0.5rem);
+  top: 0.45rem;
   width: 12px;
   height: 12px;
   border-radius: 50%;
   border: 2px solid var(--gray-400);
-  transition: background 300ms var(--easing), border-color 300ms var(--easing), transform 300ms var(--ease-out);
+  transition: background 400ms var(--easing), border-color 400ms var(--easing);
 }
 
-.feature[aria-pressed="true"]::before {
+.feature.is-current::before {
   background: var(--ray);
   border-color: var(--ray);
-  transform: scale(1.25);
 }
 
 .feature-title {
+  display: block;
+  margin-bottom: var(--space-1);
   font-size: var(--text-xl);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.015em;
-  color: var(--color-text-secondary);
-  transition: color 250ms var(--easing);
-}
-
-.feature:hover .feature-title,
-.feature[aria-pressed="true"] .feature-title {
   color: var(--color-primary);
 }
 
-/* Le détail ne s'ouvre que pour la fonction montrée : moins à lire d'un coup */
 .feature-text {
   display: block;
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  color: var(--color-text);
   line-height: 1.55;
-  transition: max-height 500ms var(--ease-out), opacity 300ms var(--easing), margin-top 500ms var(--ease-out);
-}
-
-.feature[aria-pressed="true"] .feature-text {
-  max-height: 6em;
-  margin-top: var(--space-2);
-  opacity: 1;
-}
-
-/* Barre de progression : la fonction suivante arrive toute seule */
-.feature-bar {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  height: 2px;
-  width: 100%;
-  background: var(--ray);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.features.is-auto .feature[aria-pressed="true"] .feature-bar {
-  animation: fill-bar var(--scene-time) linear both;
-}
-
-@keyframes fill-bar {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  color: var(--color-text);
 }
 
 .features-more {
-  margin: var(--space-6) 0 0;
+  margin: var(--space-8) 0 0;
   color: var(--color-text-secondary);
 }
 
@@ -1268,15 +1219,6 @@ section {
   border-radius: 20px;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
-  transition: border-color 250ms var(--easing), transform 250ms var(--ease-out), box-shadow 250ms var(--easing);
-}
-
-@media (hover: hover) {
-  .offer:hover {
-    border-color: var(--ray);
-    transform: translateY(-4px);
-    box-shadow: 0 24px 40px -28px rgba(0, 0, 0, 0.35);
-  }
 }
 
 /* Le nom de la formule : une petite étiquette de couleur */

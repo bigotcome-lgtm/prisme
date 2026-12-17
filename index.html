@@ -160,28 +160,24 @@
         <h2>Ce que contient votre site</h2>
         <p>Dans toutes les formules, sans supplément.</p>
       </div>
-      <div class="features" id="features" role="group" aria-label="Ce que fait votre site">
-        <button type="button" class="feature" aria-pressed="true" data-scene="devis">
+      <ul class="features" id="features">
+        <li class="feature is-current" data-scene="devis">
           <span class="feature-title">Les demandes arrivent par e-mail</span>
           <span class="feature-text">Le client remplit le formulaire, vous recevez sa demande de devis, même sur un chantier.</span>
-          <span class="feature-bar" aria-hidden="true"></span>
-        </button>
-        <button type="button" class="feature" aria-pressed="false" data-scene="google">
+        </li>
+        <li class="feature" data-scene="google">
           <span class="feature-title">On vous trouve près de chez vous</span>
           <span class="feature-text">Le site est relié à votre fiche Google : adresse, horaires, avis et bouton d’appel.</span>
-          <span class="feature-bar" aria-hidden="true"></span>
-        </button>
-        <button type="button" class="feature" aria-pressed="false" data-scene="mobile">
+        </li>
+        <li class="feature" data-scene="mobile">
           <span class="feature-title">Agréable sur téléphone</span>
           <span class="feature-text">Vos réalisations et les avis de vos clients se parcourent du pouce, sans zoomer.</span>
-          <span class="feature-bar" aria-hidden="true"></span>
-        </button>
-        <button type="button" class="feature" aria-pressed="false" data-scene="speed">
+        </li>
+        <li class="feature" data-scene="speed">
           <span class="feature-title">Rapide, sécurisé, à votre nom</span>
           <span class="feature-text">Une adresse à votre nom, le cadenas de sécurité, une page qui s’affiche tout de suite.</span>
-          <span class="feature-bar" aria-hidden="true"></span>
-        </button>
-      </div>
+        </li>
+      </ul>
       <p class="features-more">Et aussi : hébergement, mentions légales et RGPD.</p>
     </div>
 
@@ -920,30 +916,26 @@
   updateThemeToggleLabel();
   window.addEventListener('resize', updateTimeline);
 
-  /* ---------- Ce que contient votre site : le téléphone montre la fonction choisie ---------- */
+  /* ---------- Ce que contient votre site : le téléphone passe d'une fonction à l'autre, tout seul ---------- */
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const demo = document.getElementById('demo');
-  const featureList = document.getElementById('features');
-  const features = [...featureList.querySelectorAll('.feature')];
+  const features = [...document.querySelectorAll('#features .feature')];
   const SCENE_TIME = 6500;
   let sceneIndex = 0;
-  let autoPlay = !reduceMotion;   // s'arrête dès que la personne choisit elle-même
   let demoVisible = false;
   let sceneTimer = null;
 
   function replay() {
     // Relance les animations de la scène depuis le début
     demo.classList.remove('is-playing');
-    featureList.classList.remove('is-auto');
     void demo.offsetWidth;
     if (demoVisible) demo.classList.add('is-playing');
-    if (demoVisible && autoPlay) featureList.classList.add('is-auto');
   }
 
   function showScene(index) {
     sceneIndex = index;
-    features.forEach((f, i) => f.setAttribute('aria-pressed', i === index ? 'true' : 'false'));
+    features.forEach((f, i) => f.classList.toggle('is-current', i === index));
     demo.dataset.scene = features[index].dataset.scene;
     replay();
     scheduleNext();
@@ -951,15 +943,10 @@
 
   function scheduleNext() {
     clearTimeout(sceneTimer);
-    if (autoPlay && demoVisible) {
+    if (!reduceMotion && demoVisible) {
       sceneTimer = setTimeout(() => showScene((sceneIndex + 1) % features.length), SCENE_TIME);
     }
   }
-
-  features.forEach((feature, i) => feature.addEventListener('click', () => {
-    autoPlay = false;
-    showScene(i);
-  }));
 
   /* ---------- Maintenance : sans ou avec suivi ---------- */
 
