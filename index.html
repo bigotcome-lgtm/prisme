@@ -152,122 +152,54 @@
   </div>
 </section>
 
-<!-- Ce que contient votre site : on choisit une fonction, le téléphone la montre -->
+<!-- Ce que contient votre site : un téléphone annoté, comme un plan -->
 <section id="inclus" class="included">
-  <div class="container included-grid">
-    <div class="included-copy">
-      <div class="section-head">
-        <h2>Ce que contient votre site</h2>
-        <p>Dans toutes les formules, sans supplément.</p>
-      </div>
-      <ul class="features" id="features">
-        <li class="feature is-current" data-scene="devis">
-          <span class="feature-title">Les demandes arrivent par e-mail</span>
-          <span class="feature-text">Le client remplit le formulaire, vous recevez sa demande de devis, même sur un chantier.</span>
-        </li>
-        <li class="feature" data-scene="google">
-          <span class="feature-title">On vous trouve près de chez vous</span>
-          <span class="feature-text">Le site est relié à votre fiche Google : adresse, horaires, avis et bouton d’appel.</span>
-        </li>
-        <li class="feature" data-scene="mobile">
-          <span class="feature-title">Agréable sur téléphone</span>
-          <span class="feature-text">Vos réalisations et les avis de vos clients se parcourent du pouce, sans zoomer.</span>
-        </li>
-        <li class="feature" data-scene="speed">
-          <span class="feature-title">Rapide, sécurisé, à votre nom</span>
-          <span class="feature-text">Une adresse à votre nom, le cadenas de sécurité, une page qui s’affiche tout de suite.</span>
-        </li>
-      </ul>
-      <p class="features-more">Et aussi : hébergement, mentions légales et RGPD.</p>
+  <div class="container">
+    <div class="section-head">
+      <h2>Ce que contient votre site</h2>
+      <p>Pensé d’abord pour le téléphone. Dans toutes les formules, sans supplément.</p>
     </div>
 
-    <figure class="demo" id="demo" data-scene="devis">
+    <figure class="anatomy" id="demo">
       <div class="phone" aria-hidden="true">
         <div class="phone-screen">
-
-          <!-- 1. La demande de devis -->
-          <div class="scene scene-devis">
-            <div class="ex-top"><span class="ex-name">Verdier Paysages</span><span class="ex-menu"></span></div>
-            <div class="ex-photo"><span class="ex-leaf"></span><span class="ex-leaf ex-leaf-2"></span><span class="ex-leaf ex-leaf-3"></span></div>
-            <div class="ex-body">
-              <span class="ex-kicker">Paysagiste à Uzès</span>
-              <span class="ex-title">Votre jardin, entretenu toute l’année.</span>
-              <span class="ex-btn">Demander un devis<span class="demo-tap"></span></span>
-              <span class="ex-tags"><span>Taille</span><span>Tonte</span><span>Création</span></span>
-              <span class="ex-review"><span class="m-stars">★★★★★</span>4,9 sur 38 avis</span>
-            </div>
-          </div>
-
-          <!-- 2. La recherche près de chez soi -->
-          <div class="scene scene-google">
-            <div class="g-search">
-              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-              <span class="g-query">paysagiste uzès</span>
-            </div>
-            <div class="g-map">
-              <span class="g-road g-road-1"></span><span class="g-road g-road-2"></span><span class="g-road g-road-3"></span>
-              <span class="g-park"></span>
-              <span class="g-pin"></span>
-            </div>
-            <div class="g-card">
-              <span class="g-name">Verdier Paysages</span>
-              <span class="g-rating"><span class="g-stars">★★★★★</span> 4,9 · 38 avis</span>
-              <span class="g-meta">Paysagiste · Uzès</span>
-              <span class="g-open"><b>Ouvert</b> · ferme à 18 h</span>
-              <span class="g-actions"><span>Appeler</span><span>Itinéraire</span><span class="g-site">Site web<span class="demo-tap"></span></span></span>
-            </div>
-            <div class="g-card g-card-next">
-              <span class="g-name">Autre résultat</span>
-              <span class="g-meta">Paysagiste · 12 km</span>
-            </div>
-          </div>
-
-          <!-- 3. Le site se parcourt du pouce -->
-          <div class="scene scene-mobile">
-            <div class="ex-top"><span class="ex-name">Verdier Paysages</span><span class="ex-menu"></span></div>
-            <div class="m-window">
-              <div class="m-scroll">
-                <span class="m-h">Nos réalisations</span>
-                <span class="m-gallery"><span></span><span></span><span></span><span></span></span>
-                <span class="m-h">Ils nous ont fait confiance</span>
-                <span class="m-review"><span class="m-stars">★★★★★</span>Jardin méconnaissable, équipe ponctuelle et soigneuse.<span class="m-author">Martine, Uzès</span></span>
-                <span class="m-review"><span class="m-stars">★★★★★</span>Devis reçu le lendemain, haie taillée dans la semaine.<span class="m-author">Paul, Saint-Quentin</span></span>
-              </div>
-            </div>
-            <span class="m-call">
-              <svg viewBox="0 0 24 24"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-              Appeler
-            </span>
-          </div>
-
-          <!-- 4. Rapide, sécurisé, à votre nom -->
-          <div class="scene scene-speed">
-            <div class="s-bar">
+          <div class="ex-address">
+            <span class="s-bar" data-target="1">
               <svg class="s-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
-              <span class="s-url">verdier-paysages.fr</span>
-            </div>
-            <span class="s-progress"></span>
-            <div class="s-page">
-              <div class="ex-top"><span class="ex-name">Verdier Paysages</span><span class="ex-menu"></span></div>
-              <div class="ex-photo"><span class="ex-leaf"></span><span class="ex-leaf ex-leaf-2"></span><span class="ex-leaf ex-leaf-3"></span></div>
-              <div class="ex-body">
-                <span class="ex-kicker">Paysagiste à Uzès</span>
-                <span class="ex-title">Votre jardin, entretenu toute l’année.</span>
-              </div>
-            </div>
-            <span class="s-badge">
-              <svg viewBox="0 0 24 24"><path d="m6.5 12.5 3.5 3.5 7.5-8"/></svg>
-              Connexion sécurisée
+              verdier-paysages.fr
             </span>
           </div>
-
+          <div class="ex-top"><span class="ex-name">Verdier Paysages</span><span class="ex-menu"></span></div>
+          <div class="ex-photo"><span class="ex-leaf"></span><span class="ex-leaf ex-leaf-2"></span><span class="ex-leaf ex-leaf-3"></span></div>
+          <div class="ex-body">
+            <span class="ex-kicker">Paysagiste à Uzès</span>
+            <span class="ex-title">Votre jardin, entretenu toute l’année.</span>
+            <span class="ex-btn" data-target="2">Demander un devis<span class="demo-tap"></span></span>
+            <span class="ex-review" data-target="3"><span class="ex-stars">★★★★★</span>4,9 sur 38 avis Google</span>
+          </div>
+          <span class="ex-call" data-target="4">
+            <svg viewBox="0 0 24 24"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+            Appeler
+          </span>
         </div>
+        <span class="a-mark is-left" data-for="1">1</span>
+        <span class="a-mark is-right" data-for="2">2</span>
+        <span class="a-mark is-left" data-for="3">3</span>
+        <span class="a-mark is-right" data-for="4">4</span>
         <div class="demo-toast">
           <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
           <span><strong>Nouvelle demande de devis</strong>Taille de haie, 40 mètres</span>
         </div>
       </div>
-      <figcaption>Exemple de site pour un paysagiste imaginaire.</figcaption>
+
+      <ol class="callouts">
+        <li class="callout is-left" data-for="1"><strong>À votre nom, sécurisé</strong>Votre adresse internet, avec le cadenas.</li>
+        <li class="callout is-right" data-for="2"><strong>Les devis par e-mail</strong>Chaque demande arrive dans votre boîte mail, même sur un chantier.</li>
+        <li class="callout is-left" data-for="3"><strong>Relié à votre fiche Google</strong>Vos avis, votre adresse et vos horaires.</li>
+        <li class="callout is-right" data-for="4"><strong>Un bouton pour vous appeler</strong>Un geste, et le client vous a au téléphone.</li>
+      </ol>
+
+      <figcaption>Exemple de site pour un paysagiste imaginaire. Et aussi, compris : hébergement, mentions légales et RGPD.</figcaption>
     </figure>
   </div>
 </section>
@@ -916,37 +848,28 @@
   updateThemeToggleLabel();
   window.addEventListener('resize', updateTimeline);
 
-  /* ---------- Ce que contient votre site : le téléphone passe d'une fonction à l'autre, tout seul ---------- */
+  /* ---------- Ce que contient votre site : chaque explication à la hauteur de son repère ---------- */
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const demo = document.getElementById('demo');
-  const features = [...document.querySelectorAll('#features .feature')];
-  const SCENE_TIME = 6500;
-  let sceneIndex = 0;
-  let demoVisible = false;
-  let sceneTimer = null;
+  const anatomy = document.getElementById('demo');
+  const anatomyPhone = anatomy.querySelector('.phone');
 
-  function replay() {
-    // Relance les animations de la scène depuis le début
-    demo.classList.remove('is-playing');
-    void demo.offsetWidth;
-    if (demoVisible) demo.classList.add('is-playing');
+  function placeCallouts() {
+    const phoneBox = anatomyPhone.getBoundingClientRect();
+    const box = anatomy.getBoundingClientRect();
+    anatomy.querySelectorAll('[data-target]').forEach(target => {
+      const n = target.dataset.target;
+      const t = target.getBoundingClientRect();
+      const middle = t.top + t.height / 2;
+      anatomy.querySelector(`.a-mark[data-for="${n}"]`).style.setProperty('--y', (middle - phoneBox.top) + 'px');
+      anatomy.querySelector(`.callout[data-for="${n}"]`).style.setProperty('--y', (middle - box.top) + 'px');
+    });
   }
 
-  function showScene(index) {
-    sceneIndex = index;
-    features.forEach((f, i) => f.classList.toggle('is-current', i === index));
-    demo.dataset.scene = features[index].dataset.scene;
-    replay();
-    scheduleNext();
-  }
-
-  function scheduleNext() {
-    clearTimeout(sceneTimer);
-    if (!reduceMotion && demoVisible) {
-      sceneTimer = setTimeout(() => showScene((sceneIndex + 1) % features.length), SCENE_TIME);
-    }
-  }
+  if (!reduceMotion && 'IntersectionObserver' in window) anatomy.classList.add('will-reveal');
+  placeCallouts();
+  window.addEventListener('resize', placeCallouts);
+  if (document.fonts) document.fonts.ready.then(placeCallouts);
 
   /* ---------- Maintenance : sans ou avec suivi ---------- */
 
@@ -1002,19 +925,17 @@
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        demoVisible = entry.isIntersecting;
-        replay();
-        if (demoVisible) scheduleNext(); else clearTimeout(sceneTimer);
-      });
-    }, { threshold: 0.3 }).observe(demo);
+      entries.forEach(entry => anatomy.classList.toggle('is-playing', entry.isIntersecting));
+    }, { threshold: 0.3 }).observe(anatomy);
 
     // Une seule fois : les cartes se soulèvent, l'interrupteur bascule tout seul
     const once = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         once.unobserve(entry.target);
-        if (entry.target === care) {
+        if (entry.target === anatomy) {
+          anatomy.classList.add('is-revealed');
+        } else if (entry.target === care) {
           setTimeout(() => { if (!careTouched) setCare('on'); }, 2600);
         } else {
           peekOnce(entry.target);
@@ -1024,9 +945,9 @@
     once.observe(document.querySelector('.flip-grid'));
     once.observe(document.querySelector('.about-panel'));
     once.observe(care);
+    once.observe(anatomy);
   } else {
-    demoVisible = true;
-    replay();
+    anatomy.classList.add('is-playing');
   }
 
   setCare('off');
