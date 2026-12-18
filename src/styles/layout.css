@@ -1,32 +1,8 @@
 /* Mise en page Prisme : sections, en-tête, logo et éléments interactifs.
-   Fil conducteur : le prisme.
-   L'orange reste rare : boutons d'action, rayons de l'accroche, titres au dos des cartes, étapes. */
+   Les couleurs (palette « couleurs », palette « blanc » et mode sombre) sont dans theme.css. */
 
 :root {
-  --max-width: 1180px;
-  --ray: var(--orange);
-  --card-radius: 12px;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --step-idle: var(--gray-500);   /* gris lisible pour les étapes pas encore atteintes */
-  --panel: var(--gray-50);
-  --flip-back: #FFF1E7;
-  --flip-back-border: #FFD9C2;
-  --flip-back-text: #4A3A2E;
-  --flip-back-title: var(--ink);
-  --tint: #FFF4EC;                /* fond teinté pour les encadrés de couleur */
-  --tint-border: #FFE0CC;
-}
-
-[data-theme="dark"] {
-  --ray: #FF7A2E;
-  --step-idle: #8C8C8C;
-  --panel: #151515;
-  --flip-back: #24170F;
-  --flip-back-border: #3D2716;
-  --flip-back-text: #D8C6B8;
-  --flip-back-title: #FFB27F;
-  --tint: #1C140E;
-  --tint-border: #33241A;
+  --card-radius: 18px;
 }
 
 body {
@@ -37,7 +13,6 @@ body {
 section {
   padding: clamp(3.5rem, 7vw, 6rem) 0;
 }
-
 
 /* Titres de section : alignés à gauche, grands, serrés */
 .section-head {
@@ -142,13 +117,103 @@ section {
   flex-shrink: 0;
 }
 
+/* ---------- Menu sur téléphone ---------- */
+
+.menu-toggle {
+  display: none;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.menu-toggle svg {
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* Les deux traits deviennent une croix quand le menu est ouvert */
+.menu-line {
+  transform-origin: 12px 12px;
+  transition: transform 300ms var(--ease-out);
+}
+
+.menu-open .menu-line-1 { transform: translateY(4px) rotate(45deg); }
+.menu-open .menu-line-2 { transform: translateY(-4px) rotate(-45deg); }
+
+.nav-cta {
+  display: none;
+}
+
 @media (max-width: 900px) {
-  .nav {
-    display: none;
+  .menu-toggle {
+    display: inline-flex;
   }
 
   .theme-toggle {
     margin-left: auto;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: var(--space-2) var(--space-8) var(--space-6);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 30px 40px -30px rgba(22, 34, 63, 0.35);
+  }
+
+  .header.menu-open .nav {
+    display: flex;
+  }
+
+  .nav a {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--text-lg);
+    color: var(--color-primary);
+  }
+
+  .nav a::after {
+    display: none;
+  }
+
+  .nav .nav-cta {
+    display: inline-flex;
+    margin-top: var(--space-6);
+    padding: 0.9rem 1.5rem;
+    border-bottom: none;
+    font-size: 1rem;
+    color: var(--color-on-cta);
+  }
+
+  .nav .nav-cta:hover {
+    color: var(--color-on-cta);
+  }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
   }
 }
 
@@ -158,20 +223,61 @@ section {
   }
 }
 
-/* ---------- Accroche : le titre à gauche, l'offre à droite, puis le prisme ---------- */
+/* ---------- Accroche : le titre à gauche, l'offre à droite, une flèche en bas ---------- */
 
 .hero {
-  /* L'accroche occupe tout le premier écran, placée dans le haut : rien de la section suivante ne dépasse */
+  /* L'accroche occupe tout le premier écran, placée dans le haut : rien de la section suivante ne dépasse.
+     En bas, une petite flèche invite à continuer. */
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
   min-height: calc(100vh - 73px);
   min-height: calc(100svh - 73px);
-  padding: clamp(2.5rem, 11vh, 7rem) 0 clamp(2rem, 5vw, 4rem);
+  padding: clamp(2.5rem, 11vh, 7rem) 0 clamp(1.25rem, 4vh, 2.5rem);
   overflow: hidden;
 }
 
 .hero > .container {
   width: 100%;
+}
+
+.scroll-cue {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--color-primary) 22%, transparent);
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: border-color var(--duration-base) var(--easing), background-color var(--duration-base) var(--easing);
+}
+
+.scroll-cue:hover {
+  border-color: var(--color-primary);
+  background: var(--color-card);
+}
+
+.scroll-cue svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue svg {
+    animation: nudge 2.6s 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes nudge {
+  0%, 55%, 100% { transform: none; }
+  25% { transform: translateY(4px); }
 }
 
 .hero-grid {
@@ -343,12 +449,8 @@ section {
   transform: rotateY(180deg);
 }
 
-/* Le dos passe en teinte douce, avec une coche : c'est la solution. */
-.flip-back p {
-  color: var(--flip-back-text);
-}
-
-.flip-face h3 {
+.flip-title {
+  display: block;
   font-size: var(--text-xl);
   font-weight: 600;
   line-height: 1.2;
@@ -374,18 +476,23 @@ section {
   color: var(--ray);
 }
 
-.flip-back h3 {
+.flip-text {
+  display: block;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.flip-front .flip-text {
+  color: var(--color-text-secondary);
+}
+
+/* Le verso, c'est la solution : couleur pleine et coche orange */
+.flip-back .flip-title {
   color: var(--flip-back-title);
 }
 
-.flip-face p {
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  margin: 0;
-}
-
-.flip-front p {
-  color: var(--color-text-secondary);
+.flip-back .flip-text {
+  color: var(--flip-back-text);
 }
 
 .flip-hint {
@@ -423,11 +530,13 @@ section {
   }
 }
 
-/* ---------- Approche : un rayon qui traverse les étapes ---------- */
+/* ---------- Comment ça se passe : une ligne orange qui avance avec les étapes ---------- */
 
+/* Les sections en deux colonnes (méthode, FAQ, contact) partagent la même grille :
+   la colonne de droite commence au même endroit d'une section à l'autre. */
 .approach-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(2rem, 6vw, 6rem);
   align-items: start;
 }
@@ -492,7 +601,7 @@ section {
 .timeline li.is-lit .timeline-dot {
   border-color: var(--ray);
   background: var(--ray);
-  color: var(--color-on-cta);
+  color: var(--on-ray);
 }
 
 .timeline h3 {
@@ -638,26 +747,62 @@ section {
   white-space: nowrap;
 }
 
-/* La note Google */
-.rating {
+/* La fiche Google de « votre entreprise » */
+.gcard {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
+  gap: 6px;
+  width: min(100%, 250px);
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  color: #3F3F3F;
+  font-size: 0.875rem;
+  line-height: 1.35;
 }
 
-.rating-num {
-  font-size: clamp(3.5rem, 6vw, 4.75rem);
+.gcard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gcard-head strong {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.gcard-head svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #D93025;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gcard-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.gcard-num {
+  font-size: 2.25rem;
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.04em;
-  color: #FFFFFF;
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
 
 .rating-stars {
   display: flex;
-  gap: 4px;
-  font-size: 1.6rem;
+  gap: 2px;
+  font-size: 1.15rem;
   line-height: 1;
   color: #F2A60C;
 }
@@ -666,9 +811,13 @@ section {
   font-style: normal;
 }
 
-.rating-count {
-  font-size: var(--text-sm);
-  color: var(--care-soft);
+.gcard-count {
+  color: #5C5C5C;
+}
+
+.gcard-open b {
+  font-weight: 700;
+  color: #137333;
 }
 
 /* L'adresse à votre nom */
@@ -745,7 +894,8 @@ section {
   opacity: 0;
 }
 
-.included-more {
+.included-more,
+.offers-more {
   margin: var(--space-8) 0 0;
   color: var(--color-text-secondary);
 }
@@ -841,19 +991,74 @@ section {
   gap: clamp(1rem, 2vw, 1.5rem);
 }
 
+/* Les quatre étages de chaque carte (croquis, nom, public, liste) s'alignent d'une carte à l'autre */
 .offer {
-  display: flex;
-  flex-direction: column;
-  padding: clamp(1.5rem, 2.5vw, 2rem);
-  border-radius: 20px;
-  background: var(--color-bg);
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: clamp(1.25rem, 2vw, 1.5rem) clamp(1.25rem, 2vw, 1.5rem) clamp(1.5rem, 2.5vw, 2rem);
+  border-radius: 24px;
+  background: var(--color-card);
   border: 1px solid var(--color-border);
+}
+
+/* Le croquis : voir d'un coup d'œil ce que contient chaque formule */
+.offer-art {
+  margin-bottom: var(--space-6);
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--offer-art-bg);
+}
+
+.offer-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wf-page {
+  fill: var(--wf-page);
+  stroke: var(--wf-stroke);
+  stroke-width: 1.5;
+}
+
+.wf-behind {
+  opacity: 0.75;
+}
+
+.wf-raised {
+  filter: drop-shadow(0 8px 14px rgba(22, 34, 63, 0.14));
+}
+
+.wf-ink { fill: var(--wf-ink); }
+.wf-soft { fill: var(--wf-soft); }
+.wf-line { fill: var(--wf-line); }
+.wf-slot { fill: var(--wf-slot); }
+.wf-tab { fill: var(--wf-tab); }
+.wf-accent { fill: var(--ray); }
+
+.wf-icon {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wf-arrow {
+  fill: none;
+  stroke: var(--ray);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Le nom de la formule : une petite étiquette de couleur */
 .offer-name {
-  align-self: flex-start;
-  margin-bottom: var(--space-6);
+  justify-self: start;
+  align-self: start;
+  margin-bottom: var(--space-4);
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
   background: var(--tint);
@@ -875,7 +1080,6 @@ section {
 
 .offer ul {
   list-style: none;
-  margin-top: auto;
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-border);
 }
@@ -910,17 +1114,8 @@ section {
 /* ---------- Maintenance : le même site dans un an, sans ou avec suivi ---------- */
 
 :root {
-  --care-bg: var(--ink);
-  --care-border: var(--ink);
-  --care-text: #F2F2F2;
-  --care-soft: #D9D9D9;
   --care-bad: #E0484D;
   --care-good: #1E8E4E;
-}
-
-[data-theme="dark"] {
-  --care-bg: #171717;
-  --care-border: #2A2A2A;
 }
 
 .care-panel {
@@ -1034,6 +1229,16 @@ section {
   visibility: hidden;
   transform: translateY(6px);
   transition: opacity 250ms var(--easing), transform 250ms var(--easing), visibility 0s 250ms;
+}
+
+.care-demo {
+  min-width: 0;
+}
+
+.care-caption {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  color: var(--care-soft);
 }
 
 /* Le site de la boulangerie */
@@ -1599,7 +1804,7 @@ section {
 
 .faq-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(2rem, 6vw, 6rem);
   align-items: start;
 }
@@ -1623,7 +1828,7 @@ section {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(2rem, 6vw, 6rem);
   align-items: end;
 }
@@ -1687,4 +1892,12 @@ footer.footer .logo {
 /* Boutons sous un texte d'introduction (section Contact) */
 .section-head .hero-cta {
   margin-top: var(--space-6);
+}
+
+/* Zone invisible utilisée pour copier les réponses quand le presse-papiers moderne n'est pas disponible */
+.copy-buffer {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  opacity: 0;
 }

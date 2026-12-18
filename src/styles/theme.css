@@ -11,39 +11,65 @@
 }
 
 :root {
-  /* Palette 60-30-10
-     60 % : blanc.
-     30 % : gris neutres, sans teinte, et encre presque noire pour le texte.
-     10 % : orange vif, la seule couleur. Toujours avec du texte foncé dessus (contraste 6,8:1). */
+  /* ===== Palette du mode clair « couleurs » (par défaut) =====
+     Fond abricot très pâle, textes et grands panneaux bleu nuit, orange pour les accents.
+     L'ancienne palette blanche reste disponible plus bas (data-palette="blanc"). */
   --white: #FFFFFF;
-  --gray-50: #F4F4F4;
-  --gray-100: #EDEDED;
-  --gray-200: #E2E2E2;
-  --gray-400: #8E8E8E;
-  --gray-500: #5C5C5C;
-  --gray-600: #3F3F3F;
-  --ink: #141414;
+  --apricot: #FFF6EE;
+  --navy: #16223F;
+  --navy-hover: #23315A;
   --orange: #FF6A1A;
   --orange-hover: #F25C0A;
+  --peach: #FFE4CF;
+  --peach-border: #FFD2B0;
+  --ink: var(--navy);                     /* texte foncé posé sur du blanc (cartes, e-mails, carte de visite) */
 
-  --color-bg: var(--white);
-  --color-text: var(--ink);
-  --color-text-secondary: var(--gray-600);
-  --color-text-light: var(--gray-500);
-  --color-border: var(--gray-200);
-  --color-bg-secondary: var(--gray-50);
-  --color-primary: var(--ink);
-  --color-accent: var(--ink);             /* liens : texte foncé, soulignement orange */
+  --color-bg: var(--apricot);
+  --color-card: var(--white);             /* cartes posées sur le fond */
+  --color-text: var(--navy);
+  --color-text-secondary: #46516B;
+  --color-text-light: #59637A;
+  --color-border: #F0DDCC;
+  --color-bg-secondary: #FCE9D9;          /* survols discrets */
+  --color-primary: var(--navy);
+  --color-accent: var(--navy);            /* liens : texte foncé, soulignement orange */
   --color-underline: var(--orange);
-  --color-cta: var(--ink);                /* boutons noirs : l'orange reste un accent discret */
-  --color-cta-hover: #2B2B2B;
+  --color-cta: var(--navy);               /* boutons bleu nuit : l'orange reste un accent */
+  --color-cta-hover: var(--navy-hover);
   --color-on-cta: var(--white);
-  --color-surface: var(--white);
-  --color-brand: var(--ink);
-  --color-input-border: var(--gray-400);
+  --color-surface: var(--white);          /* fenêtre de la demande de devis */
+  --color-brand: var(--navy);
+  --color-input-border: #9A8E86;
   --color-error: #B42318;
-  --color-overlay: rgba(10, 10, 10, 0.55);
+  --color-overlay: rgba(22, 34, 63, 0.55);
   --focus-ring: rgba(255, 106, 26, 0.35);
+  --selection: #FFD2B0;
+
+  /* Couleurs des sections */
+  --ray: var(--orange);                   /* l'accent orange : points, coches, traits */
+  --on-ray: var(--navy);                  /* chiffres posés sur l'orange */
+  --step-idle: #5F6880;                   /* étapes pas encore atteintes */
+  --panel: var(--white);                  /* recto des cartes « problèmes » */
+  --flip-back: var(--navy);               /* verso : la solution */
+  --flip-back-border: var(--navy);
+  --flip-back-text: #D7DCE8;
+  --flip-back-title: var(--white);
+  --tint: var(--peach);                   /* encadrés teintés : qui suis-je, question ouverte, étiquettes */
+  --tint-border: var(--peach-border);
+  --care-bg: var(--navy);                 /* grands panneaux foncés : tuiles, « dans un an » */
+  --care-border: var(--navy);
+  --care-text: #F2F4F8;
+  --care-soft: #D3D8E4;
+
+  /* Croquis des formules */
+  --offer-art-bg: #FFF3E8;
+  --wf-page: var(--white);
+  --wf-stroke: #EBD6C4;
+  --wf-ink: var(--navy);
+  --wf-soft: var(--peach);
+  --wf-line: #EAD8C8;
+  --wf-slot: #F6E9DD;
+  --wf-tab: rgba(255, 255, 255, 0.7);
 
   color-scheme: light;
 
@@ -76,29 +102,69 @@
   --space-24: 6rem;
 
   /* Ombres */
-  --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.03);
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 24px 60px -24px rgba(22, 34, 63, 0.35);
 
-  /* Rayons */
-  --radius-xs: 2px;
+  /* Arrondis */
   --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
 
-  /* Motion */
+  /* Mouvement */
   --duration-base: 200ms;
   --easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Layout */
-  --max-width: 1100px;
+  /* Mise en page */
+  --max-width: 1180px;
   --max-width-text: 72ch;
 }
 
-/* Mode sombre : même règle. 60 % presque noir, 30 % gris neutres, 10 % le même orange. */
+/* ===== Ancienne palette du mode clair : blanc, noir et orange =====
+   Conservée au cas où. Pour la revoir : ajouter ?palette=blanc à l'adresse (?palette=couleurs pour revenir). */
+html[data-palette="blanc"]:not([data-theme="dark"]) {
+  --ink: #141414;
+  --color-bg: #FFFFFF;
+  --color-card: #FFFFFF;
+  --color-text: #141414;
+  --color-text-secondary: #3F3F3F;
+  --color-text-light: #5C5C5C;
+  --color-border: #E2E2E2;
+  --color-bg-secondary: #F4F4F4;
+  --color-primary: #141414;
+  --color-accent: #141414;
+  --color-cta: #141414;
+  --color-cta-hover: #2B2B2B;
+  --color-brand: #141414;
+  --color-input-border: #8E8E8E;
+  --color-overlay: rgba(10, 10, 10, 0.55);
+  --selection: #FFD9C2;
+  --on-ray: #FFFFFF;
+  --step-idle: #5C5C5C;
+  --panel: #F4F4F4;
+  --flip-back: #FFF1E7;
+  --flip-back-border: #FFD9C2;
+  --flip-back-text: #4A3A2E;
+  --flip-back-title: #141414;
+  --tint: #FFF4EC;
+  --tint-border: #FFE0CC;
+  --care-bg: #141414;
+  --care-border: #141414;
+  --care-text: #F2F2F2;
+  --care-soft: #D9D9D9;
+  --offer-art-bg: #F6F6F6;
+  --wf-stroke: #E2E2E2;
+  --wf-ink: #141414;
+  --wf-soft: #FFE9DA;
+  --wf-line: #E5E5E5;
+  --wf-slot: #EFEFEF;
+  --shadow-lg: 0 24px 60px -24px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Mode sombre : presque noir, gris neutres et le même orange ===== */
 [data-theme="dark"] {
+  --ink: #141414;
   --color-bg: #0D0D0D;
+  --color-card: #0D0D0D;
   --color-bg-secondary: #151515;
   --color-surface: #151515;
   --color-text: #EDEDED;
@@ -116,6 +182,32 @@
   --color-input-border: #4A4A4A;
   --color-error: #FF9C8F;
   --color-overlay: rgba(0, 0, 0, 0.7);
+  --selection: #5A2E12;
+
+  --ray: #FF7A2E;
+  --on-ray: #141414;
+  --step-idle: #8C8C8C;
+  --panel: #151515;
+  --flip-back: #24170F;
+  --flip-back-border: #3D2716;
+  --flip-back-text: #D8C6B8;
+  --flip-back-title: #FFB27F;
+  --tint: #1C140E;
+  --tint-border: #33241A;
+  --care-bg: #171717;
+  --care-border: #2A2A2A;
+  --care-text: #F2F2F2;
+  --care-soft: #D9D9D9;
+
+  --offer-art-bg: #151515;
+  --wf-page: #1E1E1E;
+  --wf-stroke: #333333;
+  --wf-ink: #3B3B3B;
+  --wf-soft: #3D2716;
+  --wf-line: #2E2E2E;
+  --wf-slot: #262626;
+  --wf-tab: rgba(255, 255, 255, 0.45);
+  --shadow-lg: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
 
   color-scheme: dark;
 }
@@ -130,6 +222,11 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--color-text);
 }
 
 body {
@@ -221,17 +318,12 @@ a:hover {
   max-width: 56rem;
 }
 
-/* Sections */
+/* Sections (l'espacement est réglé dans layout.css) */
 section {
-  padding: var(--space-24) 0;
   position: relative;
 }
 
 @media (max-width: 768px) {
-  section {
-    padding: var(--space-16) 0;
-  }
-
   h1 { font-size: var(--text-3xl); }
   h2 { font-size: var(--text-2xl); }
   h3 { font-size: var(--text-base); }
@@ -312,11 +404,6 @@ button:focus-visible {
 .btn-sm {
   padding: var(--space-2) var(--space-4);
   font-size: var(--text-sm);
-}
-
-.btn-lg {
-  padding: 0.9rem 1.6rem;
-  font-size: 1rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

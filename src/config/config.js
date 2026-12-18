@@ -5,7 +5,7 @@
 window.PRISME_CONFIG = {
   brand: {
     name: 'Prisme',
-    slogan: 'Notre métier ? Faire briller le vôtre.'
+    slogan: 'Notre métier\u00A0? Faire briller le vôtre.'
   },
 
   contact: {
@@ -32,35 +32,35 @@ window.PRISME_CONFIG = {
       {
         id: 'activity',
         type: 'text',
-        question: 'Quelle est votre activité, et où ?',
-        placeholder: 'Ex. : plombier à Nîmes, salon de coiffure à Alès…',
+        question: 'Quelle est votre activité, et où\u00A0?',
+        placeholder: 'Ex.\u00A0: plombier à Nîmes, salon de coiffure à Alès…',
         required: true
       },
       {
         id: 'painPoints',
         type: 'textarea',
-        question: 'Qu’attendez-vous de votre site ?',
-        placeholder: 'Ex. : recevoir des demandes de devis, montrer mes réalisations, prendre des rendez-vous…',
+        question: 'Qu’attendez-vous de votre site\u00A0?',
+        placeholder: 'Ex.\u00A0: recevoir des demandes de devis, montrer mes réalisations, prendre des rendez-vous…',
         required: true
       },
       {
         id: 'tools',
         type: 'textarea',
-        question: 'Êtes-vous déjà présent en ligne ? Si oui, où ?',
-        placeholder: 'Ex. : une page Facebook, une fiche Google, un ancien site (indiquez son adresse)…',
+        question: 'Êtes-vous déjà présent en ligne\u00A0? Si oui, où\u00A0?',
+        placeholder: 'Ex.\u00A0: une page Facebook, une fiche Google, un ancien site (indiquez son adresse)…',
         required: false
       },
       {
         id: 'deadline',
         type: 'text',
-        question: 'Pour quand aimeriez-vous que le site soit en ligne ?',
-        placeholder: 'Ex. : dans un mois, avant l’été, pas pressé…',
+        question: 'Pour quand aimeriez-vous que le site soit en ligne\u00A0?',
+        placeholder: 'Ex.\u00A0: dans un mois, avant l’été, pas pressé…',
         required: false
       },
       {
         id: 'email',
         type: 'email',
-        question: 'À quelle adresse e-mail puis-je vous répondre ?',
+        question: 'À quelle adresse e-mail puis-je vous répondre\u00A0?',
         placeholder: 'vous@entreprise.fr',
         required: true
       }

@@ -5,30 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mentions légales | Prisme</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#FFF6EE">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script>
-    // Applique le thème avant l'affichage pour éviter un flash de couleurs.
-    (function () {
-      var theme = null;
-      try { theme = localStorage.getItem('prisme-theme'); } catch (e) {}
-      if (theme !== 'dark' && theme !== 'light') {
-        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+  <script src="/src/js/theme-init.js"></script>
   <link rel="preload" href="/src/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="src/styles/theme.css">
-  <link rel="stylesheet" href="src/styles/components.css">
-  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="/src/styles/theme.css">
+  <link rel="stylesheet" href="/src/styles/components.css">
+  <link rel="stylesheet" href="/src/styles/layout.css">
 </head>
 <body>
 
 <header class="header">
   <div class="container">
     <div class="header-content">
-      <a href="index.html" class="logo" aria-label="Prisme, accueil">Prisme</a>
+      <a href="/" class="logo" aria-label="Prisme, accueil">Prisme</a>
     </div>
   </div>
 </header>
@@ -41,10 +32,10 @@
     <p>
       Côme Bigot, entrepreneur individuel (EI), nom commercial Prisme<br>
       <!-- À COMPLÉTER AVANT LA MISE EN LIGNE (obligation LCEN pour un entrepreneur individuel) : adresse postale. -->
-      E-mail : <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a><br>
-      Téléphone : <a href="tel:+33783507363">07 83 50 73 63</a>
+      E-mail&nbsp;: <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a><br>
+      Téléphone&nbsp;: <a href="tel:+33783507363">07 83 50 73 63</a>
     </p>
-    <p>Directeur de la publication : Côme Bigot.</p>
+    <p>Directeur de la publication&nbsp;: Côme Bigot.</p>
 
     <h2>Statut juridique</h2>
     <p>Prisme est en cours de création sous le statut de micro-entreprise. Le numéro SIRET sera indiqué ici dès l’immatriculation.</p>
@@ -53,7 +44,7 @@
     <p>
       Vercel Inc.<br>
       440 N Barranca Ave #4133, Covina, CA 91723, États-Unis<br>
-      <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a>
+      Contact&nbsp;: <a href="mailto:privacy@vercel.com">privacy@vercel.com</a>, <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a>
     </p>
 
     <h2>Propriété intellectuelle</h2>
@@ -65,11 +56,14 @@
     <h2>Liens externes</h2>
     <p>Ce site contient des liens vers d’autres sites, notamment Calendly pour la prise de rendez-vous. Prisme n’est pas responsable de leur contenu.</p>
 
+    <h2>Crédits</h2>
+    <p>Site conçu et réalisé par Prisme. Police de caractères&nbsp;: Bricolage Grotesque, sous licence SIL Open Font License.</p>
+
     <h2>Données personnelles</h2>
     <p>Le traitement de vos données est décrit dans la <a href="privacy.html">politique de confidentialité</a>.</p>
 
     <div class="legal-back">
-      <a href="index.html" class="btn btn-secondary">Retour à l’accueil</a>
+      <a href="/" class="btn btn-secondary">Retour à l’accueil</a>
     </div>
   </div>
 </main>
@@ -82,6 +76,6 @@
   </div>
 </footer>
 
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script defer src="/src/js/site.js"></script>
 </body>
 </html>

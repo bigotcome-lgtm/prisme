@@ -5,30 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Politique de confidentialité | Prisme</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#FFF6EE">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script>
-    // Applique le thème avant l'affichage pour éviter un flash de couleurs.
-    (function () {
-      var theme = null;
-      try { theme = localStorage.getItem('prisme-theme'); } catch (e) {}
-      if (theme !== 'dark' && theme !== 'light') {
-        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+  <script src="/src/js/theme-init.js"></script>
   <link rel="preload" href="/src/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="src/styles/theme.css">
-  <link rel="stylesheet" href="src/styles/components.css">
-  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="/src/styles/theme.css">
+  <link rel="stylesheet" href="/src/styles/components.css">
+  <link rel="stylesheet" href="/src/styles/layout.css">
 </head>
 <body>
 
 <header class="header">
   <div class="container">
     <div class="header-content">
-      <a href="index.html" class="logo" aria-label="Prisme, accueil">Prisme</a>
+      <a href="/" class="logo" aria-label="Prisme, accueil">Prisme</a>
     </div>
   </div>
 </header>
@@ -40,16 +31,16 @@
     <p>Cette page explique quelles données sont collectées sur ce site, pourquoi, et quels sont vos droits.</p>
 
     <h2>Responsable du traitement</h2>
-    <p>Côme Bigot (Prisme). Contact : <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a></p>
+    <p>Côme Bigot (Prisme). Contact&nbsp;: <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a></p>
 
     <h2>Données collectées</h2>
     <h3>Demande de devis</h3>
-    <p>Si vous remplissez la demande de devis, je reçois :</p>
+    <p>Si vous remplissez la demande de devis, je reçois&nbsp;:</p>
     <ul>
-      <li>votre activité et votre ville ;</li>
-      <li>ce que vous attendez de votre site ;</li>
-      <li>votre présence en ligne actuelle (si vous l’indiquez) ;</li>
-      <li>le délai souhaité (si vous l’indiquez) ;</li>
+      <li>votre activité et votre ville&nbsp;;</li>
+      <li>ce que vous attendez de votre site&nbsp;;</li>
+      <li>votre présence en ligne actuelle (si vous l’indiquez)&nbsp;;</li>
+      <li>le délai souhaité (si vous l’indiquez)&nbsp;;</li>
       <li>votre adresse e-mail.</li>
     </ul>
     <p>Vos réponses sont transmises par Make (make.com, serveurs situés dans l’Union européenne), un outil d’automatisation qui me les envoie par e-mail sur ma messagerie Gmail. Si l’envoi automatique ne fonctionne pas, vous pouvez me les adresser vous-même depuis votre messagerie.</p>
@@ -57,22 +48,25 @@
     <h3>Prise de rendez-vous</h3>
     <p>La réservation d’un rendez-vous se fait sur Calendly (calendly.com), qui applique sa propre politique de confidentialité.</p>
 
+    <h3>Journaux techniques</h3>
+    <p>Comme tout hébergeur, Vercel enregistre automatiquement des informations techniques lors de chaque visite (adresse IP, date, page demandée, type de navigateur). Elles servent à faire fonctionner le site et à le protéger des abus, et sont conservées pour une durée limitée.</p>
+
     <h3>Mesure d’audience</h3>
-    <p>Le site utilise Vercel Web Analytics pour compter les visites et les pages consultées. Cet outil ne dépose aucun cookie et ne permet pas de vous identifier : chaque visite est comptée grâce à une empreinte technique renouvelée chaque jour, qui ne permet ni de vous suivre d’un jour à l’autre ni d’un site à l’autre. Les statistiques obtenues sont anonymes et servent uniquement à savoir quelles pages sont consultées.</p>
+    <p>Le site utilise Vercel Web Analytics pour compter les visites et les pages consultées. Cet outil ne dépose aucun cookie et ne permet pas de vous identifier&nbsp;: chaque visite est comptée grâce à une empreinte technique renouvelée chaque jour, qui ne permet ni de vous suivre d’un jour à l’autre ni d’un site à l’autre. Les statistiques obtenues sont anonymes et servent uniquement à savoir quelles pages sont consultées.</p>
 
     <h2>Utilisation de vos données</h2>
     <p>Vos données servent uniquement à vous répondre et à échanger avec vous sur votre projet. Elles ne sont jamais vendues ni cédées.</p>
 
     <h2>Base légale</h2>
-    <p>Le traitement de votre demande de devis et de votre prise de rendez-vous repose sur votre demande : il est nécessaire pour vous répondre avant un éventuel contrat (article 6.1.b du RGPD). La mesure d’audience anonyme repose sur l’intérêt légitime à améliorer le site (article 6.1.f).</p>
+    <p>Le traitement de votre demande de devis et de votre prise de rendez-vous repose sur votre demande&nbsp;: il est nécessaire pour vous répondre avant un éventuel contrat (article 6.1.b du RGPD). La mesure d’audience anonyme repose sur l’intérêt légitime à améliorer le site (article 6.1.f).</p>
 
     <h2>Destinataires et sous-traitants</h2>
-    <p>Vos données sont lues uniquement par moi. Pour fonctionner, le site s’appuie sur les services suivants :</p>
+    <p>Vos données sont lues uniquement par moi. Pour fonctionner, le site s’appuie sur les services suivants&nbsp;:</p>
     <ul>
-      <li>Make (Celonis), pour transmettre votre demande de devis : serveurs dans l’Union européenne ;</li>
-      <li>Google (Gmail), pour recevoir et conserver nos échanges : États-Unis ;</li>
-      <li>Calendly, pour la prise de rendez-vous : États-Unis ;</li>
-      <li>Vercel, pour l’hébergement du site et la mesure d’audience : États-Unis.</li>
+      <li>Make (Celonis), pour transmettre votre demande de devis&nbsp;: serveurs dans l’Union européenne&nbsp;;</li>
+      <li>Google (Gmail), pour recevoir et conserver nos échanges&nbsp;: États-Unis&nbsp;;</li>
+      <li>Calendly, pour la prise de rendez-vous&nbsp;: États-Unis&nbsp;;</li>
+      <li>Vercel, pour l’hébergement du site et la mesure d’audience&nbsp;: États-Unis.</li>
     </ul>
     <p>Les transferts vers les États-Unis sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) auquel ces entreprises adhèrent, ou par les clauses contractuelles types de la Commission européenne.</p>
 
@@ -80,26 +74,27 @@
     <p>Vos données sont conservées au maximum 3 ans après notre dernier échange, puis supprimées de ma messagerie. Si nous travaillons ensemble, les documents liés au contrat et à la facturation sont conservés le temps imposé par la loi (10 ans pour les pièces comptables).</p>
 
     <h2>Vos droits</h2>
-    <p>Conformément au RGPD, vous pouvez à tout moment :</p>
+    <p>Conformément au RGPD, vous pouvez à tout moment&nbsp;:</p>
     <ul>
-      <li>accéder à vos données ;</li>
-      <li>les faire corriger ;</li>
-      <li>les faire supprimer ;</li>
-      <li>en limiter l’utilisation ;</li>
-      <li>les récupérer dans un format lisible (portabilité) ;</li>
-      <li>vous opposer à leur utilisation.</li>
+      <li>accéder à vos données&nbsp;;</li>
+      <li>les faire corriger&nbsp;;</li>
+      <li>les faire supprimer&nbsp;;</li>
+      <li>en limiter l’utilisation&nbsp;;</li>
+      <li>les récupérer dans un format lisible (portabilité)&nbsp;;</li>
+      <li>vous opposer à leur utilisation&nbsp;;</li>
+      <li>définir ce qu’il advient de vos données après votre décès.</li>
     </ul>
     <p>Pour cela, écrivez à <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a> : je vous réponds sous un mois au plus tard. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
 
     <h2 id="cookies">Cookies</h2>
-    <p>Ce site n’utilise aucun cookie, ni publicitaire ni de mesure d’audience, et n’installe aucun traceur.</p>
-    <p>Seul votre choix entre mode clair et mode sombre peut être enregistré dans votre navigateur, si vous utilisez le bouton prévu. Cette information ne permet pas de vous identifier et ne quitte pas votre appareil.</p>
+    <p>Ce site n’utilise aucun cookie et aucun traceur publicitaire. La mesure d’audience décrite plus haut fonctionne sans rien enregistrer sur votre appareil&nbsp;: c’est pourquoi aucun bandeau de consentement n’est affiché.</p>
+    <p>Seuls vos choix d’affichage (mode clair ou mode sombre) peuvent être enregistrés dans votre navigateur, si vous utilisez le bouton prévu. Cette information ne permet pas de vous identifier et ne quitte pas votre appareil.</p>
 
     <h2>Hébergement</h2>
     <p>Le site est hébergé par Vercel Inc. (États-Unis). Voir les <a href="legal.html">mentions légales</a>.</p>
 
     <div class="legal-back">
-      <a href="index.html" class="btn btn-secondary">Retour à l’accueil</a>
+      <a href="/" class="btn btn-secondary">Retour à l’accueil</a>
     </div>
   </div>
 </main>
@@ -112,6 +107,6 @@
   </div>
 </footer>
 
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script defer src="/src/js/site.js"></script>
 </body>
 </html>

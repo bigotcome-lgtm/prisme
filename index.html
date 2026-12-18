@@ -4,35 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prisme | Création de sites internet pour artisans, commerces et indépendants</title>
-  <meta name="description" content="Prisme crée des sites internet sur mesure pour les artisans, commerces et indépendants : adaptés au téléphone, visibles sur Google, et pensés pour vous amener des demandes. Devis gratuit.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Prisme crée des sites internet sur mesure pour les artisans, commerces et indépendants : adaptés au téléphone, visibles sur Google, et pensés pour vous amener des demandes. Devis gratuit.">
+  <meta name="theme-color" content="#FFF6EE">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Prisme | Notre métier ? Faire briller le vôtre.">
-  <meta property="og:description" content="Des sites internet qui vous amènent des demandes : devis, appels, rendez-vous.">
+  <meta property="og:site_name" content="Prisme">
+  <meta property="og:title" content="Prisme | Notre métier ? Faire briller le vôtre.">
+  <meta property="og:description" content="Des sites internet qui vous amènent des demandes : devis, appels, rendez-vous.">
   <meta property="og:locale" content="fr_FR">
   <!-- Image d'aperçu des partages. Une fois le nom de domaine connu, mettre l'adresse complète (https://.../og-image.png). -->
   <meta property="og:image" content="/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Prisme : Notre métier ? Faire briller le vôtre. Création de sites internet">
+  <meta property="og:image:alt" content="Prisme : Notre métier ? Faire briller le vôtre. Création de sites internet">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <script>
-    // Applique le thème avant l'affichage pour éviter un flash de couleurs.
-    (function () {
-      var theme = null;
-      try { theme = localStorage.getItem('prisme-theme'); } catch (e) {}
-      if (theme !== 'dark' && theme !== 'light') {
-        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+  <script src="/src/js/theme-init.js"></script>
   <link rel="preload" href="/src/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="src/styles/theme.css">
-  <link rel="stylesheet" href="src/styles/components.css">
-  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="/src/styles/theme.css">
+  <link rel="stylesheet" href="/src/styles/components.css">
+  <link rel="stylesheet" href="/src/styles/layout.css">
   <!-- Mesure d'audience Vercel, sans cookie. À activer dans Vercel : projet > Analytics > Enable. -->
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -45,18 +36,22 @@
   <div class="container">
     <div class="header-content">
       <a href="#top" class="logo" aria-label="Prisme, retour en haut de page">Prisme</a>
-      <nav class="nav" aria-label="Navigation principale">
+      <nav class="nav" id="nav" aria-label="Navigation principale">
         <a href="#offres">Offres</a>
         <a href="#methode">Méthode</a>
-        <a href="#qui-suis-je">Qui suis-je ?</a>
+        <a href="#qui-suis-je">Qui suis-je&nbsp;?</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
+        <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-primary nav-cta">Prendre rendez-vous</a>
       </nav>
-      <button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="Activer le mode sombre">
+      <button type="button" class="theme-toggle" aria-label="Activer le mode sombre">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
       <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-secondary btn-sm header-cta">Prendre rendez-vous</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="menu-line menu-line-1" d="M4 8h16"/><path class="menu-line menu-line-2" d="M4 16h16"/></svg>
+      </button>
     </div>
   </div>
 </header>
@@ -66,11 +61,11 @@
 <!-- Accroche -->
 <section class="hero" id="top">
   <div class="container hero-grid">
-    <h1><span class="line">Notre métier ?</span> <span class="line"><span class="shine">Faire briller</span></span> <span class="line">le vôtre.</span></h1>
+    <h1><span class="line">Notre métier&nbsp;?</span> <span class="line"><span class="shine">Faire briller</span></span> <span class="line">le vôtre.</span></h1>
     <div class="hero-panel">
       <p class="hero-description">Je crée le site internet de votre entreprise, pensé pour vous amener des demandes&nbsp;: devis, appels, rendez-vous.</p>
       <div>
-        <button type="button" class="btn btn-primary" onclick="openQuestionnaire()">Demander un devis gratuit</button>
+        <button type="button" class="btn btn-primary" data-action="open-questionnaire">Demander un devis gratuit</button>
         <p class="hero-note">5 questions, 2 minutes. Je vous réponds personnellement.</p>
         <noscript>
           <p class="hero-note">Le formulaire a besoin de JavaScript. Vous pouvez aussi m’écrire directement à <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a>.</p>
@@ -78,73 +73,78 @@
       </div>
     </div>
   </div>
+  <div class="container hero-bottom">
+    <a class="scroll-cue" href="#pourquoi" aria-label="Voir la suite">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg>
+    </a>
+  </div>
 </section>
 
-<!-- Avant / après -->
-<section class="problems">
+<!-- Pourquoi : quatre problèmes ; la carte se retourne pour montrer la solution -->
+<section class="problems" id="pourquoi">
   <div class="container">
     <div class="section-head">
       <h2>Pourquoi votre site ne vous rapporte rien</h2>
       <p>Quatre problèmes fréquents, et ce que j’y change.</p>
     </div>
     <div class="flip-grid">
-      <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
+      <button type="button" class="flip-card" aria-pressed="false">
         <span class="flip-inner">
           <span class="flip-face flip-front">
             <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-            <h3>On ne vous trouve pas</h3>
-            <p>Sur Google, vos concurrents apparaissent. Pas vous.</p>
+            <span class="flip-title">On ne vous trouve pas</span>
+            <span class="flip-text">Sur Google, vos concurrents apparaissent. Pas vous.</span>
             <svg class="flip-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
           </span>
           <span class="flip-face flip-back">
             <svg class="flip-icon flip-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>
-            <h3>Visible près de chez vous</h3>
-            <p>Un site relié à votre fiche Google, avec les mots que vos clients cherchent.</p>
+            <span class="flip-title">Visible près de chez vous</span>
+            <span class="flip-text">Un site relié à votre fiche Google, avec les mots que vos clients cherchent.</span>
           </span>
         </span>
       </button>
-      <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
+      <button type="button" class="flip-card" aria-pressed="false">
         <span class="flip-inner">
           <span class="flip-face flip-front">
             <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-            <h3>Illisible sur téléphone</h3>
-            <p>Texte minuscule, page lente : le visiteur repart.</p>
+            <span class="flip-title">Illisible sur téléphone</span>
+            <span class="flip-text">Texte minuscule, page lente&nbsp;: le visiteur repart.</span>
             <svg class="flip-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
           </span>
           <span class="flip-face flip-back">
             <svg class="flip-icon flip-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>
-            <h3>Pensé pour le téléphone</h3>
-            <p>Conçu d’abord pour l’écran du téléphone, il s’affiche en un instant.</p>
+            <span class="flip-title">Pensé pour le téléphone</span>
+            <span class="flip-text">Conçu d’abord pour l’écran du téléphone, il s’affiche en un instant.</span>
           </span>
         </span>
       </button>
-      <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
+      <button type="button" class="flip-card" aria-pressed="false">
         <span class="flip-inner">
           <span class="flip-face flip-front">
             <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/><path d="m15 3.5 4.5 4.5M19.5 3.5 15 8"/></svg>
-            <h3>Des appels manqués</h3>
-            <p>Vous êtes sur un chantier : le client appelle ailleurs.</p>
+            <span class="flip-title">Des appels manqués</span>
+            <span class="flip-text">Vous êtes sur un chantier&nbsp;: le client appelle ailleurs.</span>
             <svg class="flip-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
           </span>
           <span class="flip-face flip-back">
             <svg class="flip-icon flip-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>
-            <h3>Les demandes arrivent par écrit</h3>
-            <p>Chaque demande de devis arrive dans votre boîte mail, prête à traiter.</p>
+            <span class="flip-title">Les demandes arrivent par écrit</span>
+            <span class="flip-text">Chaque demande de devis arrive dans votre boîte mail, prête à traiter.</span>
           </span>
         </span>
       </button>
-      <button type="button" class="flip-card" aria-pressed="false" onclick="toggleFlip(this)">
+      <button type="button" class="flip-card" aria-pressed="false">
         <span class="flip-inner">
           <span class="flip-face flip-front">
             <svg class="flip-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
-            <h3>Pas le temps de s’en occuper</h3>
-            <p>Hébergement, domaine, mises à jour… vous avez un métier.</p>
+            <span class="flip-title">Pas le temps de s’en occuper</span>
+            <span class="flip-text">Hébergement, domaine, mises à jour… vous avez un métier.</span>
             <svg class="flip-hint" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg>
           </span>
           <span class="flip-face flip-back">
             <svg class="flip-icon flip-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>
-            <h3>Je m’occupe de tout</h3>
-            <p>Une heure de votre temps. Je fais le reste, jusqu’à la mise en ligne.</p>
+            <span class="flip-title">Je m’occupe de tout</span>
+            <span class="flip-text">Une heure de votre temps. Je fais le reste, jusqu’à la mise en ligne.</span>
           </span>
         </span>
       </button>
@@ -187,10 +187,17 @@
 
       <article class="tile tile-dark">
         <div class="tile-art" aria-hidden="true">
-          <span class="rating">
-            <span class="rating-num">4,9</span>
-            <span class="rating-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span>
-            <span class="rating-count">38 avis Google</span>
+          <span class="gcard">
+            <span class="gcard-head">
+              <strong>Votre entreprise</strong>
+              <svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+            </span>
+            <span class="gcard-rating">
+              <span class="gcard-num">4,9</span>
+              <span class="rating-stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></span>
+              <span class="gcard-count">38 avis</span>
+            </span>
+            <span class="gcard-open"><b>Ouvert</b> · ferme à 18 h</span>
           </span>
         </div>
         <h3>Relié à votre fiche Google</h3>
@@ -223,11 +230,11 @@
       </article>
     </div>
 
-    <p class="included-more">Et aussi, compris : hébergement, mentions légales et RGPD.</p>
+    <p class="included-more">Et aussi, compris&nbsp;: hébergement, mentions légales et RGPD. Les exemples sont imaginaires.</p>
   </div>
 </section>
 
-<!-- Offres -->
+<!-- Offres : trois cartes, un croquis pour voir la différence d'un coup d'œil -->
 <section id="offres" class="offers">
   <div class="container">
     <div class="section-head">
@@ -236,6 +243,21 @@
     </div>
     <div class="offer-grid">
       <article class="offer">
+        <div class="offer-art" aria-hidden="true">
+          <!-- Une seule page, longue, qu'on fait défiler -->
+          <svg viewBox="0 0 240 132">
+            <rect class="wf-page" x="78" y="14" width="84" height="132" rx="8"/>
+            <rect class="wf-ink" x="86" y="22" width="68" height="8" rx="3"/>
+            <rect class="wf-soft" x="86" y="36" width="68" height="28" rx="4"/>
+            <rect class="wf-line" x="86" y="70" width="52" height="4" rx="2"/>
+            <rect class="wf-line" x="86" y="78" width="38" height="4" rx="2"/>
+            <rect class="wf-accent" x="86" y="88" width="30" height="9" rx="4.5"/>
+            <rect class="wf-soft" x="86" y="104" width="20" height="16" rx="3"/>
+            <rect class="wf-soft" x="110" y="104" width="20" height="16" rx="3"/>
+            <rect class="wf-soft" x="134" y="104" width="20" height="16" rx="3"/>
+            <path class="wf-arrow" d="M176 38v58M171 90l5 7 5-7"/>
+          </svg>
+        </div>
         <p class="offer-name">Une page</p>
         <h3 class="offer-for">Pour exister en ligne quand on n’a rien.</h3>
         <ul>
@@ -245,6 +267,28 @@
         </ul>
       </article>
       <article class="offer">
+        <div class="offer-art" aria-hidden="true">
+          <!-- Plusieurs pages, et les demandes de devis qui arrivent par e-mail -->
+          <svg viewBox="0 0 240 132">
+            <rect class="wf-page wf-behind" x="96" y="8" width="84" height="132" rx="8"/>
+            <rect class="wf-page wf-behind" x="87" y="15" width="84" height="132" rx="8"/>
+            <rect class="wf-page" x="78" y="22" width="84" height="132" rx="8"/>
+            <rect class="wf-ink" x="86" y="30" width="68" height="10" rx="3"/>
+            <rect class="wf-tab" x="90" y="34" width="9" height="2.5" rx="1.25"/>
+            <rect class="wf-tab" x="102" y="34" width="9" height="2.5" rx="1.25"/>
+            <rect class="wf-tab" x="114" y="34" width="9" height="2.5" rx="1.25"/>
+            <rect class="wf-tab" x="126" y="34" width="9" height="2.5" rx="1.25"/>
+            <rect class="wf-tab" x="138" y="34" width="9" height="2.5" rx="1.25"/>
+            <rect class="wf-soft" x="86" y="46" width="32" height="22" rx="3"/>
+            <rect class="wf-soft" x="122" y="46" width="32" height="22" rx="3"/>
+            <rect class="wf-soft" x="86" y="72" width="32" height="22" rx="3"/>
+            <rect class="wf-soft" x="122" y="72" width="32" height="22" rx="3"/>
+            <rect class="wf-accent" x="86" y="102" width="36" height="9" rx="4.5"/>
+            <circle class="wf-accent" cx="172" cy="104" r="17"/>
+            <rect class="wf-icon" x="163" y="98" width="18" height="13" rx="2"/>
+            <path class="wf-icon" d="m164 99.5 8 6 8-6"/>
+          </svg>
+        </div>
         <p class="offer-name">Vitrine</p>
         <h3 class="offer-for">Pour recevoir des demandes, même occupé.</h3>
         <ul>
@@ -254,6 +298,29 @@
         </ul>
       </article>
       <article class="offer">
+        <div class="offer-art" aria-hidden="true">
+          <!-- Le site, et un agenda où le client choisit son créneau -->
+          <svg viewBox="0 0 240 132">
+            <rect class="wf-page wf-behind" x="56" y="15" width="84" height="132" rx="8"/>
+            <rect class="wf-page" x="47" y="22" width="84" height="132" rx="8"/>
+            <rect class="wf-ink" x="55" y="30" width="68" height="10" rx="3"/>
+            <rect class="wf-soft" x="55" y="46" width="68" height="26" rx="4"/>
+            <rect class="wf-line" x="55" y="78" width="50" height="4" rx="2"/>
+            <rect class="wf-line" x="55" y="86" width="36" height="4" rx="2"/>
+            <rect class="wf-page wf-raised" x="116" y="34" width="84" height="80" rx="10"/>
+            <path class="wf-ink" d="M126 34h64a10 10 0 0 1 10 10v6h-84v-6a10 10 0 0 1 10-10Z"/>
+            <rect class="wf-slot" x="124" y="58" width="20" height="12" rx="3"/>
+            <rect class="wf-slot" x="148" y="58" width="20" height="12" rx="3"/>
+            <rect class="wf-slot" x="172" y="58" width="20" height="12" rx="3"/>
+            <rect class="wf-slot" x="124" y="75" width="20" height="12" rx="3"/>
+            <rect class="wf-accent" x="148" y="75" width="20" height="12" rx="3"/>
+            <rect class="wf-slot" x="172" y="75" width="20" height="12" rx="3"/>
+            <rect class="wf-slot" x="124" y="92" width="20" height="12" rx="3"/>
+            <rect class="wf-slot" x="148" y="92" width="20" height="12" rx="3"/>
+            <rect class="wf-slot" x="172" y="92" width="20" height="12" rx="3"/>
+            <path class="wf-icon" d="m153.5 81 3 3 5.5-5.5"/>
+          </svg>
+        </div>
         <p class="offer-name">Vitrine et rendez-vous</p>
         <h3 class="offer-for">Pour ceux qui travaillent sur rendez-vous.</h3>
         <ul>
@@ -263,6 +330,7 @@
         </ul>
       </article>
     </div>
+    <p class="offers-more">Vous hésitez entre deux formules&nbsp;? On choisit ensemble lors du premier échange, gratuit et sans engagement.</p>
   </div>
 </section>
 
@@ -280,54 +348,57 @@
       </div>
 
       <div class="care-body" id="care" data-care="off">
-        <div class="browser" aria-hidden="true">
-          <div class="b-bar">
-            <span class="b-dots"><i></i><i></i><i></i></span>
-            <span class="b-url b-flag">
-              <span class="b-mark">1</span>
-              <span class="b-warn">Non sécurisé</span>
-              <svg class="b-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
-              boulangerie-deshalles.fr
-            </span>
-          </div>
-          <div class="b-page">
-            <div class="b-banner b-flag">
-              <span class="b-mark">2</span>
-              <span class="is-off">Fermé pour congés jusqu’au 2 septembre</span>
-              <span class="is-on">Nouveau : pain au petit épeautre, le vendredi</span>
-            </div>
-            <div class="b-head"><span class="b-logo">Boulangerie des Halles</span><span class="b-nav"><i></i><i></i><i></i></span></div>
-            <div class="b-hero">
-              <span class="b-title">Le pain du quartier, cuit chaque matin.</span>
-              <span class="b-loaf"></span><span class="b-loaf b-loaf-2"></span><span class="b-loaf b-loaf-3"></span>
-            </div>
-            <div class="b-form">
-              <span class="b-label">Commander un gâteau</span>
-              <span class="b-field"></span>
-              <span class="b-row">
-                <span class="b-send">Envoyer</span>
-                <span class="b-msg b-flag">
-                  <span class="b-mark">3</span>
-                  <span class="is-off">Erreur : message non envoyé</span>
-                  <span class="is-on">Commande bien reçue</span>
-                </span>
+        <div class="care-demo">
+          <div class="browser" aria-hidden="true">
+            <div class="b-bar">
+              <span class="b-dots"><i></i><i></i><i></i></span>
+              <span class="b-url">
+                <span class="b-mark">1</span>
+                <span class="b-warn">Non sécurisé</span>
+                <svg class="b-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>
+                votre-site.fr
               </span>
             </div>
+            <div class="b-page">
+              <div class="b-banner">
+                <span class="b-mark">2</span>
+                <span class="is-off">Fermé pour congés jusqu’au 2 septembre</span>
+                <span class="is-on">Nouveau&nbsp;: pain au petit épeautre, le vendredi</span>
+              </div>
+              <div class="b-head"><span class="b-logo">Boulangerie des Halles</span><span class="b-nav"><i></i><i></i><i></i></span></div>
+              <div class="b-hero">
+                <span class="b-title">Le pain du quartier, cuit chaque matin.</span>
+                <span class="b-loaf"></span><span class="b-loaf b-loaf-2"></span><span class="b-loaf b-loaf-3"></span>
+              </div>
+              <div class="b-form">
+                <span class="b-label">Commander un gâteau</span>
+                <span class="b-field"></span>
+                <span class="b-row">
+                  <span class="b-send">Envoyer</span>
+                  <span class="b-msg">
+                    <span class="b-mark">3</span>
+                    <span class="is-off">Erreur&nbsp;: message non envoyé</span>
+                    <span class="is-on">Commande bien reçue</span>
+                  </span>
+                </span>
+              </div>
+            </div>
           </div>
+          <p class="care-caption">Exemple imaginaire&nbsp;: le site d’une boulangerie.</p>
         </div>
 
         <ol class="care-points" aria-live="polite">
           <li>
-            <span class="is-off">Le cadenas a disparu : le navigateur affiche « Non sécurisé ».</span>
+            <span class="is-off">Le cadenas a disparu&nbsp;: le navigateur affiche «&nbsp;Non sécurisé&nbsp;».</span>
             <span class="is-on">Sécurité renouvelée et vérifiée chaque mois.</span>
           </li>
           <li>
             <span class="is-off">Le bandeau des congés d’été est toujours là.</span>
-            <span class="is-on">Vos nouveautés en ligne : un message à moi suffit.</span>
+            <span class="is-on">Vos nouveautés en ligne&nbsp;: un message à moi suffit.</span>
           </li>
           <li>
-            <span class="is-off">Le formulaire ne marche plus : les commandes se perdent.</span>
-            <span class="is-on">Formulaire testé chaque mois : aucune commande perdue.</span>
+            <span class="is-off">Le formulaire ne marche plus&nbsp;: les commandes se perdent.</span>
+            <span class="is-on">Formulaire testé chaque mois&nbsp;: aucune commande perdue.</span>
           </li>
         </ol>
       </div>
@@ -382,7 +453,7 @@
   <div class="container">
     <div class="about-panel">
       <div class="biz-wrap">
-        <button type="button" class="biz-card" id="biz-card" aria-pressed="false" aria-label="Carte de visite de Côme Bigot : retourner la carte">
+        <button type="button" class="biz-card" id="biz-card" aria-pressed="false" aria-label="Carte de visite de Côme Bigot : retourner la carte">
           <span class="biz-inner">
             <span class="biz-face biz-front">
               <span class="biz-brand">Prisme</span>
@@ -398,10 +469,10 @@
         </button>
       </div>
       <div class="about-copy">
-        <h2>Qui suis-je ?</h2>
+        <h2>Qui suis-je&nbsp;?</h2>
         <p class="about-lead">Je m’appelle Côme Bigot. Je crée les sites des artisans, des commerces et des indépendants qui n’ont pas le temps de s’en occuper.</p>
         <ul class="about-points">
-          <li><strong>Fait sur mesure</strong>Ce site, je l’ai conçu moi-même. Le vôtre sera fait de la même façon : léger, sans abonnement à un constructeur de site.</li>
+          <li><strong>Fait sur mesure</strong>Ce site, je l’ai conçu moi-même. Le vôtre sera fait de la même façon&nbsp;: léger, sans abonnement à un constructeur de site.</li>
           <li><strong>Automatisé</strong>Les demandes arrivent dans votre boîte mail, les rendez-vous se confirment tout seuls.</li>
           <li><strong>Un seul interlocuteur</strong>Vous appelez, c’est moi qui réponds. Du premier échange à la maintenance.</li>
         </ul>
@@ -415,79 +486,79 @@
   <div class="container faq-grid">
     <div class="section-head">
       <h2>Vos questions</h2>
-      <p>Une autre question ? Écrivez-moi à <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a>.</p>
+      <p>Une autre question&nbsp;? Écrivez-moi à <a href="mailto:bigotcome@gmail.com">bigotcome@gmail.com</a>.</p>
     </div>
     <div class="faq-container">
       <div class="faq-item">
-        <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Combien coûte un site ?</span>
+        <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-1">
+          <span>Combien coûte un site&nbsp;?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
-        <div class="faq-content">
-          <p>Chaque formule a un prix fixe. Je vous l’annonce dans un devis gratuit, avant de commencer, avec la liste de ce qui est inclus. Pas de surprise en cours de route : si vous me demandez quelque chose en plus, je vous donne le prix avant de le faire.</p>
+        <div class="faq-content" id="faq-1">
+          <p>Chaque formule a un prix fixe. Je vous l’annonce dans un devis gratuit, avant de commencer, avec la liste de ce qui est inclus. Pas de surprise en cours de route&nbsp;: si vous me demandez quelque chose en plus, je vous donne le prix avant de le faire.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Y a-t-il des frais chaque année ?</span>
+        <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-2">
+          <span>Y a-t-il des frais chaque année&nbsp;?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
-        <div class="faq-content">
-          <p>Le seul frais obligatoire est le nom de domaine, à votre nom : en général une dizaine d’euros par an. L’hébergement est compris. La maintenance mensuelle est facultative.</p>
+        <div class="faq-content" id="faq-2">
+          <p>Le seul frais obligatoire est le nom de domaine, à votre nom&nbsp;: en général une dizaine d’euros par an. L’hébergement est compris. La maintenance mensuelle est facultative.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Combien de temps faut-il ?</span>
+        <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-3">
+          <span>Combien de temps faut-il&nbsp;?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
-        <div class="faq-content">
+        <div class="faq-content" id="faq-3">
           <p>Quelques semaines, selon la formule et la rapidité avec laquelle vous m’envoyez vos photos et informations. La date de mise en ligne est écrite dans le devis.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Je n’ai ni textes ni photos. C’est un problème ?</span>
+        <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-4">
+          <span>Je n’ai ni textes ni photos. C’est un problème&nbsp;?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
-        <div class="faq-content">
-          <p>Non. On en parle au téléphone et je rédige les textes à partir de ce que vous me racontez. Pour les photos, quelques images prises avec votre téléphone, en pleine lumière, suffisent souvent : je vous explique comment faire.</p>
+        <div class="faq-content" id="faq-4">
+          <p>Non. On en parle au téléphone et je rédige les textes à partir de ce que vous me racontez. Pour les photos, quelques images prises avec votre téléphone, en pleine lumière, suffisent souvent&nbsp;: je vous explique comment faire.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Le site m’appartient-il ?</span>
+        <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-5">
+          <span>Le site m’appartient-il&nbsp;?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
-        <div class="faq-content">
+        <div class="faq-content" id="faq-5">
           <p>Oui. Le nom de domaine est à votre nom dès le départ, et les droits sur le site vous sont cédés une fois la facture réglée. Si vous arrêtez la maintenance, je vous remets les fichiers du site.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Serai-je premier sur Google ?</span>
+        <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-6">
+          <span>Serai-je premier sur Google&nbsp;?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
-        <div class="faq-content">
+        <div class="faq-content" id="faq-6">
           <p>Personne ne peut honnêtement vous le promettre. Je construis le site pour que Google le comprenne bien et je relie votre fiche d’établissement, ce qui compte beaucoup pour les recherches près de chez vous. Les avis de vos clients font le reste.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>J’ai déjà un site. Vous pouvez le refaire ?</span>
+        <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-7">
+          <span>J’ai déjà un site. Vous pouvez le refaire&nbsp;?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
-        <div class="faq-content">
+        <div class="faq-content" id="faq-7">
           <p>Oui. Je reprends ce qui fonctionne (textes, photos, adresse du site) et je refais le reste. Votre adresse ne change pas, et vos clients habituels vous retrouvent sans difficulté.</p>
         </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-toggle" aria-expanded="false" onclick="toggleFaq(this)">
-          <span>Pourrai-je modifier mon site moi-même ?</span>
+        <button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-8">
+          <span>Pourrai-je modifier mon site moi-même&nbsp;?</span>
           <span class="faq-icon" aria-hidden="true">+</span>
         </button>
-        <div class="faq-content">
-          <p>Le plus simple est de me les demander : avec la maintenance, les petites modifications sont comprises. Votre fiche Google, elle, se modifie depuis votre téléphone, et je vous montre comment.</p>
+        <div class="faq-content" id="faq-8">
+          <p>Le plus simple est de me les demander&nbsp;: avec la maintenance, les petites modifications sont comprises. Votre fiche Google, elle, se modifie depuis votre téléphone, et je vous montre comment.</p>
         </div>
       </div>
     </div>
@@ -498,11 +569,11 @@
 <section id="contact" class="contact">
   <div class="container contact-grid">
     <div class="section-head">
-      <h2>On en parle ?</h2>
+      <h2>On en parle&nbsp;?</h2>
       <p>Décrivez votre projet en 2 minutes, ou réservez 30 minutes avec moi. Gratuit et sans engagement.</p>
       <div class="hero-cta">
-        <button type="button" class="btn btn-primary btn-lg" onclick="openQuestionnaire()">Demander un devis gratuit</button>
-        <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Réserver un rendez-vous</a>
+        <button type="button" class="btn btn-primary" data-action="open-questionnaire">Demander un devis gratuit</button>
+        <a href="https://calendly.com/bigotcome/rendez-vous-decouverte" target="_blank" rel="noopener" class="btn btn-secondary">Réserver un rendez-vous</a>
       </div>
     </div>
     <div class="contact-lines">
@@ -522,19 +593,21 @@
         <p class="logo">Prisme</p>
         <p>Création de sites internet pour les artisans, commerces et indépendants.</p>
       </div>
-      <div class="footer-section">
-        <p class="footer-title">Navigation</p>
-        <a href="#offres">Offres</a>
-        <a href="#methode">Méthode</a>
-        <a href="#qui-suis-je">Qui suis-je ?</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <div class="footer-section">
-        <p class="footer-title">Informations</p>
-        <a href="legal.html">Mentions légales</a>
-        <a href="privacy.html">Confidentialité</a>
-        <a href="privacy.html#cookies">Cookies</a>
+      <div class="footer-links">
+        <div class="footer-section">
+          <p class="footer-title">Navigation</p>
+          <a href="#offres">Offres</a>
+          <a href="#methode">Méthode</a>
+          <a href="#qui-suis-je">Qui suis-je&nbsp;?</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-section">
+          <p class="footer-title">Informations</p>
+          <a href="legal.html">Mentions légales</a>
+          <a href="privacy.html">Confidentialité</a>
+          <a href="privacy.html#cookies">Cookies</a>
+        </div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -544,423 +617,19 @@
 </footer>
 
 <!-- Fenêtre de la demande de devis -->
-<div id="questionnaire-wrapper" class="modal-wrapper" onclick="if (event.target === this) closeQuestionnaire()">
+<div id="questionnaire-wrapper" class="modal-wrapper">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="questionnaire-title">
     <div class="modal-header">
       <h2 id="questionnaire-title">Demande de devis</h2>
-      <button type="button" class="modal-close" onclick="closeQuestionnaire()" aria-label="Fermer">×</button>
+      <button type="button" class="modal-close" aria-label="Fermer">×</button>
     </div>
     <div id="questionnaire-body"></div>
   </div>
 </div>
 
-<script src="src/config/config.js"></script>
-<script>
-  const CONFIG = window.PRISME_CONFIG;
-  const QUESTIONS = CONFIG.questionnaire.questions;
-
-  let currentQuestion = 0;
-  let responses = {};
-  let lastFocused = null;
-  let submitted = false;   // vrai une fois les réponses envoyées : la prochaine ouverture repart de zéro
-  let openedAt = 0;        // heure de la première ouverture, pour repérer les robots trop rapides
-  let honeypot = '';       // champ invisible : un humain ne le remplit jamais
-
-  // Longueurs maximales, pour éviter les envois démesurés.
-  const MAX_LENGTH = { text: 200, textarea: 2000, email: 254, number: 6 };
-  const MAX_HOURS = 168;   // heures dans une semaine
-
-  // Éléments de la page rendus inactifs pendant que la fenêtre est ouverte (clavier et lecteurs d'écran).
-  const BACKGROUND = ['.skip-link', 'header.header', 'main', 'footer.footer'];
-
-  function escapeHtml(text) {
-    return String(text)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-
-  /* ---------- Diagnostic ---------- */
-
-  function setBackgroundInert(inert) {
-    BACKGROUND.forEach(selector => {
-      const el = document.querySelector(selector);
-      if (el) el.inert = inert;
-    });
-  }
-
-  function openQuestionnaire() {
-    lastFocused = document.activeElement;
-    // On reprend là où la personne s'était arrêtée, sauf si elle a déjà envoyé ses réponses.
-    if (submitted || !openedAt) {
-      currentQuestion = 0;
-      responses = {};
-      honeypot = '';
-      submitted = false;
-      openedAt = Date.now();
-    }
-    document.getElementById('questionnaire-wrapper').classList.add('active');
-    document.body.classList.add('modal-open');
-    setBackgroundInert(true);
-    renderQuestion();
-  }
-
-  function closeQuestionnaire() {
-    // Garde la réponse en cours de saisie pour la prochaine ouverture.
-    const answer = document.getElementById('answer');
-    if (answer && !submitted) responses[QUESTIONS[currentQuestion].id] = answer.value.trim();
-    document.getElementById('questionnaire-wrapper').classList.remove('active');
-    document.body.classList.remove('modal-open');
-    setBackgroundInert(false);
-    if (lastFocused) lastFocused.focus();
-  }
-
-  function renderQuestion(errorMessage, draftValue) {
-    const q = QUESTIONS[currentQuestion];
-    const isLast = currentQuestion === QUESTIONS.length - 1;
-    const value = escapeHtml(draftValue !== undefined ? draftValue : (responses[q.id] || ''));
-    const placeholder = escapeHtml(q.placeholder || '');
-
-    const max = MAX_LENGTH[q.type] || 200;
-    let input;
-    if (q.type === 'textarea') {
-      input = `<textarea id="answer" rows="4" maxlength="${max}" placeholder="${placeholder}">${value}</textarea>`;
-    } else {
-      // Les nombres sont saisis en texte pour accepter la virgule (5,5).
-      const type = q.type === 'number' ? 'text' : q.type;
-      const extra = q.type === 'number' ? ' inputmode="decimal"' : q.type === 'email' ? ' autocomplete="email"' : '';
-      input = `<input id="answer" type="${type}" maxlength="${max}" placeholder="${placeholder}" value="${value}"${extra}>`;
-    }
-
-    document.getElementById('questionnaire-body').innerHTML = `
-      <div class="questionnaire-progress" aria-hidden="true">
-        ${QUESTIONS.map((_, i) => `<span class="progress-dot${i < currentQuestion ? ' completed' : ''}${i === currentQuestion ? ' active' : ''}"></span>`).join('')}
-      </div>
-      <form class="questionnaire-form" onsubmit="event.preventDefault(); nextQuestion();" novalidate>
-        <p class="questionnaire-step">Question ${currentQuestion + 1} sur ${QUESTIONS.length}${q.required ? '' : ' (facultative)'}</p>
-        <label for="answer">${escapeHtml(q.question)}</label>
-        ${input}
-        <div class="hp-field" aria-hidden="true">
-          <label for="website">Ne pas remplir ce champ</label>
-          <input id="website" type="text" tabindex="-1" autocomplete="off" value="${escapeHtml(honeypot)}">
-        </div>
-        <p class="form-error" role="alert">${errorMessage ? escapeHtml(errorMessage) : ''}</p>
-        ${isLast ? `<p class="form-note">Vos réponses sont envoyées à Côme Bigot (Prisme) et servent uniquement à vous répondre. Vous pouvez les consulter ou les faire supprimer à tout moment : voir la <a href="privacy.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>` : ''}
-        <div class="modal-buttons">
-          ${currentQuestion > 0 ? '<button type="button" class="btn btn-secondary" onclick="previousQuestion()">Précédent</button>' : ''}
-          <button type="submit" class="btn btn-primary">${isLast ? 'Envoyer mes réponses' : 'Suivant'}</button>
-        </div>
-      </form>
-    `;
-    document.getElementById('answer').focus();
-  }
-
-  function validateAnswer(q, value) {
-    if (q.required && !value) return 'Merci de répondre à cette question.';
-    if (q.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Cette adresse e-mail ne semble pas valide.';
-    if (q.type === 'number' && value) {
-      const hours = Number(value.replace(',', '.'));
-      if (isNaN(hours) || hours < 0) return 'Indiquez un nombre d’heures (par exemple 5 ou 5,5).';
-      if (hours > MAX_HOURS) return 'Une semaine compte 168 heures : indiquez une estimation par semaine.';
-    }
-    return '';
-  }
-
-  function nextQuestion() {
-    const q = QUESTIONS[currentQuestion];
-    const value = document.getElementById('answer').value.trim();
-    honeypot = document.getElementById('website').value;
-    const error = validateAnswer(q, value);
-    if (error) {
-      renderQuestion(error, value);
-      return;
-    }
-    responses[q.id] = value;
-    if (currentQuestion < QUESTIONS.length - 1) {
-      currentQuestion++;
-      renderQuestion();
-    } else {
-      submitQuestionnaire();
-    }
-  }
-
-  function previousQuestion() {
-    responses[QUESTIONS[currentQuestion].id] = document.getElementById('answer').value.trim();
-    currentQuestion--;
-    renderQuestion();
-  }
-
-  function answersAsText() {
-    return QUESTIONS
-      .map(q => `${q.question}\n${responses[q.id] || '(pas de réponse)'}`)
-      .join('\n\n');
-  }
-
-  async function submitQuestionnaire() {
-    submitted = true;
-    // Champ piège rempli ou questionnaire bouclé en moins de 5 secondes : c'est un robot, on n'envoie rien.
-    if (honeypot || Date.now() - openedAt < 5000) {
-      showSuccess();
-      return;
-    }
-    const make = CONFIG.integrations.make;
-    if (make.enabled && make.webhookUrl) {
-      showMessage('<p>Envoi en cours…</p>');
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 15000);
-      try {
-        const body = new URLSearchParams({ ...responses, sentAt: new Date().toISOString() });
-        const response = await fetch(make.webhookUrl, { method: 'POST', body, signal: controller.signal });
-        clearTimeout(timer);
-        // Make répond 200 quand il a bien reçu les réponses. Sinon (scénario coupé, quota atteint…),
-        // on propose l'envoi par e-mail pour ne rien perdre.
-        if (response.ok) {
-          showSuccess();
-          return;
-        }
-      } catch (e) {
-        clearTimeout(timer);
-      }
-      showEmailFallback('L’envoi automatique n’a pas fonctionné. Pour ne pas perdre vos réponses, envoyez-les-moi par e-mail.');
-      return;
-    }
-    showEmailFallback();
-  }
-
-  function showSuccess() {
-    showMessage(`
-      <h3>Merci, c’est envoyé.</h3>
-      <p>J’ai bien reçu vos réponses. Je vous réponds personnellement à l’adresse <strong>${escapeHtml(responses.email)}</strong> avec les questions utiles pour préparer votre devis.</p>
-      <p>Vous préférez en parler directement ? Réservez un créneau de 30 minutes.</p>
-      <div class="modal-buttons">
-        <a href="${CONFIG.contact.calendly}" target="_blank" rel="noopener" class="btn btn-primary">Prendre rendez-vous</a>
-      </div>
-    `);
-  }
-
-  function showEmailFallback(intro) {
-    const subject = `Demande de devis Prisme : ${responses.activity || 'site internet'}`;
-    const mailto = `mailto:${CONFIG.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(answersAsText())}`;
-    showMessage(`
-      <h3>Dernière étape : envoyez vos réponses</h3>
-      ${intro ? `<p><strong>${escapeHtml(intro)}</strong></p>` : ''}
-      <p>Cliquez sur le bouton ci-dessous : votre messagerie s’ouvre avec un e-mail déjà rempli. Il ne vous reste qu’à l’envoyer. Je vous réponds personnellement pour préparer votre devis.</p>
-      <div class="modal-buttons modal-buttons-start">
-        <a href="${mailto}" class="btn btn-primary">Envoyer par e-mail</a>
-        <button type="button" class="btn btn-secondary" onclick="copyAnswers(this)">Copier mes réponses</button>
-      </div>
-      <p class="form-note">Votre messagerie ne s’ouvre pas ? Copiez vos réponses et envoyez-les à <a href="mailto:${CONFIG.contact.email}">${CONFIG.contact.email}</a>.</p>
-    `);
-  }
-
-  function copyAnswers(button) {
-    const text = answersAsText();
-    const done = () => { button.textContent = 'Réponses copiées'; };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
-    } else {
-      fallbackCopy(text, done);
-    }
-  }
-
-  function fallbackCopy(text, done) {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.position = 'absolute';
-    area.style.left = '-9999px';
-    document.body.appendChild(area);
-    area.select();
-    try { document.execCommand('copy'); done(); } catch (e) { /* ignoré */ }
-    area.remove();
-  }
-
-  function showMessage(html) {
-    const body = document.getElementById('questionnaire-body');
-    body.innerHTML = `<div class="questionnaire-result">${html}</div>`;
-    const focusTarget = body.querySelector('h3, .btn');
-    if (focusTarget) {
-      focusTarget.setAttribute('tabindex', '-1');
-      focusTarget.focus();
-    }
-  }
-
-  /* ---------- FAQ ---------- */
-
-  function toggleFaq(button) {
-    const item = button.closest('.faq-item');
-    const willOpen = !item.classList.contains('active');
-    document.querySelectorAll('.faq-item.active').forEach(other => {
-      other.classList.remove('active');
-      other.querySelector('.faq-toggle').setAttribute('aria-expanded', 'false');
-    });
-    if (willOpen) {
-      item.classList.add('active');
-      button.setAttribute('aria-expanded', 'true');
-    }
-  }
-
-  /* ---------- Mode clair / sombre ---------- */
-
-  function updateThemeToggleLabel() {
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.querySelector('.theme-toggle').setAttribute('aria-label', dark ? 'Activer le mode clair' : 'Activer le mode sombre');
-    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0D0D0D' : '#FFFFFF');
-  }
-
-  function toggleTheme() {
-    const root = document.documentElement;
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    const apply = () => {
-      // Tout bascule en même temps, sans que chaque élément change de couleur à son rythme.
-      root.classList.add('theme-switching');
-      root.setAttribute('data-theme', next);
-      updateThemeToggleLabel();
-    };
-    try { localStorage.setItem('prisme-theme', next); } catch (e) { /* stockage indisponible */ }
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!document.startViewTransition || reduceMotion) {
-      apply();
-      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
-      return;
-    }
-
-    // Fondu enchaîné entre l'ancien et le nouveau thème (durée réglée dans components.css).
-    const transition = document.startViewTransition(apply);
-    transition.finished.finally(() => root.classList.remove('theme-switching'));
-  }
-
-  /* ---------- Cartes avant / après ---------- */
-
-  function toggleFlip(card) {
-    card.setAttribute('aria-pressed', card.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-  }
-
-  /* ---------- Approche : le rayon avance avec le défilement ---------- */
-
-  const timeline = document.getElementById('timeline');
-  const steps = [...timeline.querySelectorAll('li')];
-
-  function updateTimeline() {
-    const box = timeline.getBoundingClientRect();
-    const progress = Math.min(Math.max((window.innerHeight * 0.6 - box.top) / box.height, 0), 1);
-    timeline.style.setProperty('--progress', progress.toFixed(3));
-    steps.forEach(step => {
-      step.classList.toggle('is-lit', step.offsetTop <= progress * box.height + 4);
-    });
-  }
-
-  /* ---------- Défilement ---------- */
-
-  function onScroll() {
-    document.querySelector('header.header').classList.toggle('scrolled', window.scrollY > 50);
-    updateTimeline();
-  }
-
-  /* ---------- Initialisation ---------- */
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.getElementById('questionnaire-wrapper').classList.contains('active')) {
-      closeQuestionnaire();
-    }
-  });
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-  updateThemeToggleLabel();
-  window.addEventListener('resize', updateTimeline);
-
-  /* ---------- Ce que contient votre site : les tuiles s'animent à l'apparition ---------- */
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const bento = document.getElementById('bento');
-  if (!reduceMotion && 'IntersectionObserver' in window) bento.classList.add('will-reveal');
-
-  /* ---------- Maintenance : sans ou avec suivi ---------- */
-
-  const care = document.getElementById('care');
-  const careSwitch = document.querySelector('.care-switch');
-  const careButtons = [...careSwitch.querySelectorAll('button')];
-  let careTouched = false;
-
-  function placeThumb() {
-    const active = careButtons.find(b => b.getAttribute('aria-pressed') === 'true');
-    careSwitch.style.setProperty('--thumb-x', active.offsetLeft + 'px');
-    careSwitch.style.setProperty('--thumb-w', active.offsetWidth + 'px');
-  }
-
-  function setCare(state) {
-    care.dataset.care = state;
-    careButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.care === state ? 'true' : 'false'));
-    careSwitch.classList.toggle('is-on', state === 'on');
-    placeThumb();
-  }
-
-  careButtons.forEach(button => button.addEventListener('click', () => {
-    careTouched = true;
-    setCare(button.dataset.care);
-  }));
-
-  /* ---------- Carte de visite : elle se retourne et suit la souris ---------- */
-
-  const bizCard = document.getElementById('biz-card');
-  bizCard.addEventListener('click', () => toggleFlip(bizCard));
-
-  if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
-    const wrap = bizCard.parentElement;
-    wrap.addEventListener('pointermove', (e) => {
-      const box = wrap.getBoundingClientRect();
-      const x = (e.clientX - box.left) / box.width - 0.5;
-      const y = (e.clientY - box.top) / box.height - 0.5;
-      bizCard.style.setProperty('--tilt-x', (x * 14).toFixed(2) + 'deg');
-      bizCard.style.setProperty('--tilt-y', (-y * 10).toFixed(2) + 'deg');
-    });
-    wrap.addEventListener('pointerleave', () => {
-      bizCard.style.setProperty('--tilt-x', '0deg');
-      bizCard.style.setProperty('--tilt-y', '0deg');
-    });
-  }
-
-  /* ---------- Ce qui s'anime seulement quand c'est à l'écran ---------- */
-
-  function peekOnce(element) {
-    element.classList.add('peek');
-    setTimeout(() => element.classList.remove('peek'), 2500);
-  }
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      entries.forEach(entry => bento.classList.toggle('is-playing', entry.isIntersecting));
-    }, { threshold: 0.2 }).observe(bento);
-
-    // Une seule fois : les cartes se soulèvent, l'interrupteur bascule tout seul
-    const once = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        once.unobserve(entry.target);
-        if (entry.target === bento) {
-          bento.classList.add('is-revealed');
-        } else if (entry.target === care) {
-          setTimeout(() => { if (!careTouched) setCare('on'); }, 2600);
-        } else {
-          peekOnce(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    once.observe(document.querySelector('.flip-grid'));
-    once.observe(document.querySelector('.about-panel'));
-    once.observe(care);
-    once.observe(bento);
-  } else {
-    bento.classList.add('is-playing');
-  }
-
-  setCare('off');
-  window.addEventListener('resize', placeThumb);
-  if (document.fonts) document.fonts.ready.then(placeThumb);
-  onScroll();
-</script>
+<script defer src="/src/config/config.js"></script>
+<script defer src="/src/js/site.js"></script>
+<script defer src="/src/js/home.js"></script>
 
 </body>
 </html>

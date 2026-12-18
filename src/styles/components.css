@@ -27,7 +27,7 @@
   overflow: hidden;
   border-radius: 16px;
   border: 1px solid var(--color-border);
-  background: var(--color-bg);
+  background: var(--color-card);
   transition: background-color var(--duration-base) var(--easing), border-color var(--duration-base) var(--easing);
 }
 
@@ -78,14 +78,18 @@
   color: var(--color-bg);
 }
 
+/* Réponse fermée : masquée aussi pour les lecteurs d'écran, après l'animation */
 .faq-content {
   max-height: 0;
   overflow: hidden;
-  transition: max-height var(--duration-base) var(--easing);
+  visibility: hidden;
+  transition: max-height var(--duration-base) var(--easing), visibility 0s var(--duration-base);
 }
 
 .faq-item.active .faq-content {
-  max-height: 400px;
+  max-height: 600px;
+  visibility: visible;
+  transition: max-height var(--duration-base) var(--easing), visibility 0s;
 }
 
 .faq-content p {
@@ -109,11 +113,24 @@ footer.footer p {
   color: var(--color-text-secondary);
 }
 
+/* Même grille que les sections en deux colonnes : les liens s'alignent sur leur colonne de droite */
 .footer-content {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-8);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-8) clamp(2rem, 6vw, 6rem);
   margin-bottom: var(--space-12);
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+}
+
+@media (max-width: 700px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
 }
 
 footer.footer .footer-title {
@@ -150,7 +167,7 @@ footer.footer .footer-title {
   margin: 0 auto;
 }
 
-/* Fenêtre du diagnostic */
+/* Fenêtre de la demande de devis */
 /* Champ piège anti-robots : invisible pour les visiteurs */
 .hp-field {
   position: absolute;
@@ -211,7 +228,7 @@ body.modal-open {
   justify-content: center;
   background: none;
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   cursor: pointer;
   font-size: var(--text-2xl);
   color: var(--color-text-secondary);
@@ -408,4 +425,21 @@ body.modal-open {
 
 [data-theme="dark"] .theme-toggle .icon-sun {
   display: block;
+}
+
+/* Page introuvable (404) */
+.error-page .error-code {
+  margin-bottom: var(--space-4);
+  font-size: clamp(4.5rem, 14vw, 8rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--ray);
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
 }
