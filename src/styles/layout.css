@@ -1587,7 +1587,7 @@ section {
 .about-panel {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: clamp(2.5rem, 6vw, 6rem);
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(2.5rem, 6vw, 6rem);
   align-items: center;
   padding: clamp(1.75rem, 5vw, 4.5rem);
   border-radius: 32px;
@@ -1718,17 +1718,29 @@ section {
 }
 
 .about-lead {
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-4);
   font-size: clamp(1.2rem, 2vw, 1.45rem);
   font-weight: 500;
   line-height: 1.4;
   color: var(--color-primary);
 }
 
+.about-text {
+  margin-bottom: var(--space-8);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+/* Les quatre engagements, deux par deux, sous la carte et le texte */
 .about-points {
+  grid-column: 1 / -1;
   list-style: none;
   display: grid;
-  gap: var(--space-6);
+  /* Mêmes colonnes que le panneau : la colonne de droite s'aligne sur le texte */
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: var(--space-8) clamp(2.5rem, 6vw, 6rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--tint-border);
 }
 
 .about-points li {
@@ -1756,8 +1768,21 @@ section {
   color: var(--color-primary);
 }
 
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
 @media (max-width: 900px) {
   .about-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-points {
     grid-template-columns: 1fr;
   }
 }
