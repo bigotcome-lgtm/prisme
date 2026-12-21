@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Grand Thym (site d’exemple) | PRIME</title>
+  <meta name="description" content="Exemple de site internet pour un restaurant, créé par PRIME. Établissement imaginaire.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#26331D">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/exemples/commun.css">
+  <link rel="stylesheet" href="/src/exemples/restaurant.css">
+</head>
+<body>
+<p class="ex-bar">Site d’exemple créé par PRIME. Ce restaurant est imaginaire. <a href="/#exemples">Revenir à PRIME</a></p>
+
+<main id="haut">
+  <section class="hero">
+    <nav aria-label="Navigation du restaurant">
+      <a href="#carte">La carte</a>
+      <a href="#horaires">Horaires</a>
+      <a class="book" href="#reserver">Réserver</a>
+    </nav>
+    <svg class="sprig" viewBox="0 0 420 640" aria-hidden="true">
+      <path class="s-stem" d="M214 640C206 520 232 430 206 330 186 250 214 150 246 40M210 470q50-36 84-104M214 402q-62-26-92-86M204 318q54-30 74-92M208 236q-46-22-66-70"/>
+      <g class="s-leaf">
+        <ellipse cx="232" cy="560" rx="25" ry="9" transform="rotate(-32 232 560)"/><ellipse cx="190" cy="540" rx="25" ry="9" transform="rotate(30 190 540)"/>
+        <ellipse cx="240" cy="506" rx="25" ry="9" transform="rotate(-34 240 506)"/><ellipse cx="196" cy="480" rx="25" ry="9" transform="rotate(32 196 480)"/>
+        <ellipse cx="262" cy="440" rx="23" ry="8" transform="rotate(20 262 440)"/><ellipse cx="256" cy="412" rx="23" ry="8" transform="rotate(-72 256 412)"/>
+        <ellipse cx="296" cy="398" rx="23" ry="8" transform="rotate(16 296 398)"/><ellipse cx="172" cy="394" rx="23" ry="8" transform="rotate(-20 172 394)"/>
+        <ellipse cx="166" cy="356" rx="23" ry="8" transform="rotate(74 166 356)"/><ellipse cx="128" cy="352" rx="23" ry="8" transform="rotate(-14 128 352)"/>
+        <ellipse cx="238" cy="352" rx="23" ry="8" transform="rotate(-30 238 352)"/><ellipse cx="186" cy="290" rx="22" ry="8" transform="rotate(36 186 290)"/>
+        <ellipse cx="254" cy="298" rx="22" ry="8" transform="rotate(22 254 298)"/><ellipse cx="248" cy="264" rx="22" ry="8" transform="rotate(-70 248 264)"/>
+        <ellipse cx="180" cy="232" rx="21" ry="8" transform="rotate(-16 180 232)"/><ellipse cx="172" cy="196" rx="21" ry="8" transform="rotate(76 172 196)"/>
+        <ellipse cx="232" cy="196" rx="21" ry="8" transform="rotate(-28 232 196)"/><ellipse cx="202" cy="160" rx="21" ry="8" transform="rotate(38 202 160)"/>
+        <ellipse cx="246" cy="138" rx="20" ry="7" transform="rotate(-26 246 138)"/><ellipse cx="214" cy="104" rx="20" ry="7" transform="rotate(40 214 104)"/>
+      </g>
+      <g class="s-flower">
+        <circle cx="246" cy="40" r="17"/><circle cx="230" cy="62" r="13"/><circle cx="264" cy="60" r="14"/><circle cx="248" cy="78" r="11"/>
+        <circle cx="296" cy="358" r="14"/><circle cx="312" cy="374" r="10"/><circle cx="280" cy="350" r="10"/>
+        <circle cx="120" cy="306" r="14"/><circle cx="104" cy="322" r="10"/><circle cx="136" cy="298" r="10"/>
+        <circle cx="280" cy="216" r="13"/><circle cx="294" cy="232" r="9"/><circle cx="140" cy="158" r="13"/><circle cx="126" cy="172" r="9"/>
+      </g>
+    </svg>
+    <h1>Le Grand Thym</h1>
+    <p>Une cuisine de garrigue, au feu de bois, sur la place de Valmière. La carte change le mardi, avec le marché.</p>
+    <a class="cta" href="#reserver">Réserver une table</a>
+  </section>
+
+  <section class="menu" id="carte">
+    <h2>Cette semaine</h2>
+    <div class="cols">
+      <div>
+        <h3>Pour commencer</h3>
+        <dl>
+          <div><dt>Poireaux brûlés, œuf mollet, noisettes</dt><dd>9</dd></div>
+          <div><dt>Brandade maison, pain grillé à l’ail</dt><dd>11</dd></div>
+          <div><dt>Soupe de pois chiches au cumin</dt><dd>8</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Au feu de bois</h3>
+        <dl>
+          <div><dt>Épaule d’agneau au thym, sept heures</dt><dd>22</dd></div>
+          <div><dt>Dorade entière, fenouil et citron</dt><dd>21</dd></div>
+          <div><dt>Courge rôtie, chèvre frais, sauge</dt><dd>17</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>Pour finir</h3>
+        <dl>
+          <div><dt>Tarte aux figues sèches</dt><dd>8</dd></div>
+          <div><dt>Poire pochée au romarin</dt><dd>7</dd></div>
+          <div><dt>Trois fromages de chèvre</dt><dd>9</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p>Prix en euros, service compris. Le midi, du mardi au vendredi&nbsp;: entrée, plat et café à 19&nbsp;€. La liste des allergènes est disponible sur demande.</p>
+  </section>
+
+  <section class="table" id="reserver">
+    <form data-sent="Sur votre site, la réservation arrive dans votre boîte mail et le client reçoit une confirmation.">
+      <h2>Réserver</h2>
+      <div class="seats">
+        <span id="lbl">Couverts</span>
+        <button type="button" data-step="-1" aria-label="Un couvert de moins">−</button>
+        <output id="couverts" aria-labelledby="lbl">2</output>
+        <button type="button" data-step="1" aria-label="Un couvert de plus">+</button>
+      </div>
+      <fieldset>
+        <legend>Vendredi soir</legend>
+        <label><input type="radio" name="h"><span>19&nbsp;h&nbsp;30</span></label>
+        <label><input type="radio" name="h" checked><span>20&nbsp;h</span></label>
+        <label><input type="radio" name="h"><span>20&nbsp;h&nbsp;45</span></label>
+      </fieldset>
+      <button type="submit" class="send">Demander cette table</button>
+    </form>
+    <div class="hours" id="horaires">
+      <h2>Ouvert du mardi au samedi</h2>
+      <p>Le midi, de 12&nbsp;h à 14&nbsp;h.<br>Le soir, de 19&nbsp;h&nbsp;30 à 22&nbsp;h.</p>
+      <p>3, place de la Fontaine, Valmière.<br>Terrasse sous les platanes aux beaux jours.</p>
+      <button type="button" class="line" data-demo="Sur votre site, ce bouton appelle directement votre numéro.">04&nbsp;65&nbsp;71&nbsp;00&nbsp;58</button>
+    </div>
+  </section>
+</main>
+
+<div class="ex-toast" role="status"></div>
+<script defer src="/src/exemples/commun.js"></script>
+</body>
+</html>

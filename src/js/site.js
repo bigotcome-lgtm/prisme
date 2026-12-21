@@ -37,7 +37,7 @@
       root.setAttribute('data-theme', next);
       updateThemeUi();
     };
-    try { localStorage.setItem('prisme-theme', next); } catch (e) { /* stockage indisponible */ }
+    try { localStorage.setItem('prime-theme', next); } catch (e) { /* stockage indisponible */ }
 
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!document.startViewTransition || reduceMotion) {
@@ -86,7 +86,7 @@
     document.addEventListener('click', function (e) {
       if (header.classList.contains('menu-open') && !header.contains(e.target)) setMenu(false);
     });
-    window.matchMedia('(min-width: 901px)').addEventListener('change', function (e) {
+    window.matchMedia('(min-width: 1001px)').addEventListener('change', function (e) {
       if (e.matches) setMenu(false);
     });
   }

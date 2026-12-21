@@ -1,10 +1,10 @@
-// Configuration centralisée de Prisme
+// Configuration centralisée de PRIME
 // Ce fichier est chargé directement par index.html (pas besoin de build).
 // Modifiez ici : coordonnées, lien Calendly, questions de la demande de devis, webhook Make, tarifs.
 
-window.PRISME_CONFIG = {
+window.PRIME_CONFIG = {
   brand: {
-    name: 'Prisme',
+    name: 'PRIME',
     slogan: 'Notre métier\u00A0? Faire briller le vôtre.'
   },
 
@@ -18,7 +18,7 @@ window.PRISME_CONFIG = {
 
   integrations: {
     make: {
-      // Scénario Make « Prisme – Demande de devis du site → e-mail » : il envoie les réponses sur bigotcome@gmail.com.
+      // Scénario Make « PRIME – Demande de devis du site → e-mail » : il envoie les réponses sur bigotcome@gmail.com.
       // Si ce scénario est désactivé dans Make, repassez enabled à false : le visiteur enverra
       // alors ses réponses depuis sa propre messagerie.
       webhookUrl: 'https://hook.eu1.make.com/vbtu7whe7i1bta4lodx489d84fvyfjt9',
@@ -58,11 +58,15 @@ window.PRISME_CONFIG = {
         required: false
       },
       {
-        id: 'email',
-        type: 'email',
-        question: 'À quelle adresse e-mail puis-je vous répondre\u00A0?',
-        placeholder: 'vous@entreprise.fr',
-        required: true
+        id: 'contact',
+        question: 'Comment puis-je vous joindre\u00A0?',
+        required: true,
+        // Un téléphone ou une adresse e-mail suffit (vérifié dans src/js/home.js et dans le filtre du scénario Make).
+        fields: [
+          { id: 'name', type: 'text', label: 'Votre nom (facultatif)', autocomplete: 'name' },
+          { id: 'phone', type: 'tel', label: 'Votre téléphone', autocomplete: 'tel', placeholder: '06…' },
+          { id: 'email', type: 'email', label: 'ou votre adresse e-mail', autocomplete: 'email', placeholder: 'vous@entreprise.fr' }
+        ]
       }
     ]
   },

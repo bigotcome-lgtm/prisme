@@ -1,4 +1,4 @@
-/* Mise en page Prisme : sections, en-tête, logo et éléments interactifs.
+/* Mise en page PRIME : sections, en-tête, logo et éléments interactifs.
    Les couleurs (palette « couleurs », palette « blanc » et mode sombre) sont dans theme.css. */
 
 :root {
@@ -35,21 +35,39 @@ section {
   margin: 0;
 }
 
-/* ---------- Logo : le nom seul ---------- */
+/* ---------- Logo : le nom, sur le même trait orange que « Faire briller » ---------- */
 
 .logo {
-  display: inline-flex;
-  align-items: baseline;
+  display: inline-block;
   font-size: 1.5rem;
-  font-weight: 650;
-  letter-spacing: -0.045em;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1;
   color: var(--color-primary);
   text-decoration: none;
-  line-height: 1;
 }
 
 .logo:hover {
   color: var(--color-primary);
+}
+
+.logo span {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+}
+
+.logo span::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.12em;
+  right: -0.12em;
+  bottom: -0.02em;
+  height: 0.42em;
+  border-radius: 0.1em;
+  background: var(--ray);
+  opacity: 0.45;
 }
 
 /* ---------- En-tête ---------- */
@@ -157,7 +175,7 @@ section {
   display: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .menu-toggle {
     display: inline-flex;
   }
@@ -218,113 +236,25 @@ section {
 }
 
 @media (max-width: 440px) {
+  .header-content {
+    gap: 10px;
+  }
+
   .header-cta {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+}
+
+/* Très petits écrans : le mode clair / sombre suit alors le réglage du téléphone */
+@media (max-width: 350px) {
+  .theme-toggle {
     display: none;
   }
-}
 
-/* ---------- Accroche : le titre à gauche, l'offre à droite, une flèche en bas ---------- */
-
-.hero {
-  /* L'accroche occupe tout le premier écran, placée dans le haut : rien de la section suivante ne dépasse.
-     En bas, une petite flèche invite à continuer. */
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--space-8);
-  min-height: calc(100vh - 73px);
-  min-height: calc(100svh - 73px);
-  padding: clamp(2.5rem, 11vh, 7rem) 0 clamp(1.25rem, 4vh, 2.5rem);
-  overflow: hidden;
-}
-
-.hero > .container {
-  width: 100%;
-}
-
-.scroll-cue {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1.5px solid color-mix(in srgb, var(--color-primary) 22%, transparent);
-  color: var(--color-primary);
-  text-decoration: none;
-  transition: border-color var(--duration-base) var(--easing), background-color var(--duration-base) var(--easing);
-}
-
-.scroll-cue:hover {
-  border-color: var(--color-primary);
-  background: var(--color-card);
-}
-
-.scroll-cue svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .scroll-cue svg {
-    animation: nudge 2.6s 2.2s ease-in-out infinite;
+  .header-cta {
+    margin-left: auto;
   }
-}
-
-@keyframes nudge {
-  0%, 55%, 100% { transform: none; }
-  25% { transform: translateY(4px); }
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: end;
-}
-
-.hero h1 {
-  font-size: clamp(2.6rem, 6.4vw, 5.25rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  color: var(--color-primary);
-  margin: 0;
-}
-
-.hero h1 .line {
-  display: block;
-}
-
-.hero-panel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  padding: var(--space-2) 0 var(--space-2) clamp(1.25rem, 2vw, 1.75rem);
-  border-left: 3px solid var(--ray);
-}
-
-.hero-description {
-  font-size: clamp(1.15rem, 1.7vw, 1.35rem);
-  line-height: 1.45;
-  color: var(--color-text);
-  margin: 0;
-}
-
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
-.hero-note {
-  margin: var(--space-3) 0 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
 }
 
 /* « Faire briller » : un surlignage doux passe sur les mots à l'arrivée */
@@ -349,18 +279,13 @@ section {
 
 /* Animation d'arrivée : une seule, orchestrée */
 @media (prefers-reduced-motion: no-preference) {
-  .hero h1 .line,
-  .hero-panel {
+  .stage-panel {
     animation: rise 900ms var(--ease-out) both;
   }
 
-  .hero h1 .line:nth-child(2) { animation-delay: 80ms; }
-  .hero h1 .line:nth-child(3) { animation-delay: 160ms; }
-  .hero-panel { animation-delay: 260ms; }
-
   .shine::before {
     transform-origin: left;
-    animation: sweep 900ms 900ms var(--ease-out) both;
+    animation: sweep 900ms 500ms var(--ease-out) both;
   }
 }
 
@@ -372,17 +297,6 @@ section {
 @keyframes rise {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: none; }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@media (max-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* ---------- Avant / après : cartes qui se retournent ---------- */
@@ -991,10 +905,10 @@ section {
   gap: clamp(1rem, 2vw, 1.5rem);
 }
 
-/* Les quatre étages de chaque carte (croquis, nom, public, liste) s'alignent d'une carte à l'autre */
+/* Les cinq étages de chaque carte (croquis, nom, public, liste, bouton) s'alignent d'une carte à l'autre */
 .offer {
   display: grid;
-  grid-row: span 4;
+  grid-row: span 5;
   grid-template-rows: subgrid;
   row-gap: 0;
   padding: clamp(1.25rem, 2vw, 1.5rem) clamp(1.25rem, 2vw, 1.5rem) clamp(1.5rem, 2.5vw, 2rem);
@@ -1855,33 +1769,39 @@ section {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(2rem, 6vw, 6rem);
-  align-items: end;
+  align-items: start;
 }
 
-.contact-lines {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
+.ways {
+  list-style: none;
+  border-top: 2px solid var(--color-primary);
 }
 
-.contact-line {
+.way {
   display: flex;
-  flex-direction: column;
-  padding-bottom: var(--space-6);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  width: 100%;
+  padding: clamp(1.1rem, 2.2vw, 1.6rem) 0;
+  border: none;
   border-bottom: 1px solid var(--color-border);
+  background: none;
+  font: inherit;
+  text-align: left;
   text-decoration: none;
   color: var(--color-primary);
+  cursor: pointer;
 }
 
-.contact-line span {
-  font-size: var(--text-sm);
+.way span {
   color: var(--color-text-secondary);
-  margin-bottom: var(--space-1);
 }
 
-.contact-line strong {
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  letter-spacing: -0.012em;
+.way strong {
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 3px;
@@ -1889,13 +1809,22 @@ section {
   transition: text-decoration-color 200ms var(--easing);
 }
 
-.contact-line:hover strong {
+.way:hover strong {
   text-decoration-color: var(--ray);
+}
+
+.way:focus-visible {
+  outline-offset: -2px;
 }
 
 @media (max-width: 800px) {
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .way {
+    flex-direction: column;
+    gap: 2px;
   }
 }
 
@@ -1912,11 +1841,6 @@ footer.footer .logo {
   .timeline h3 {
     transition: none;
   }
-}
-
-/* Boutons sous un texte d'introduction (section Contact) */
-.section-head .hero-cta {
-  margin-top: var(--space-6);
 }
 
 /* Zone invisible utilisée pour copier les réponses quand le presse-papiers moderne n'est pas disponible */

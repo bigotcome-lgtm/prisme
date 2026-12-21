@@ -1,0 +1,381 @@
+/* Accueil : l'accroche avec les sites d'exemple, la section « Exemples » et la barre d'action sur téléphone. */
+
+/* ---------- Boutons ---------- */
+
+.btn-lg {
+  padding: 0.95rem 1.5rem;
+  font-size: 1rem;
+}
+
+.offer-cta {
+  align-self: end;
+  width: 100%;
+  margin-top: var(--space-6);
+}
+
+/* ---------- Accroche ---------- */
+
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: min(calc(100svh - 72px), 900px);
+  padding: clamp(1.5rem, 4vh, 3.5rem) 0 clamp(2.5rem, 6vh, 4.5rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.9rem, 5.9vw, 5.1rem);
+  font-weight: 650;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: var(--color-primary);
+}
+
+.hero h1 .line {
+  display: block;
+}
+
+.hero-description {
+  max-width: 31em;
+  margin: clamp(1.25rem, 3vh, 2rem) 0 clamp(1.5rem, 3.5vh, 2.25rem);
+  font-size: clamp(1.1rem, 1.45vw, 1.3rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.hero-proof {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-6) 0 0;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.hero-proof svg {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  fill: none;
+  stroke: var(--ray);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Le site d'exemple : le fond prend une couleur qui va avec chaque métier */
+.stage {
+  --stage-bg: #1A1C20;
+  min-width: 0;
+}
+
+.stage[data-trade="plombier"] { --stage-bg: #B9622C; }
+.stage[data-trade="restaurant"] { --stage-bg: #C9B3E6; }
+
+.stage-switch {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: var(--space-4);
+  padding: 5px;
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+  background: var(--color-card);
+}
+
+.stage-switch button {
+  padding: 0.6rem 1.25rem;
+  border: none;
+  border-radius: 99px;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color 250ms var(--easing), color 250ms var(--easing);
+}
+
+.stage-switch button:hover {
+  color: var(--color-primary);
+}
+
+.stage-switch button[aria-pressed="true"] {
+  background: var(--color-cta);
+  color: var(--color-on-cta);
+}
+
+/* Le panneau file jusqu'au bord droit de l'écran */
+.stage-panel {
+  --bleed: calc((100vw - min(100vw, var(--max-width))) / 2 + var(--space-8));
+  position: relative;
+  margin-right: calc(var(--bleed) * -1);
+  padding: clamp(1.75rem, 3.4vw, 3rem) 0 clamp(3rem, 5vw, 4.5rem) clamp(1.75rem, 3.4vw, 3rem);
+  border-radius: 32px 0 0 32px;
+  background: var(--stage-bg);
+  overflow: hidden;
+  transition: background-color 600ms var(--easing);
+}
+
+.stage-screen {
+  width: max(100%, 600px);
+  overflow: hidden;
+  border-radius: 12px 0 0 12px;
+  background: #FFFFFF;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.55);
+}
+
+.stage-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  background: #ECEDEF;
+}
+
+.stage-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #BDC1C7;
+}
+
+.stage-slides {
+  display: grid;
+}
+
+.stage-slides img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transition: opacity 600ms var(--easing);
+}
+
+.stage[data-trade="garage"] img[data-trade="garage"],
+.stage[data-trade="plombier"] img[data-trade="plombier"],
+.stage[data-trade="restaurant"] img[data-trade="restaurant"] {
+  opacity: 1;
+}
+
+.stage-phone {
+  position: absolute;
+  left: clamp(0.9rem, 1.6vw, 1.5rem);
+  bottom: -40px;
+  width: clamp(118px, 11.5vw, 164px);
+  padding: 5px;
+  border-radius: 24px;
+  background: #0E0F12;
+  box-shadow: 0 24px 44px -14px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.stage-phone .stage-slides {
+  overflow: hidden;
+  border-radius: 19px;
+}
+
+.stage-note {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.stage-note a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.25rem, 6vw, 3.5rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.9rem, 12.4vw, 5.6rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .stage-panel {
+    --bleed: var(--space-6);
+  }
+
+  .stage-screen {
+    width: 560px;
+  }
+
+  .stage-phone {
+    width: 116px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .stage-switch {
+    width: 100%;
+  }
+
+  .stage-switch button {
+    flex: 1;
+    padding: 0.7rem 0.25rem;
+  }
+
+  .stage-screen {
+    width: 470px;
+  }
+}
+
+/* ---------- Exemples : trois téléphones, chacun sur la couleur de son métier ---------- */
+
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
+}
+
+.example {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.example-shot {
+  display: block;
+  height: clamp(340px, 34vw, 430px);
+  margin-bottom: var(--space-6);
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 14%, 3.5rem) 0;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #1A1C20;
+}
+
+.example-plombier .example-shot { background: #B9622C; }
+.example-restaurant .example-shot { background: #C9B3E6; }
+
+.example-shot img {
+  display: block;
+  width: 100%;
+  max-width: 270px;
+  height: auto;
+  margin: 0 auto;
+  border: 6px solid #0E0F12;
+  border-radius: 30px;
+  box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.6);
+  transition: transform 500ms var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .example-shot:hover img {
+    transform: translateY(-10px);
+  }
+}
+
+.example h3 {
+  margin-bottom: var(--space-2);
+  font-size: clamp(1.35rem, 2vw, 1.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.example p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.example .example-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.example-links a {
+  padding: 4px 0;
+  font-weight: 600;
+}
+
+.example-links span {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 800px) {
+  .example-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  .example {
+    display: block;
+  }
+
+  .example-shot {
+    height: 380px;
+  }
+}
+
+/* ---------- Barre d'action sur téléphone ---------- */
+
+.quick-bar {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .quick-bar {
+    position: fixed;
+    z-index: 90;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-3);
+    padding: 10px var(--space-4) calc(10px + env(safe-area-inset-bottom));
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform 300ms var(--ease-out), visibility 0s 300ms;
+  }
+
+  .quick-bar.is-shown {
+    transform: none;
+    visibility: visible;
+    transition: transform 300ms var(--ease-out), visibility 0s;
+  }
+
+  .quick-bar .btn {
+    padding: 0.85rem 0.75rem;
+  }
+
+  footer.footer {
+    padding-bottom: 6.5rem;
+  }
+}

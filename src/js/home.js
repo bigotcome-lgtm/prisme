@@ -1,10 +1,55 @@
-// Page d'accueil : demande de devis, FAQ, cartes qui se retournent, étapes, tuiles,
-// maintenance (sans / avec) et carte de visite.
+// Page d'accueil : sites d'exemple de l'accroche, demande de devis, FAQ, cartes qui se retournent,
+// étapes, tuiles, maintenance (sans / avec), carte de visite et barre d'action sur téléphone.
 // Les réglages (questions, coordonnées, webhook Make) sont dans src/config/config.js.
 (function () {
-  var CONFIG = window.PRISME_CONFIG;
+  var CONFIG = window.PRIME_CONFIG;
   var QUESTIONS = CONFIG.questionnaire.questions;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* =====================================================================
+     Accroche : le site d'exemple change avec le métier choisi
+     ===================================================================== */
+
+  var stage = document.getElementById('stage');
+  if (stage) {
+    var stageLink = document.getElementById('stage-link');
+    var stageButtons = Array.prototype.slice.call(stage.querySelectorAll('.stage-switch button'));
+    var stageTimers = [];
+
+    var setTrade = function (trade) {
+      stage.dataset.trade = trade;
+      stageButtons.forEach(function (b) {
+        var active = b.dataset.trade === trade;
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (active) stageLink.textContent = 'Ouvrir le site du ' + b.textContent.toLowerCase();
+      });
+      stageLink.href = 'exemples/' + trade + '.html';
+      // Les images cachées ne sont pas lues par les lecteurs d'écran.
+      stage.querySelectorAll('.stage-screen img').forEach(function (img) {
+        if (img.dataset.trade === trade) img.removeAttribute('aria-hidden');
+        else img.setAttribute('aria-hidden', 'true');
+      });
+    };
+    setTrade('garage');
+
+    // À l'arrivée, les trois métiers défilent une seule fois (moins de 5 secondes), sauf si le visiteur a déjà choisi.
+    var stopTour = function () { stageTimers.forEach(clearTimeout); };
+    if (!reduceMotion) {
+      window.addEventListener('load', function () {
+        stageTimers = [['plombier', 1700], ['restaurant', 3200], ['garage', 4700]].map(function (step) {
+          return setTimeout(function () { setTrade(step[0]); }, step[1]);
+        });
+      });
+    }
+    stage.addEventListener('pointerdown', stopTour);
+    stage.addEventListener('focusin', stopTour);
+    stageButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        stopTour();
+        setTrade(button.dataset.trade);
+      });
+    });
+  }
 
   /* =====================================================================
      Demande de devis
@@ -18,13 +63,14 @@
   var lastFocused = null;
   var submitted = false;   // vrai une fois les réponses envoyées : la prochaine ouverture repart de zéro
   var openedAt = 0;        // heure de la première ouverture, pour repérer les robots trop rapides
+  var chosenOffer = '';    // formule choisie depuis une carte de la section « Formules »
   var honeypot = '';       // champ invisible : un humain ne le remplit jamais
 
   // Longueurs maximales, pour éviter les envois démesurés.
-  var MAX_LENGTH = { text: 200, textarea: 2000, email: 254, number: 10 };
+  var MAX_LENGTH = { text: 200, textarea: 2000, email: 254, tel: 20 };
 
   // Éléments de la page rendus inactifs pendant que la fenêtre est ouverte (clavier et lecteurs d'écran).
-  var BACKGROUND = ['.skip-link', 'header.header', 'main', 'footer.footer'];
+  var BACKGROUND = ['.skip-link', 'header.header', 'main', 'footer.footer', '.quick-bar'];
 
   function escapeHtml(text) {
     return String(text)
@@ -50,6 +96,7 @@
       submitted = false;
       openedAt = Date.now();
     }
+    if (trigger && trigger.dataset.offer) chosenOffer = trigger.dataset.offer;
     wrapper.classList.add('active');
     document.body.classList.add('modal-open');
     setBackgroundInert(true);
@@ -58,78 +105,90 @@
 
   function closeQuestionnaire() {
     // Garde la réponse en cours de saisie pour la prochaine ouverture.
-    var answer = document.getElementById('answer');
-    if (answer && !submitted) responses[QUESTIONS[currentQuestion].id] = answer.value.trim();
+    if (!submitted) saveAnswers();
     wrapper.classList.remove('active');
     document.body.classList.remove('modal-open');
     setBackgroundInert(false);
     if (lastFocused) lastFocused.focus();
   }
 
-  function renderQuestion(errorMessage, draftValue) {
+  // Une étape contient un champ, ou plusieurs quand la question a une liste « fields » (coordonnées).
+  function fieldsOf(q) {
+    return q.fields || [q];
+  }
+
+  function saveAnswers() {
+    fieldsOf(QUESTIONS[currentQuestion]).forEach(function (f) {
+      var el = document.getElementById('answer-' + f.id);
+      if (el) responses[f.id] = el.value.trim();
+    });
+    var trap = document.getElementById('website');
+    if (trap) honeypot = trap.value;
+  }
+
+  function fieldHtml(f, error) {
+    var invalid = error && error.id === f.id ? ' aria-invalid="true" aria-describedby="answer-error"' : '';
+    var common = ' id="answer-' + f.id + '" maxlength="' + (MAX_LENGTH[f.type] || 200) + '" placeholder="' + escapeHtml(f.placeholder || '') + '"' +
+      (f.autocomplete ? ' autocomplete="' + f.autocomplete + '"' : '') + invalid;
+    var value = escapeHtml(responses[f.id] || '');
+    return f.type === 'textarea'
+      ? '<textarea rows="4"' + common + '>' + value + '</textarea>'
+      : '<input type="' + f.type + '"' + common + ' value="' + value + '">';
+  }
+
+  // error : { id: champ concerné, text: message }
+  function renderQuestion(error) {
     var q = QUESTIONS[currentQuestion];
     var isLast = currentQuestion === QUESTIONS.length - 1;
-    var value = escapeHtml(draftValue !== undefined ? draftValue : (responses[q.id] || ''));
-    var placeholder = escapeHtml(q.placeholder || '');
-    var max = MAX_LENGTH[q.type] || 200;
-    // En cas d'erreur, le champ est signalé et relié au message (lecteurs d'écran).
-    var invalid = errorMessage ? ' aria-invalid="true" aria-describedby="answer-error"' : '';
-
-    var input;
-    if (q.type === 'textarea') {
-      input = '<textarea id="answer" rows="4" maxlength="' + max + '" placeholder="' + placeholder + '"' + invalid + '>' + value + '</textarea>';
-    } else {
-      // Les nombres sont saisis en texte pour accepter la virgule (5,5).
-      var type = q.type === 'number' ? 'text' : q.type;
-      var extra = q.type === 'number' ? ' inputmode="decimal"' : q.type === 'email' ? ' autocomplete="email"' : '';
-      input = '<input id="answer" type="' + type + '" maxlength="' + max + '" placeholder="' + placeholder + '" value="' + value + '"' + extra + invalid + '>';
-    }
 
     var dots = QUESTIONS.map(function (_, i) {
       return '<span class="progress-dot' + (i < currentQuestion ? ' completed' : '') + (i === currentQuestion ? ' active' : '') + '"></span>';
     }).join('');
 
+    var fields = q.fields
+      ? '<fieldset><legend>' + escapeHtml(q.question) + '</legend>' + q.fields.map(function (f) {
+          return '<div class="field"><label class="field-label" for="answer-' + f.id + '">' + escapeHtml(f.label) + '</label>' + fieldHtml(f, error) + '</div>';
+        }).join('') + '</fieldset>'
+      : '<label for="answer-' + q.id + '">' + escapeHtml(q.question) + '</label>' + fieldHtml(q, error);
+
     body.innerHTML =
       '<div class="questionnaire-progress" aria-hidden="true">' + dots + '</div>' +
       '<form class="questionnaire-form" novalidate>' +
-        '<p class="questionnaire-step">Question ' + (currentQuestion + 1) + ' sur ' + QUESTIONS.length + (q.required ? '' : ' (facultative)') + '</p>' +
-        '<label for="answer">' + escapeHtml(q.question) + '</label>' +
-        input +
+        '<p class="questionnaire-step">Question ' + (currentQuestion + 1) + ' sur ' + QUESTIONS.length + (q.required ? '' : ' (facultative)') +
+          (chosenOffer ? ', formule ' + escapeHtml(chosenOffer) : '') + '</p>' +
+        fields +
         '<div class="hp-field" aria-hidden="true">' +
           '<label for="website">Ne pas remplir ce champ</label>' +
           '<input id="website" type="text" tabindex="-1" autocomplete="off" value="' + escapeHtml(honeypot) + '">' +
         '</div>' +
-        '<p class="form-error" id="answer-error" role="alert">' + (errorMessage ? escapeHtml(errorMessage) : '') + '</p>' +
-        (isLast ? '<p class="form-note">Vos réponses sont envoyées à Côme Bigot (Prisme) et servent uniquement à vous répondre. Vous pouvez les consulter ou les faire supprimer à tout moment\u00A0: voir la <a href="privacy.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>' : '') +
+        '<p class="form-error" id="answer-error" role="alert">' + (error ? escapeHtml(error.text) : '') + '</p>' +
+        (isLast ? '<p class="form-note">Vos réponses sont envoyées à Côme Bigot (PRIME) et servent uniquement à vous répondre. Vous pouvez les consulter ou les faire supprimer à tout moment\u00A0: voir la <a href="privacy.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>' : '') +
         '<div class="modal-buttons">' +
           (currentQuestion > 0 ? '<button type="button" class="btn btn-secondary" data-action="previous">Précédent</button>' : '') +
-          '<button type="submit" class="btn btn-primary">' + (isLast ? 'Envoyer mes réponses' : 'Suivant') + '</button>' +
+          '<button type="submit" class="btn btn-primary">' + (isLast ? 'Envoyer ma demande' : 'Suivant') + '</button>' +
         '</div>' +
       '</form>';
-    document.getElementById('answer').focus();
+    document.getElementById('answer-' + (error ? error.id : fieldsOf(q)[0].id)).focus();
   }
 
-  function validateAnswer(q, value) {
-    if (q.required && !value) return 'Merci de répondre à cette question.';
-    if (q.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Cette adresse e-mail ne semble pas valide.';
-    if (q.type === 'number' && value) {
-      var number = Number(value.replace(',', '.'));
-      if (isNaN(number) || number < 0) return 'Indiquez un nombre (par exemple 5 ou 5,5).';
+  // Renvoie { id, text } pour la première erreur, ou null.
+  function validate(q) {
+    if (!q.fields) {
+      return q.required && !responses[q.id] ? { id: q.id, text: 'Merci de répondre à cette question.' } : null;
     }
-    return '';
+    // Coordonnées : un téléphone ou une adresse e-mail suffit.
+    if (!responses.phone && !responses.email) return { id: 'phone', text: 'Indiquez un téléphone ou une adresse e-mail, pour que je puisse vous répondre.' };
+    if (responses.phone && !/^[0-9+ ().-]{10,20}$/.test(responses.phone)) return { id: 'phone', text: 'Ce numéro de téléphone ne semble pas complet.' };
+    if (responses.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(responses.email)) return { id: 'email', text: 'Cette adresse e-mail ne semble pas valide.' };
+    return null;
   }
 
   function nextQuestion() {
-    var q = QUESTIONS[currentQuestion];
-    var value = document.getElementById('answer').value.trim();
-    honeypot = document.getElementById('website').value;
-    var error = validateAnswer(q, value);
+    saveAnswers();
+    var error = validate(QUESTIONS[currentQuestion]);
     if (error) {
-      renderQuestion(error, value);
-      return;
-    }
-    responses[q.id] = value;
-    if (currentQuestion < QUESTIONS.length - 1) {
+      renderQuestion(error);
+    } else if (currentQuestion < QUESTIONS.length - 1) {
       currentQuestion++;
       renderQuestion();
     } else {
@@ -138,15 +197,19 @@
   }
 
   function previousQuestion() {
-    responses[QUESTIONS[currentQuestion].id] = document.getElementById('answer').value.trim();
+    saveAnswers();
     currentQuestion--;
     renderQuestion();
   }
 
   function answersAsText() {
-    return QUESTIONS
-      .map(function (q) { return q.question + '\n' + (responses[q.id] || '(pas de réponse)'); })
-      .join('\n\n');
+    var lines = chosenOffer ? ['Formule choisie\n' + chosenOffer] : [];
+    QUESTIONS.forEach(function (q) {
+      fieldsOf(q).forEach(function (f) {
+        lines.push((f.label || f.question) + '\n' + (responses[f.id] || '(pas de réponse)'));
+      });
+    });
+    return lines.join('\n\n');
   }
 
   function submitQuestionnaire() {
@@ -166,6 +229,7 @@
     var controller = new AbortController();
     var timer = setTimeout(function () { controller.abort(); }, 15000);
     var data = new URLSearchParams(responses);
+    data.append('offer', chosenOffer);
     data.append('sentAt', new Date().toISOString());
 
     fetch(make.webhookUrl, { method: 'POST', body: data, signal: controller.signal })
@@ -183,18 +247,19 @@
   }
 
   function showSuccess() {
+    var where = responses.phone ? 'au <strong>' + escapeHtml(responses.phone) + '</strong>' : 'à l’adresse <strong>' + escapeHtml(responses.email) + '</strong>';
     showMessage(
       '<h3>Merci, c’est envoyé.</h3>' +
-      '<p>J’ai bien reçu vos réponses. Je vous réponds personnellement à l’adresse <strong>' + escapeHtml(responses.email) + '</strong> avec les questions utiles pour préparer votre devis.</p>' +
-      '<p>Vous préférez en parler directement\u00A0? Réservez un créneau de 30 minutes.</p>' +
+      '<p>J’ai bien reçu votre demande. Je vous réponds personnellement, ' + where + ', pour préparer votre aperçu et votre devis.</p>' +
+      '<p>Vous préférez fixer l’heure vous-même\u00A0? Réservez un appel de 30 minutes.</p>' +
       '<div class="modal-buttons">' +
-        '<a href="' + escapeHtml(CONFIG.contact.calendly) + '" target="_blank" rel="noopener" class="btn btn-primary">Prendre rendez-vous</a>' +
+        '<a href="' + escapeHtml(CONFIG.contact.calendly) + '" target="_blank" rel="noopener" class="btn btn-primary">Réserver un appel</a>' +
       '</div>'
     );
   }
 
   function showEmailFallback(failed) {
-    var subject = 'Demande de devis Prisme\u00A0: ' + (responses.activity || 'site internet');
+    var subject = 'Demande de devis PRIME\u00A0: ' + (responses.activity || 'site internet');
     var mailto = 'mailto:' + CONFIG.contact.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(answersAsText());
     var email = escapeHtml(CONFIG.contact.email);
     showMessage(
@@ -386,6 +451,27 @@
     setCare('off');
     window.addEventListener('resize', placeThumb);
     if (document.fonts) document.fonts.ready.then(placeThumb);
+  }
+
+  /* =====================================================================
+     Barre d'action sur téléphone : visible entre l'accroche et le contact
+     ===================================================================== */
+
+  var quickBar = document.getElementById('quick-bar');
+  var heroCta = document.querySelector('.hero-cta');
+  var contact = document.getElementById('contact');
+  if (quickBar && 'IntersectionObserver' in window) {
+    var hidden = { hero: true, contact: false };
+    var updateBar = function () { quickBar.classList.toggle('is-shown', !hidden.hero && !hidden.contact); };
+    new IntersectionObserver(function (e) {
+      // Masquée tant que les boutons de l'accroche sont à l'écran ou plus bas.
+      hidden.hero = e[0].isIntersecting || e[0].boundingClientRect.top > 0;
+      updateBar();
+    }).observe(heroCta);
+    new IntersectionObserver(function (e) {
+      hidden.contact = e[0].isIntersecting;
+      updateBar();
+    }).observe(contact);
   }
 
   /* =====================================================================

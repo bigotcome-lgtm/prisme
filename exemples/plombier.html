@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plomberie Ondine (site d’exemple) | PRIME</title>
+  <meta name="description" content="Exemple de site internet pour un plombier, créé par PRIME. Entreprise imaginaire.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#DCEDEF">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/src/fonts/hubot-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/exemples/commun.css">
+  <link rel="stylesheet" href="/src/exemples/plombier.css">
+</head>
+<body>
+<p class="ex-bar">Site d’exemple créé par PRIME. Cette entreprise est imaginaire. <a href="/#exemples">Revenir à PRIME</a></p>
+
+<header class="top">
+  <a class="brand" href="#haut">Ondine <span>plomberie, chauffage</span></a>
+  <p class="open">Joignable aujourd’hui jusqu’à 20&nbsp;h</p>
+</header>
+
+<main id="haut">
+  <section class="hero">
+    <svg class="pipe" viewBox="0 0 560 560" aria-hidden="true">
+      <path class="p-dark" d="M560 92H392q-52 0-52 52v150q0 52-52 52h-46q-52 0-52 52v24"/>
+      <path class="p-body" d="M560 92H392q-52 0-52 52v150q0 52-52 52h-46q-52 0-52 52v24"/>
+      <path class="p-light" d="M560 82H392q-62 0-62 62v150q0 42-42 42h-46q-62 0-62 62v24"/>
+      <g class="p-ring"><rect x="452" y="66" width="26" height="52" rx="5"/><rect x="314" y="206" width="52" height="26" rx="5"/><rect x="164" y="410" width="52" height="24" rx="5"/></g>
+      <g class="p-valve"><rect x="331" y="26" width="0" height="0"/><path d="M425 66V38"/><path d="M394 34h62"/></g>
+      <path class="drop" d="M190 452q20 28 20 42a20 20 0 0 1-40 0q0-14 20-42Z"/>
+      <ellipse class="ripple" cx="190" cy="540" rx="64" ry="9"/><ellipse class="ripple" cx="190" cy="540" rx="110" ry="16"/>
+    </svg>
+    <h1>Une fuite&nbsp;? Fermez l’eau, j’arrive.</h1>
+    <p>Dépannage et installation à Valmière et dans les villages autour. Vous connaissez le prix du déplacement avant que je prenne la route.</p>
+    <button type="button" class="call" data-demo="Sur votre site, ce bouton appelle directement votre numéro.">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+      <span>Appeler Ondine<b>06&nbsp;39&nbsp;98&nbsp;00&nbsp;41</b></span>
+    </button>
+    <a class="alt" href="#devis">Pas urgent&nbsp;? Demander un devis</a>
+  </section>
+
+  <section class="wait">
+    <h2>En m’attendant</h2>
+    <ol>
+      <li><b>Fermez le robinet d’arrêt</b>Souvent près du compteur, sous l’évier ou dans les toilettes.</li>
+      <li><b>Coupez le chauffe-eau</b>Le disjoncteur porte son nom dans le tableau électrique.</li>
+      <li><b>Prenez une photo</b>Envoyez-la-moi&nbsp;: je viens avec la bonne pièce.</li>
+    </ol>
+  </section>
+
+  <section class="jobs">
+    <h2>Ce que je fais</h2>
+    <ul>
+      <li><h3>Dépannage</h3><p>Fuite, chasse d’eau, évier bouché, robinet qui goutte.</p></li>
+      <li><h3>Chauffe-eau</h3><p>Entretien, réparation et remplacement en une demi-journée.</p></li>
+      <li><h3>Salle de bains</h3><p>Du premier plan à la dernière finition, avec le carreleur.</p></li>
+      <li><h3>Chauffage</h3><p>Radiateurs, plancher chauffant et entretien annuel de chaudière.</p></li>
+    </ul>
+  </section>
+
+  <section class="quote" id="devis">
+    <div>
+      <h2>Un devis sous deux jours</h2>
+      <p>Décrivez le travail en quelques mots. Je vous rappelle pour fixer une visite, gratuite dans tout le secteur.</p>
+      <p class="zone">Valmière, Saint-Orens-le-Vieux, Les Combes, Montclar-d’Aigue, Le Mas-Roux</p>
+    </div>
+    <form data-sent="Sur votre site, cette demande arrive directement dans votre boîte mail.">
+      <label for="nom">Votre nom</label>
+      <input id="nom" type="text" autocomplete="off">
+      <label for="tel">Votre téléphone</label>
+      <input id="tel" type="tel" autocomplete="off">
+      <label for="travail">Le travail à faire</label>
+      <textarea id="travail" rows="3"></textarea>
+      <button type="submit">Envoyer ma demande</button>
+    </form>
+  </section>
+</main>
+
+<div class="ex-toast" role="status"></div>
+<script defer src="/src/exemples/commun.js"></script>
+</body>
+</html>

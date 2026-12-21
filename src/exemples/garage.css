@@ -1,0 +1,78 @@
+/* Exemple « garage » : le jaune des panneaux, le noir de l'asphalte, le blanc du marquage au sol. */
+@font-face { font-family: 'Archivo'; src: url('/src/fonts/archivo-latin.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { --jaune: #FFC91F; --noir: #1A1C20; --gris: #ECEDEF; --blanc: #FFFFFF; }
+body { background: var(--blanc); color: var(--noir); font: 400 17px/1.5 'Archivo', Arial, sans-serif; }
+h1, h2 { font-stretch: 112%; font-weight: 850; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4vw, 3.1rem); }
+
+.top { display: flex; align-items: center; gap: 28px; padding: 16px clamp(20px, 5vw, 72px); background: var(--jaune); }
+.brand { padding: 6px 12px 7px; background: var(--noir); color: var(--jaune); font-weight: 900; font-stretch: 125%; font-size: 1.05rem; letter-spacing: -0.02em; text-decoration: none; border-radius: 6px; }
+.top nav { display: flex; gap: 24px; margin-left: auto; }
+.top nav a { color: inherit; font-weight: 600; text-decoration: none; padding: 6px 0; border-bottom: 3px solid transparent; }
+.top nav a:hover { border-color: var(--noir); }
+.tel { display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px; border: 0; border-radius: 8px; background: var(--noir); color: var(--blanc); font-weight: 700; white-space: nowrap; }
+.tel svg { width: 18px; fill: none; stroke: var(--jaune); stroke-width: 2.2; stroke-linejoin: round; }
+
+.hero { position: relative; background: var(--jaune); }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 420px); gap: 48px; padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 72px) 0; }
+h1 { font-size: clamp(2.7rem, 6.6vw, 5.9rem); font-weight: 900; font-stretch: 118%; }
+.hero-copy p { max-width: 30em; margin-top: 24px; font-size: 1.2rem; font-weight: 500; }
+.road { position: relative; height: 250px; margin-top: -70px; }
+.road::before { content: ""; position: absolute; inset: auto 0 0; height: 96px; background: var(--noir); }
+.road::after { content: ""; position: absolute; left: 0; right: 0; bottom: 22px; height: 8px; background: repeating-linear-gradient(90deg, var(--blanc) 0 70px, transparent 70px 130px); }
+.car { position: absolute; z-index: 1; left: clamp(20px, 7vw, 110px); bottom: 58px; width: min(500px, 78vw); overflow: visible; }
+.c-body { fill: #D9402B; } .c-low { fill: #A92C1B; } .c-glass { fill: #CFE4EA; }
+.c-line { fill: none; stroke: #7C1E12; stroke-width: 3; stroke-linecap: round; }
+.c-lamp { fill: #FFF3C9; } .c-rear { fill: #7C1E12; } .c-tyre { fill: #101114; } .c-rim { fill: #D5D8DD; }
+
+.book { position: relative; z-index: 2; margin-bottom: -40px; padding: 28px; border-radius: 14px; background: var(--blanc); box-shadow: 0 30px 50px -30px rgba(26, 28, 32, 0.55); }
+.book h2 { font-size: 1.6rem; }
+.book fieldset { margin-top: 20px; border: 0; }
+.book legend { margin-bottom: 10px; font-weight: 700; }
+.chips, .slots { display: flex; flex-wrap: wrap; gap: 8px; }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); }
+.book label { position: relative; cursor: pointer; }
+.book input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.book span { display: block; padding: 10px 14px; border-radius: 8px; background: var(--gris); font-size: 0.98rem; font-weight: 600; text-align: center; }
+.slots b { display: block; font-size: 1.12rem; }
+.book input:checked + span { background: var(--noir); color: var(--jaune); }
+.book input:focus-visible + span { outline: 3px solid #D9402B; outline-offset: 2px; }
+.book button { width: 100%; margin-top: 22px; padding: 16px; border: 0; border-radius: 8px; background: #C93720; color: var(--blanc); font-weight: 800; font-size: 1.08rem; }
+.book button:hover { background: #A92C1B; }
+
+section:not(.hero) { padding: clamp(64px, 9vw, 120px) clamp(20px, 5vw, 72px); }
+.prices ul { margin-top: 36px; border-top: 4px solid var(--noir); }
+.prices li { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid #C9CCD1; font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 600; }
+.prices b { font-weight: 850; white-space: nowrap; }
+.prices p { margin-top: 20px; max-width: 40em; }
+.shop { background: var(--noir); color: var(--blanc); }
+.shop h2 { color: var(--jaune); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 36px; }
+.facts h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+.come { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; background: var(--gris); }
+.come p { margin: 18px 0 22px; font-size: 1.15rem; }
+.plain { padding: 13px 20px; border: 0; border-radius: 8px; background: var(--jaune); font-weight: 750; }
+table { width: 100%; border-collapse: collapse; align-self: start; }
+caption { text-align: left; font-weight: 850; font-size: 1.3rem; padding-bottom: 10px; }
+th, td { padding: 13px 0; border-top: 1px solid #B9BDC4; text-align: left; vertical-align: top; }
+th { font-weight: 700; padding-right: 20px; }
+
+@media (max-width: 860px) {
+  .top nav { display: none; }
+  .top { justify-content: space-between; }
+  .hero-in { grid-template-columns: 1fr; gap: 28px; }
+  .hero-copy p { margin-top: 16px; font-size: 1.08rem; }
+  .book { margin-bottom: 0; padding: 22px; }
+  .road { height: 190px; margin-top: 0; }
+  .car { width: min(330px, 84vw); }
+  .facts, .come { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .slots span { padding: 10px 4px; }
+  .tel { padding: 11px 13px; }
+}
+
+@media (max-width: 360px) {
+  .top { gap: 10px; padding-left: 14px; padding-right: 14px; }
+  .tel { padding: 10px; font-size: 0.92rem; }
+}

@@ -1,0 +1,60 @@
+/* Exemple « restaurant » : la garrigue la nuit, et le lilas des fleurs de thym. */
+:root { --nuit: #26331D; --feuille: #8CA468; --lilas: #D3C0EC; --papier: #F4F5F0; --encre: #1E2817; }
+body { background: var(--papier); color: var(--encre); font: 400 19px/1.55 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif; }
+h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.05; letter-spacing: -0.02em; }
+section { padding: clamp(64px, 9vw, 116px) clamp(20px, 7vw, 104px); }
+
+.hero { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 790px; padding-top: 28px; padding-bottom: 72px; background: var(--nuit); color: var(--papier); overflow: hidden; }
+.hero nav { position: relative; z-index: 1; display: flex; align-items: center; gap: 30px; width: 100%; }
+.hero nav a { color: inherit; text-decoration: none; padding: 8px 0; border-bottom: 1px solid transparent; }
+.hero nav a:hover { border-color: var(--lilas); }
+.hero nav .book { margin-left: auto; color: var(--lilas); }
+.hero h1 { position: relative; margin-top: auto; font-size: clamp(4.6rem, 15.2vw, 13.2rem); line-height: 0.82; letter-spacing: -0.055em; }
+.hero p { position: relative; max-width: 27em; margin: 34px 0 28px; font-size: 1.25rem; }
+.cta, .send { display: inline-block; padding: 15px 28px; border: 0; border-radius: 99px; background: var(--lilas); color: var(--encre); font-size: 1.1rem; text-decoration: none; }
+.cta { position: relative; }
+.cta:hover, .send:hover { background: #E4D7F5; }
+.sprig { position: absolute; right: 7vw; top: 62px; height: 100%; width: auto; transform: rotate(14deg); }
+.s-stem { fill: none; stroke: #5E7343; stroke-width: 5; stroke-linecap: round; }
+.s-leaf { fill: var(--feuille); } .s-flower { fill: var(--lilas); }
+
+.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 44px; }
+.menu h3 { padding-bottom: 12px; border-bottom: 1px solid var(--encre); font-size: 1.45rem; font-style: italic; }
+dl div { display: flex; justify-content: space-between; gap: 20px; padding: 15px 0 0; }
+dd { font-size: 1.15rem; }
+.menu > p { max-width: 38em; margin-top: 44px; }
+
+.table { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; background: var(--lilas); }
+form { padding: 34px; border-radius: 6px; background: var(--papier); }
+.seats { display: flex; align-items: center; gap: 14px; margin: 26px 0 20px; font-size: 1.15rem; }
+.seats span { margin-right: auto; }
+.seats button { width: 46px; height: 46px; border: 1px solid var(--encre); border-radius: 50%; background: none; font-size: 1.4rem; line-height: 1; }
+.seats output { min-width: 1.6em; text-align: center; font-size: 1.7rem; }
+fieldset { display: flex; flex-wrap: wrap; gap: 10px; border: 0; }
+legend { margin-bottom: 10px; }
+fieldset label { position: relative; flex: 1; }
+fieldset input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+fieldset span { display: block; padding: 11px 6px; border: 1px solid #7F8877; border-radius: 99px; text-align: center; white-space: nowrap; }
+fieldset input:checked + span { background: var(--nuit); border-color: var(--nuit); color: var(--papier); }
+fieldset input:focus-visible + span { outline: 3px solid #7A55B0; outline-offset: 2px; }
+.send { width: 100%; margin-top: 24px; background: var(--nuit); color: var(--papier); }
+.send:hover { background: #3A4C2D; }
+.hours p { margin-top: 20px; }
+.line { margin-top: 24px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--encre); background: none; font-size: 1.5rem; }
+
+@media (max-width: 860px) {
+  .hero { min-height: 690px; padding-bottom: 44px; }
+  .hero nav { gap: 20px; font-size: 1.05rem; }
+  .hero h1 { font-size: clamp(4.9rem, 25vw, 9rem); }
+  .hero p { margin: 24px 0; font-size: 1.1rem; }
+  .sprig { right: -128px; top: 66px; height: 430px; }
+  .cols, .table { grid-template-columns: 1fr; gap: 44px; }
+  form { padding: 24px; }
+}
+
+@media (max-width: 360px) {
+  form { padding: 20px 16px; }
+  .table > * { min-width: 0; }
+  fieldset label { flex: 1 1 40%; }
+}

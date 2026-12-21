@@ -1,4 +1,4 @@
-/* Composants Prisme */
+/* Composants PRIME */
 
 /* Lien d'évitement (clavier) */
 .skip-link {
@@ -274,7 +274,22 @@ body.modal-open {
   margin-bottom: var(--space-2);
 }
 
-.questionnaire-form label {
+.questionnaire-form fieldset {
+  border: none;
+}
+
+.questionnaire-form .field + .field {
+  margin-top: var(--space-4);
+}
+
+.questionnaire-form label.field-label {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+.questionnaire-form label,
+.questionnaire-form legend {
   display: block;
   font-size: var(--text-lg);
   font-weight: 600;
