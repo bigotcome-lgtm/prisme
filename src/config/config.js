@@ -9,7 +9,7 @@ window.AMBRISME_CONFIG = {
   },
 
   contact: {
-    email: 'bigotcome@gmail.com',
+    email: 'contact.ambrisme@gmail.com',
     phone: '07 83 50 73 63',
     phoneLink: '+33783507363',
     // Le lien Calendly apparaît aussi dans index.html (attribut href des boutons) : modifiez les deux.
