@@ -18,7 +18,7 @@ window.AMBRISME_CONFIG = {
 
   integrations: {
     make: {
-      // Scénario Make « Ambrisme – Demande de devis du site → e-mail » : il envoie les réponses sur bigotcome@gmail.com.
+      // Scénario Make « Ambrisme – Demande de devis du site → e-mail » : il envoie les réponses sur contact.ambrisme@gmail.com.
       // Si ce scénario est désactivé dans Make, repassez enabled à false : le visiteur enverra
       // alors ses réponses depuis sa propre messagerie.
       webhookUrl: 'https://hook.eu1.make.com/vbtu7whe7i1bta4lodx489d84fvyfjt9',

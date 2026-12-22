@@ -46,7 +46,7 @@ Aucun script n'est écrit dans les pages HTML : la politique de sécurité (`Con
 
 ## Recevoir les demandes de devis
 
-- **Avec Make (réglage actuel)** : le scénario « Ambrisme – Demande de devis du site → e-mail » reçoit les réponses et les envoie sur `bigotcome@gmail.com`. Champs envoyés : `activity`, `painPoints`, `tools`, `deadline`, `name`, `phone`, `email`, `offer`, `sentAt`. Il faut un téléphone **ou** une adresse e-mail : la règle est vérifiée dans `home.js` et dans le filtre du scénario Make.
+- **Avec Make (réglage actuel)** : le scénario « Ambrisme – Demande de devis du site → e-mail » reçoit les réponses et les envoie sur `contact.ambrisme@gmail.com`. Champs envoyés : `activity`, `painPoints`, `tools`, `deadline`, `name`, `phone`, `email`, `offer`, `sentAt`. Il faut un téléphone **ou** une adresse e-mail : la règle est vérifiée dans `home.js` et dans le filtre du scénario Make.
 - **Si Make ne répond pas** : le visiteur voit un bouton « Envoyer par e-mail » qui ouvre sa messagerie avec ses réponses déjà remplies, et peut aussi les copier.
 - **Protection contre les robots** : champ piège invisible, temps minimum de 5 secondes, longueurs maximales.
 
