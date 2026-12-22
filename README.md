@@ -64,7 +64,7 @@ Chaque `git push` sur `main` redéploie le site sur Vercel.
 
 ## Reste à faire
 
-- Mentions légales : adresse postale de l'éditeur et numéro SIRET dès l'immatriculation.
+- Mentions légales : numéro SIRET dès l'immatriculation.
 - Une fois le nom de domaine acheté : `python3 outils/domaine.py www.mon-domaine.fr` remplit les adresses officielles (`canonical`), l'image de partage, la fiche entreprise pour Google, `robots.txt` et `sitemap.xml`. Prévoir aussi une adresse e-mail à ce domaine.
 - Hébergement : l'offre gratuite de Vercel est réservée à un usage non commercial. Passer à Vercel Pro ou à Cloudflare Pages (le fichier `_headers` est prêt). En cas de changement, mettre à jour l'hébergeur dans `legal.html` et `privacy.html`, et retirer les deux scripts Vercel Analytics de chaque page.
 - Activer Vercel Web Analytics dans le projet Vercel (projet → Analytics → Enable).
