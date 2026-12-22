@@ -2,7 +2,7 @@
 // étapes, tuiles, maintenance (sans / avec), carte de visite et barre d'action sur téléphone.
 // Les réglages (questions, coordonnées, webhook Make) sont dans src/config/config.js.
 (function () {
-  var CONFIG = window.PRIME_CONFIG;
+  var CONFIG = window.AMBRISME_CONFIG;
   var QUESTIONS = CONFIG.questionnaire.questions;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -162,7 +162,7 @@
           '<input id="website" type="text" tabindex="-1" autocomplete="off" value="' + escapeHtml(honeypot) + '">' +
         '</div>' +
         '<p class="form-error" id="answer-error" role="alert">' + (error ? escapeHtml(error.text) : '') + '</p>' +
-        (isLast ? '<p class="form-note">Vos réponses sont envoyées à Côme Bigot (PRIME) et servent uniquement à vous répondre. Vous pouvez les consulter ou les faire supprimer à tout moment\u00A0: voir la <a href="privacy.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>' : '') +
+        (isLast ? '<p class="form-note">Vos réponses sont envoyées à Côme Bigot (Ambrisme) et servent uniquement à vous répondre. Vous pouvez les consulter ou les faire supprimer à tout moment\u00A0: voir la <a href="privacy.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>' : '') +
         '<div class="modal-buttons">' +
           (currentQuestion > 0 ? '<button type="button" class="btn btn-secondary" data-action="previous">Précédent</button>' : '') +
           '<button type="submit" class="btn btn-primary">' + (isLast ? 'Envoyer ma demande' : 'Suivant') + '</button>' +
@@ -259,7 +259,7 @@
   }
 
   function showEmailFallback(failed) {
-    var subject = 'Demande de devis PRIME\u00A0: ' + (responses.activity || 'site internet');
+    var subject = 'Demande de devis Ambrisme\u00A0: ' + (responses.activity || 'site internet');
     var mailto = 'mailto:' + CONFIG.contact.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(answersAsText());
     var email = escapeHtml(CONFIG.contact.email);
     showMessage(

@@ -37,7 +37,7 @@
       root.setAttribute('data-theme', next);
       updateThemeUi();
     };
-    try { localStorage.setItem('prime-theme', next); } catch (e) { /* stockage indisponible */ }
+    try { localStorage.setItem('ambrisme-theme', next); } catch (e) { /* stockage indisponible */ }
 
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!document.startViewTransition || reduceMotion) {

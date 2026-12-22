@@ -6,7 +6,7 @@
   var root = document.documentElement;
   var theme = null;
   var palette = null;
-  try { theme = localStorage.getItem('prime-theme'); } catch (e) {}
+  try { theme = localStorage.getItem('ambrisme-theme'); } catch (e) {}
   if (theme !== 'dark' && theme !== 'light') {
     theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
@@ -14,8 +14,8 @@
 
   try {
     var asked = new URLSearchParams(window.location.search).get('palette');
-    if (asked === 'blanc' || asked === 'couleurs') localStorage.setItem('prime-palette', asked);
-    palette = localStorage.getItem('prime-palette');
+    if (asked === 'blanc' || asked === 'couleurs') localStorage.setItem('ambrisme-palette', asked);
+    palette = localStorage.getItem('ambrisme-palette');
   } catch (e) {}
   if (palette === 'blanc') root.setAttribute('data-palette', 'blanc');
 })();

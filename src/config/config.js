@@ -1,10 +1,10 @@
-// Configuration centralisée de PRIME
+// Configuration centralisée d’Ambrisme
 // Ce fichier est chargé directement par index.html (pas besoin de build).
 // Modifiez ici : coordonnées, lien Calendly, questions de la demande de devis, webhook Make, tarifs.
 
-window.PRIME_CONFIG = {
+window.AMBRISME_CONFIG = {
   brand: {
-    name: 'PRIME',
+    name: 'Ambrisme',
     slogan: 'Notre métier\u00A0? Faire briller le vôtre.'
   },
 
@@ -18,7 +18,7 @@ window.PRIME_CONFIG = {
 
   integrations: {
     make: {
-      // Scénario Make « PRIME – Demande de devis du site → e-mail » : il envoie les réponses sur bigotcome@gmail.com.
+      // Scénario Make « Ambrisme – Demande de devis du site → e-mail » : il envoie les réponses sur bigotcome@gmail.com.
       // Si ce scénario est désactivé dans Make, repassez enabled à false : le visiteur enverra
       // alors ses réponses depuis sa propre messagerie.
       webhookUrl: 'https://hook.eu1.make.com/vbtu7whe7i1bta4lodx489d84fvyfjt9',
