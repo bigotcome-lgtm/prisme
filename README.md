@@ -69,7 +69,7 @@ En ligne depuis le 30 décembre 2026 : https://ambrisme.pages.dev, sur Cloudflar
 - L'adresse officielle inscrite dans les pages doit être celle où le site est vraiment en ligne. Aujourd'hui : `ambrisme.pages.dev`. Après l'achat d'ambrisme.fr, lancer `python3 outils/domaine.py ambrisme.fr`.
 - `sitemap.xml` ne contient que les pages à montrer : les pages légales et les exemples sont en `noindex`.
 - Nouvelle page : l'ajouter dans `PAGES` (`outils/domaine.py`), relancer l'outil, et la relier depuis l'accueil.
-- À faire : Google Search Console (envoyer `sitemap.xml`), puis fiche Google Business.
+- Google Search Console : site déclaré et `sitemap.xml` envoyé le 30 décembre 2026 (balise `google-site-verification` dans `index.html`, à garder). À faire : la fiche Google Business.
 
 ## Reste à faire
 
