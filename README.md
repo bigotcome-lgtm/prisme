@@ -62,7 +62,7 @@ Puis ouvrir http://localhost:4173. (Ce petit serveur n'applique pas les en-tête
 
 ## Mettre en ligne
 
-Chaque `git push` sur `main` redéploie le site sur Vercel.
+Hébergement prévu : Cloudflare Pages, relié à ce dépôt (branche `main`, aucune commande de construction, dossier de sortie : la racine). Chaque `git push` sur `main` met alors le site à jour.
 
 ## Référencement
 
@@ -75,5 +75,4 @@ Chaque `git push` sur `main` redéploie le site sur Vercel.
 
 - Mentions légales : numéro SIRET dès l'immatriculation.
 - Une fois le nom de domaine acheté : `python3 outils/domaine.py www.mon-domaine.fr` remplit les adresses officielles (`canonical`), l'image de partage, la fiche entreprise pour Google, `robots.txt` et `sitemap.xml`. Prévoir aussi une adresse e-mail à ce domaine.
-- Hébergement : l'offre gratuite de Vercel est réservée à un usage non commercial. Passer à Vercel Pro ou à Cloudflare Pages (le fichier `_headers` est prêt). En cas de changement, mettre à jour l'hébergeur dans `legal.html` et `privacy.html`, et retirer les deux scripts Vercel Analytics de chaque page.
-- Activer Vercel Web Analytics dans le projet Vercel (projet → Analytics → Enable).
+- Hébergement : relier le dépôt à Cloudflare Pages. `vercel.json` ne sert plus que si l’on revient chez Vercel (offre gratuite interdite pour un usage commercial).
