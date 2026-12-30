@@ -62,17 +62,17 @@ Puis ouvrir http://localhost:4173. (Ce petit serveur n'applique pas les en-tête
 
 ## Mettre en ligne
 
-Hébergement prévu : Cloudflare Pages, relié à ce dépôt (branche `main`, aucune commande de construction, dossier de sortie : la racine). Chaque `git push` sur `main` met alors le site à jour.
+En ligne depuis le 30 décembre 2026 : https://ambrisme.pages.dev, sur Cloudflare Pages (projet « ambrisme »), relié à ce dépôt (branche `main`, aucune commande de construction, dossier de sortie : la racine). Chaque `git push` sur `main` met le site à jour en une minute environ.
 
 ## Référencement
 
-- L'adresse officielle inscrite dans les pages doit être celle où le site est vraiment en ligne. Avant l'achat d'ambrisme.fr, lancer par exemple `python3 outils/domaine.py ambrisme.pages.dev`, puis de nouveau avec `ambrisme.fr` après l'achat.
+- L'adresse officielle inscrite dans les pages doit être celle où le site est vraiment en ligne. Aujourd'hui : `ambrisme.pages.dev`. Après l'achat d'ambrisme.fr, lancer `python3 outils/domaine.py ambrisme.fr`.
 - `sitemap.xml` ne contient que les pages à montrer : les pages légales et les exemples sont en `noindex`.
 - Nouvelle page : l'ajouter dans `PAGES` (`outils/domaine.py`), relancer l'outil, et la relier depuis l'accueil.
-- Après la mise en ligne : Google Search Console (envoyer `sitemap.xml`), puis fiche Google Business.
+- À faire : Google Search Console (envoyer `sitemap.xml`), puis fiche Google Business.
 
 ## Reste à faire
 
 - Mentions légales : numéro SIRET dès l'immatriculation.
 - Une fois le nom de domaine acheté : `python3 outils/domaine.py www.mon-domaine.fr` remplit les adresses officielles (`canonical`), l'image de partage, la fiche entreprise pour Google, `robots.txt` et `sitemap.xml`. Prévoir aussi une adresse e-mail à ce domaine.
-- Hébergement : relier le dépôt à Cloudflare Pages. `vercel.json` ne sert plus que si l’on revient chez Vercel (offre gratuite interdite pour un usage commercial).
+- `vercel.json` ne sert plus que si l’on revient chez Vercel (offre gratuite interdite pour un usage commercial).
