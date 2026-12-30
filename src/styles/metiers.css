@@ -1,0 +1,137 @@
+/* Pages « artisan » et « commerce, restaurant » : accroche avec un exemple, attentes des clients par métier, conseils Google. */
+
+.trade-hero {
+  padding-top: clamp(2rem, 5vw, 4rem);
+}
+
+.trade-hero .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.trade-hero h1 {
+  max-width: 15ch;
+  font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.trade-hero p {
+  max-width: 54ch;
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
+}
+
+.trade-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.trade-hero .example-shot {
+  height: clamp(380px, 40vw, 500px);
+  margin: 0;
+}
+
+.trade-hero figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.trade-hero figure {
+  margin: 0;
+}
+
+.shot-plombier { background: #B9622C; }
+.shot-restaurant { background: #C9B3E6; }
+
+.needs {
+  margin: 0;
+}
+
+.needs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-2) var(--space-8);
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.needs > div:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.needs dt {
+  font-size: var(--text-xl);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+}
+
+.needs dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.needs dd + dd {
+  color: var(--color-text);
+}
+
+.google-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8) clamp(2rem, 6vw, 5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.google-list h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+}
+
+.google-list p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.trade-end .container > div {
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: 28px;
+  background: var(--tint);
+}
+
+.trade-end h2 {
+  max-width: 20ch;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.trade-end p {
+  max-width: 58ch;
+}
+
+@media (max-width: 800px) {
+  .trade-hero .container,
+  .google-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .needs > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trade-cta .btn {
+    width: 100%;
+  }
+}

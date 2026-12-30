@@ -7,6 +7,7 @@ Slogan : « Notre métier ? Faire briller le vôtre. »
 
 ```
 index.html                 Page d'accueil
+site-internet-artisan.html, site-internet-commerce-restaurant.html   Pages par métier, pour Google
 legal.html                 Mentions légales
 privacy.html               Politique de confidentialité (section #cookies)
 404.html                   Page « introuvable »
@@ -26,6 +27,7 @@ src/styles/theme.css       Couleurs (palettes et mode sombre), typographie, bout
 src/styles/components.css  FAQ, pied de page, fenêtre de demande de devis, pages légales, 404
 src/styles/layout.css      Mise en page des sections
 src/styles/accueil.css     Accroche, section « Exemples », barre d'action sur téléphone
+src/styles/metiers.css     Mise en page des deux pages par métier
 src/fonts/                 Polices Bricolage Grotesque (site), Archivo et Hubot Sans (exemples), licence SIL Open Font License
 ```
 
@@ -61,6 +63,13 @@ Puis ouvrir http://localhost:4173. (Ce petit serveur n'applique pas les en-tête
 ## Mettre en ligne
 
 Chaque `git push` sur `main` redéploie le site sur Vercel.
+
+## Référencement
+
+- L'adresse officielle inscrite dans les pages doit être celle où le site est vraiment en ligne. Avant l'achat d'ambrisme.fr, lancer par exemple `python3 outils/domaine.py ambrisme.pages.dev`, puis de nouveau avec `ambrisme.fr` après l'achat.
+- `sitemap.xml` ne contient que les pages à montrer : les pages légales et les exemples sont en `noindex`.
+- Nouvelle page : l'ajouter dans `PAGES` (`outils/domaine.py`), relancer l'outil, et la relier depuis l'accueil.
+- Après la mise en ligne : Google Search Console (envoyer `sitemap.xml`), puis fiche Google Business.
 
 ## Reste à faire
 

@@ -379,3 +379,16 @@
     padding-bottom: 6.5rem;
   }
 }
+
+/* Sous les exemples : les pages par métier */
+.example-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-12) 0 0;
+  font-size: var(--text-lg);
+}
+
+.example-more a {
+  font-weight: 600;
+}

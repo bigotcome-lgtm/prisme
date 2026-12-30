@@ -10,7 +10,15 @@ import re
 import sys
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
-PAGES = {'index.html': '/', 'legal.html': '/legal', 'privacy.html': '/privacy'}
+PAGES = {
+    'index.html': '/',
+    'site-internet-artisan.html': '/site-internet-artisan',
+    'site-internet-commerce-restaurant.html': '/site-internet-commerce-restaurant',
+    'legal.html': '/legal',
+    'privacy.html': '/privacy',
+}
+# Seulement les pages à montrer dans Google : les pages légales sont en « noindex ».
+PLAN = [c for c in PAGES.values() if c not in ('/legal', '/privacy')]
 
 
 def main():
@@ -24,15 +32,15 @@ def main():
         s = re.sub(r'\n  <link rel="canonical"[^>]*>', '', s)
         s = re.sub(r'\n  <meta property="og:url"[^>]*>', '', s)
         bloc = f'\n  <link rel="canonical" href="{base}{chemin}">'
-        if page == 'index.html':
-            bloc += f'\n  <meta property="og:url" content="{base}/">'
+        if chemin in PLAN:
+            bloc += f'\n  <meta property="og:url" content="{base}{chemin}">'
             s = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")', rf'\g<1>{base}/og-image.png\g<2>', s)
             s = re.sub(r'(<script type="application/ld\+json" id="fiche">\n)(.*?)(\n  </script>)',
                        lambda m: m[1] + fiche(m[2], base) + m[3], s, flags=re.S)
         s = re.sub(r'(</title>)', lambda m: m[1] + bloc, s, count=1)
         f.write_text(s, encoding='utf-8')
 
-    urls = ''.join(f'  <url><loc>{base}{c}</loc></url>\n' for c in PAGES.values())
+    urls = ''.join(f'  <url><loc>{base}{c}</loc></url>\n' for c in PLAN)
     (RACINE / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding='utf-8')
@@ -41,9 +49,13 @@ def main():
 
 
 def fiche(texte, base):
+    """Remplace l'ancienne adresse par la nouvelle partout dans la fiche destinée à Google."""
     d = json.loads(texte)
-    d['url'], d['image'] = base + '/', base + '/og-image.png'
-    return '\n'.join('  ' + l for l in json.dumps(d, ensure_ascii=False, indent=2).splitlines())
+    for bloc in d['@graph']:
+        if bloc['@type'] == 'WebSite':
+            bloc['alternateName'] = base.removeprefix('https://').removeprefix('www.')
+    brut = re.sub(r'https://(?!schema\.org)[a-z0-9.-]+(?=/)', base, json.dumps(d, ensure_ascii=False, indent=2))
+    return '\n'.join('  ' + l for l in brut.splitlines())
 
 
 main()

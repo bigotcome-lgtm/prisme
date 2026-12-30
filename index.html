@@ -31,29 +31,51 @@
   <script type="application/ld+json" id="fiche">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Ambrisme",
-    "slogan": "Notre métier ? Faire briller le vôtre.",
-    "description": "Création de sites internet pour les artisans, les commerces et les indépendants.",
-    "founder": {
-      "@type": "Person",
-      "name": "Côme Bigot"
-    },
-    "telephone": "+33783507363",
-    "email": "contact.ambrisme@gmail.com",
-    "areaServed": [
+    "@graph": [
       {
-        "@type": "City",
-        "name": "Nîmes"
+        "@type": "WebSite",
+        "@id": "https://ambrisme.fr/#site",
+        "name": "Ambrisme",
+        "alternateName": "ambrisme.fr",
+        "url": "https://ambrisme.fr/",
+        "inLanguage": "fr",
+        "publisher": {
+          "@id": "https://ambrisme.fr/#entreprise"
+        }
       },
       {
-        "@type": "AdministrativeArea",
-        "name": "Gard"
+        "@type": "ProfessionalService",
+        "@id": "https://ambrisme.fr/#entreprise",
+        "name": "Ambrisme",
+        "slogan": "Notre métier ? Faire briller le vôtre.",
+        "description": "Création de sites internet pour les artisans, les commerces et les indépendants.",
+        "founder": {
+          "@type": "Person",
+          "name": "Côme Bigot"
+        },
+        "telephone": "+33783507363",
+        "email": "contact.ambrisme@gmail.com",
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Nîmes"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Gard"
+          }
+        ],
+        "knowsLanguage": "fr",
+        "url": "https://ambrisme.fr/",
+        "image": "https://ambrisme.fr/og-image.png",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Nîmes",
+          "postalCode": "30000",
+          "addressCountry": "FR"
+        }
       }
-    ],
-    "knowsLanguage": "fr",
-    "url": "https://ambrisme.fr/",
-    "image": "https://ambrisme.fr/og-image.png"
+    ]
   }
   </script>
   <!-- Mesure d'audience Vercel, sans cookie. À activer dans Vercel : projet > Analytics > Enable. -->
@@ -243,6 +265,7 @@
         <p class="example-links"><a href="exemples/restaurant.html">Ouvrir le site du restaurant</a><span>Formule Vitrine</span></p>
       </article>
     </div>
+    <p class="example-more">Et pour votre métier&nbsp;? <a href="site-internet-artisan.html">Site internet pour artisan</a> <a href="site-internet-commerce-restaurant.html">Site internet pour commerce ou restaurant</a></p>
   </div>
 </section>
 
@@ -730,6 +753,11 @@
           <a href="#qui-suis-je">Qui suis-je&nbsp;?</a>
           <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-section">
+          <p class="footer-title">Votre métier</p>
+          <a href="site-internet-artisan.html">Site pour artisan</a>
+          <a href="site-internet-commerce-restaurant.html">Site pour commerce et restaurant</a>
         </div>
         <div class="footer-section">
           <p class="footer-title">Informations</p>
