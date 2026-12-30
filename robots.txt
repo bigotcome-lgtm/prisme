@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ambrisme.fr/sitemap.xml
+Sitemap: https://ambrisme.pages.dev/sitemap.xml
