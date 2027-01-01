@@ -247,7 +247,7 @@ section {
 }
 
 /* Très petits écrans : le mode clair / sombre suit alors le réglage du téléphone */
-@media (max-width: 350px) {
+@media (max-width: 370px) {
   .theme-toggle {
     display: none;
   }
